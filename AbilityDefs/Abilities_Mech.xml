@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <AbilityDef>
+    <defName>Wolfein_MechInvisibility</defName>
+    <label>Optical Camouflage</label>
+    <description>Activates the unit's built-in optical camouflage, greatly reducing its visual and thermal signature for 20 seconds. Suited to ambushes and long-term surveillance.</description>
+    <iconPath>Wolfein/Icon/MechStealth</iconPath>
+    <!-- <jobDef>CastAbilityOnThingWithoutWeaponInterruptible</jobDef> -->
+    <writeCombatLog>True</writeCombatLog>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <hotKey>Misc1</hotKey>
+    <aiCanUse>false</aiCanUse>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <showCastingProgressBar>true</showCastingProgressBar>
+    <statBases>
+      <Ability_Duration>20</Ability_Duration>
+    </statBases>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1</warmupTime>
+      <range>-1</range>
+      <drawAimPie>false</drawAimPie>
+      <onlyManualCast>True</onlyManualCast>
+      <targetParams>
+        <canTargetSelf>True</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class = "CompProperties_AbilityGiveHediff">
+        <compClass>CompAbilityEffect_GiveHediff</compClass>
+        <hediffDef>Wolfein_MechInvisibility</hediffDef>
+        <psychic>false</psychic>
+      </li>
+    </comps>
+  </AbilityDef>
+  <HediffDef>
+    <defName>Wolfein_MechInvisibility</defName>
+    <label>Optical Camouflage</label>
+    <hediffClass>HediffWithComps</hediffClass>
+    <description>Optical camouflage is active. Visual and thermal signature is greatly reduced.</description>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Invisibility">
+        <visibleToPlayer>true</visibleToPlayer>
+      </li>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>1200</disappearsAfterTicks>
+        <showRemainingTime>True</showRemainingTime>
+      </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath"/>
+    </comps>
+  </HediffDef>
+
+
+  <AbilityDef>
+    <defName>Wolfein_Sprint</defName>
+    <label>Wolfein Sprint</label>
+    <description>The Wolfein’s hormone levels fluctuate with the lunar phases, allowing their leg muscles to unleash tremendous bursts of power for short durations—enabling them to cover great distances in an instant.
+During a full moon, a Wolfein’s leg muscles remain exceptionally active even after a sprint, effectively reducing the chance of losing prey or failing to pursue an enemy after a missed charge.</description>
+    <iconPath>Wolfein/UI/Sprint</iconPath>
+    <cooldownTicksRange>3000</cooldownTicksRange>
+    <aiCanUse>true</aiCanUse>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Wolfein.Verb_CastAbilitySprint</verbClass>
+      <label>sprint</label>
+      <violent>false</violent>
+      <forceNormalTimeSpeed>false</forceNormalTimeSpeed>
+      <warmupTime>0.2</warmupTime>
+      <range>11.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <flightEffecterDef>Wolfein_Sprint</flightEffecterDef>
+      <soundCast>Longjump_Jump</soundCast>
+      <soundLanding>Longjump_Land</soundLanding>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>true</canTargetBuildings>
+      </targetParams>
+    </verbProperties>
+    <jobDef>CastJump</jobDef>
+    <comps>
+      <li Class="Wolfein.CompProperties_MoonPhase">
+        <compClass>Wolfein.CompAbilityWolefinSprint</compClass>
+        <cooldownTicksFactor_NewMoon>1.2</cooldownTicksFactor_NewMoon>
+        <cooldownTicksFactor_FullMoon>0.8</cooldownTicksFactor_FullMoon>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <!-- 三连发 -->
+  <AbilityDef>
+    <defName>Wolfein_RailBalistaTripleBurst</defName>
+    <label>Electromagnetic Charging Burst</label>
+    <description>By repeatedly charging the electromagnetic accelerator with the large-capacity capacitor array built into the crossbow, the user can fire electromagnetically propelled bolts in rapid succession, with greatly enhanced penetration. Due to material limitations, the capacitors must be recharged after consecutive shots.</description>
+    <iconPath>Wolfein/UI/TripleBurst</iconPath>
+    <cooldownTicksRange>3600</cooldownTicksRange>
+    <displayOrder>200</displayOrder>
+    <aiCanUse>true</aiCanUse>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>44.9</range>
+      <warmupTime>2.8</warmupTime>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>true</canTargetPawns>
+      </targetParams>
+      <soundCast>Wolfein_Shot_RF</soundCast>
+      <burstShotCount>1</burstShotCount>
+      <ticksBetweenBurstShots>1</ticksBetweenBurstShots>
+    </verbProperties>
+    <comps>
+      <li Class="AncotLibrary.CompProperties_AbilityLaunchProjectileArea">
+        <projectileDef>W_Bullet_PrototypeRailBalistaTriple</projectileDef>
+        <burstShotCount>3</burstShotCount>
+        <radius>1.5</radius>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <!-- 霰爆 -->
+  <AbilityDef>
+    <defName>Wolfein_ShrapnelBlast</defName>
+    <label>Shrapnel Blast</label>
+    <description>Detonate the explosive buckshot loaded in the gunlance — give every enemy who thinks they can overwhelm the wielder with sheer numbers one last, bitter lesson.</description>
+    <iconPath>Wolfein/UI/ShrapnelBlast</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <aiCanUse>true</aiCanUse>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>5.9</range>
+      <warmupTime>1</warmupTime>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="Wolfein.CompProperties_AbilityShrapnelBlast">
+        <range>5.9</range>
+        <lineWidthEnd>12</lineWidthEnd>
+        <damageDef>Bomb</damageDef>
+        <damAmount>40</damAmount>
+        <canHitFilledCells>true</canHitFilledCells>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <!-- 折跃斩击 -->
+  <AbilityDef>
+    <defName>Wolfein_WarpSlash</defName>
+    <label>Warp Slash</label>
+    <description>A miniature fold-jump device built into the scabbard allows the user to teleport a short distance. It cannot be used repeatedly in quick succession—doing so risks the user disappearing without a trace.</description>
+    <iconPath>Wolfein/UI/WarpSlash</iconPath>
+    <cooldownTicksRange>1500</cooldownTicksRange>
+    <hotKey>Misc9</hotKey>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <aiCanUse>true</aiCanUse>
+    <statBases>
+    </statBases>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.25</warmupTime>
+      <range>17.9</range>
+      <targetParams>
+        <canTargetAnimals>True</canTargetAnimals>
+        <canTargetItems>True</canTargetItems>
+        <canTargetLocations>True</canTargetLocations>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="CompProperties_AbilityTeleport">
+        <compClass>Wolfein.CompAbilityEffect_WarpSlash</compClass>
+        <destination>Selected</destination>
+        <requiresLineOfSight>True</requiresLineOfSight>
+        <range>17.9</range>
+        <clamorType>Ability</clamorType>
+        <clamorRadius>10</clamorRadius>
+        <destClamorType>Ability</destClamorType>
+        <destClamorRadius>10</destClamorRadius>
+        <stunTicks>18~60</stunTicks>
+      </li>
+    </comps>
+  </AbilityDef>
+
+
+
+  <!-- 辞职申请（自爆无人机） -->
+  <AbilityDef>
+    <defName>Wolfein_ResignationRequest</defName>
+    <label>Resignation Request</label>
+    <description>我不做无人机辣！JOJO！！！</description>
+    <iconPath>Wolfein/Icon/ResignationRequest</iconPath>
+    <writeCombatLog>true</writeCombatLog>
+    <cooldownTicksRange>0</cooldownTicksRange>
+    <hostile>true</hostile>
+    <aiCanUse>true</aiCanUse>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0</warmupTime>
+      <range>30</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <onlyManualCast>true</onlyManualCast>
+      <targetParams>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetBuildings>true</canTargetBuildings>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="Wolfein.CompProperties_AbilityResignationRequest">
+        <slowTicks>95</slowTicks>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <!-- 自杀式无人机追踪期间的移速翻倍 -->
+  <HediffDef>
+    <defName>Wolfein_SuicideDroneSpeed</defName>
+    <label>suicide run</label>
+    <description>冲刺！冲！</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <comps>
+      <li Class="HediffCompProperties_DisappearsOnDeath"/>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <MoveSpeed>2.0</MoveSpeed>
+        </statFactors>
+      </li>
+    </stages>
+    <isBad>false</isBad>
+  </HediffDef>
+
+</Defs>

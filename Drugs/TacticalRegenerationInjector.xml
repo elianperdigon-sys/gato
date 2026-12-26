@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============ 注射剂本体 ============ -->
+  <ThingDef ParentName="MakeableDrugPillBase">
+    <defName>Wolfein_RegenSyringe</defName>
+    <label>Tactical Regeneration Injector</label>
+    <description>A high-end regenerative treatment developed specifically for combat personnel. It accelerates wound recovery, prevents infections, and gradually repairs lasting injuries, including permanent damage, while reducing pain and the effects of toxins and psychic disturbances. Its exceptional therapeutic effects allow users to maintain good physical condition for extended periods, but its high cost places it well beyond the reach of most personnel.\n\nThis class of drugs has a more pronounced effect on pure-blooded Wolfein, typically producing more noticeable effects.</description>
+    <descriptionHyperlinks>
+      <HediffDef>Wolfein_RegenSyringeHigh</HediffDef>
+    </descriptionHyperlinks>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <altitudeLayer>Item</altitudeLayer>
+    <alwaysHaulable>true</alwaysHaulable>
+    <selectable>true</selectable>
+    <rotatable>false</rotatable>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <drawerType>MapMeshOnly</drawerType>
+    <stackLimit>10</stackLimit>
+    <useHitPoints>true</useHitPoints>
+    <graphicData>
+      <texPath>Wolfein/Items/Drugs/TacticalRegenerationInjector</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <listOrder>1100</listOrder>
+        <teetotalerCanConsume>true</teetotalerCanConsume>
+      </li>
+      <li Class="CompProperties_Usable">
+        <useLabel>Inject {0_label}</useLabel>
+        <useJob>Ingest</useJob>
+        <showUseGizmo>true</showUseGizmo>
+      </li>
+      <li Class="Wolfein.CompProperties_UseEffectAddHediffPureBloodAware">
+        <hediffDef>Wolfein_RegenSyringeHigh</hediffDef>
+        <hediffDef_PureBlood>Wolfein_RegenSyringeHigh_PureBlood</hediffDef_PureBlood>
+        <allowRepeatedUse>true</allowRepeatedUse>
+      </li>
+    </comps>
+    <ingestible>
+      <preferability>NeverForNutrition</preferability>
+      <maxNumToIngestAtOnce>1</maxNumToIngestAtOnce>
+      <defaultNumToIngestAtOnce>1</defaultNumToIngestAtOnce>
+      <drugCategory>Medical</drugCategory>
+      <foodType>Processed</foodType>
+      <baseIngestTicks>100</baseIngestTicks>
+      <humanlikeOnly>true</humanlikeOnly>
+      <chairSearchRadius>0</chairSearchRadius>
+      <ingestSound>Ingest_Inject</ingestSound>
+      <ingestHoldUsesTable>false</ingestHoldUsesTable>
+      <ingestCommandString>Inject {0}</ingestCommandString>
+      <ingestReportString>Injecting {0}.</ingestReportString>
+      <showIngestFloatOption>false</showIngestFloatOption>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_UseThing"></li>
+      </outcomeDoers>
+    </ingestible>
+    <orderedTakeGroup>Drug</orderedTakeGroup>
+    <pathCost>14</pathCost>
+    <recipeMaker>
+      <researchPrerequisite>Wolfein_EclipseTrigger</researchPrerequisite>
+      <recipeUsers>
+        <li>DrugLab</li>
+      </recipeUsers>
+      <bulkRecipeCount>0</bulkRecipeCount>
+      <displayPriority>800</displayPriority>
+    </recipeMaker>
+    <costList>
+      <Neutroamine>3</Neutroamine>
+      <Wolfein_MedicineIndustrial>3</Wolfein_MedicineIndustrial>
+      <MedicineUltratech>2</MedicineUltratech>
+    </costList>
+    <statBases>
+      <Beauty>-4</Beauty>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Mass>0.3</Mass>
+      <DeteriorationRate>2</DeteriorationRate>
+      <Flammability>0.7</Flammability>
+      <WorkToMake>2500</WorkToMake>
+      <MarketValue>1100</MarketValue>
+    </statBases>
+    <tradeTags>
+      <li>ExoticMisc</li>
+    </tradeTags>
+    <tradeability>Sellable</tradeability>
+    <thingSetMakerTags>
+      <li>RewardStandardHighFreq</li>
+    </thingSetMakerTags>
+  </ThingDef>
+
+</Defs>

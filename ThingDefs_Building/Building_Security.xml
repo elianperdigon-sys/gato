@@ -1,0 +1,1085 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--炮塔A-沃芬族哨戒速射机枪=====================================================================================-->
+  <ThingDef Name="Wolfein_Turret_A" ParentName="BuildingBase">
+    <defName>Wolfein_Turret_A</defName>
+    <label>Wolfein Heavy Sentry Rifle</label>
+    <description>The seemingly lightweight frame supports a high-caliber assault rifle, capable of effortlessly neutralizing enemies equipped with light to medium armor.</description>
+    <thingClass>Building_TurretGun</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>Wolfein/Building/Security/Base_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+      <drawOffset>(0,0,0)</drawOffset>
+      <damageData>
+        <rect>(0.3,0.3,1.4,1.4)</rect>
+      </damageData>
+      <shadowData>
+        <volume>(0.3,0.25,0.3)</volume>
+        <offset>(0,0,0)</offset>
+      </shadowData>
+    </graphicData>
+    <uiIconPath>Wolfein/Building/Security/Turret_A_UI</uiIconPath>
+    <uiIconScale>1.0</uiIconScale>
+    <altitudeLayer>Building</altitudeLayer>
+    <stealable>false</stealable>
+    <rotatable>false</rotatable>
+    <size>(1,1)</size>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <WorkToBuild>6000</WorkToBuild>
+      <Mass>15</Mass>
+      <Beauty>-15</Beauty>
+      <ShootingAccuracyTurret>1.00</ShootingAccuracyTurret>
+    </statBases>
+    <costList>
+      <Wolfein_AlloyMaterials>75</Wolfein_AlloyMaterials>
+      <ComponentIndustrial>5</ComponentIndustrial>
+    </costList>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <researchPrerequisites>
+      <li>Wolfein_TurretStandard</li>
+    </researchPrerequisites>
+    <tickerType>Normal</tickerType>
+    <comps>
+      <li Class="CompProperties_Stunnable">
+        <affectedDamageDefs>
+          <li>Stun</li>
+          <li>EMP</li>
+        </affectedDamageDefs>
+      </li>
+      <li Class="CompProperties_Explosive">
+        <wickTicks>240</wickTicks>
+        <explosiveRadius>3.9</explosiveRadius>
+        <explosiveDamageType>Bomb</explosiveDamageType>
+        <chanceNeverExplodeFromDamage>0.5</chanceNeverExplodeFromDamage>
+      </li>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>120</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+    </comps>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <hasTooltip>true</hasTooltip>
+    <killedLeavings>
+      <ChunkSlagSteel>1</ChunkSlagSteel>
+    </killedLeavings>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <building>
+      <combatPower>80</combatPower>
+      <buildingTags>
+      </buildingTags>
+      <ai_combatDangerous>true</ai_combatDangerous>
+      <turretGunDef>Wolfein_TurretGun_A</turretGunDef>
+      <turretBurstCooldownTime>4.8</turretBurstCooldownTime>
+      <turretBurstWarmupTime>0.4</turretBurstWarmupTime>
+      <turretTopOffset>(0,0)</turretTopOffset>
+      <turretTopDrawSize>2</turretTopDrawSize>
+    </building>
+    <placeWorkers>
+      <li>PlaceWorker_TurretTop</li>
+      <li>PlaceWorker_ShowTurretRadius</li>
+    </placeWorkers>
+    <designationCategory>Wolfein_Facilities</designationCategory>
+    <uiOrder>250</uiOrder>
+  </ThingDef>
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>Wolfein_TurretGun_A</defName>
+    <label>Wolfein Heavy Sentry Rifle</label>
+    <description>The seemingly lightweight frame supports a high-caliber assault rifle, capable of effortlessly neutralizing enemies equipped with light to medium armor.</description>
+    <graphicData>
+      <texPath>Wolfein/Building/Security/Turret_A</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <AccuracyTouch>0.8</AccuracyTouch>
+      <AccuracyShort>0.6</AccuracyShort>
+      <AccuracyMedium>0.5</AccuracyMedium>
+      <AccuracyLong>0.3</AccuracyLong>
+      <RangedWeapon_Cooldown>4.8</RangedWeapon_Cooldown>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>6.5</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <defaultProjectile>W_Bullet_Large</defaultProjectile>
+        <warmupTime>0.6</warmupTime>
+        <range>39.9</range>
+        <ticksBetweenBurstShots>0</ticksBetweenBurstShots>
+        <burstShotCount>1</burstShotCount>
+        <soundCast>Shot_Autocannon</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>6</muzzleFlashScale>
+      </li>
+    </verbs>
+  </ThingDef>
+
+  <!--炮塔B-沃芬族哨戒重型步枪=====================================================================================-->
+  <ThingDef ParentName="Wolfein_Turret_A">
+    <defName>Wolfein_Turret_B</defName>
+    <label>Wolfein Sentry Rapid-Fire Machine Gun</label>
+    <description>Equipped with a rapid-fire machine gun, it excels at dealing with lightly armored or unarmored targets, making it a standard defensive installation for corporate public infrastructure.</description>
+    <graphicData>
+      <texPath>Wolfein/Building/Security/Base_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <uiIconPath>Wolfein/Building/Security/Turret_B_UI</uiIconPath>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <WorkToBuild>6000</WorkToBuild>
+      <Mass>30</Mass>
+      <Beauty>-15</Beauty>
+      <ShootingAccuracyTurret>1.00</ShootingAccuracyTurret>
+    </statBases>
+    <costList Inherit="false">
+      <Wolfein_AlloyMaterials>75</Wolfein_AlloyMaterials>
+      <ComponentIndustrial>5</ComponentIndustrial>
+    </costList>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <building>
+      <combatPower>80</combatPower>
+      <buildingTags>
+      </buildingTags>
+      <ai_combatDangerous>true</ai_combatDangerous>
+      <turretGunDef>Wolfein_TurretGun_B</turretGunDef>
+      <turretBurstCooldownTime>6.8</turretBurstCooldownTime>
+      <turretBurstWarmupTime>0.4</turretBurstWarmupTime>
+      <turretTopOffset>(0,0)</turretTopOffset>
+      <turretTopDrawSize>2</turretTopDrawSize>
+    </building>
+    <designationCategory>Wolfein_Facilities</designationCategory>
+    <uiOrder>251</uiOrder>
+  </ThingDef>
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>Wolfein_TurretGun_B</defName>
+    <label>Wolfein Sentry Rapid-Fire Machine Gun</label>
+    <description>Equipped with a rapid-fire machine gun, it excels at dealing with lightly armored or unarmored targets, making it a standard defensive installation for corporate public infrastructure.</description>
+    <graphicData>
+      <texPath>Wolfein/Building/Security/Turret_B</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <AccuracyTouch>0.38</AccuracyTouch>
+      <AccuracyShort>0.32</AccuracyShort>
+      <AccuracyMedium>0.25</AccuracyMedium>
+      <AccuracyLong>0.15</AccuracyLong>
+      <RangedWeapon_Cooldown>6.8</RangedWeapon_Cooldown>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>6.5</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <defaultProjectile>W_Bullet_Small</defaultProjectile>
+        <warmupTime>0.6</warmupTime>
+        <range>34.9</range>
+        <ticksBetweenBurstShots>6</ticksBetweenBurstShots>
+        <burstShotCount>8</burstShotCount>
+        <soundCast>GunShotA</soundCast>
+        <soundCastTail>GunTail_Light</soundCastTail>
+        <muzzleFlashScale>6</muzzleFlashScale>
+      </li>
+    </verbs>
+  </ThingDef>
+
+  <!--炮塔D-沃芬族双联速射机枪炮塔=================================================================================-->
+  <ThingDef Name="Wolfein_Turret_D" ParentName="BuildingBase">
+    <defName>Wolfein_Turret_D</defName>
+    <label>Wolfein Twin-Barrel Autocannon Turret</label>
+    <description>Mounted with dual high-caliber rapid-fire machine guns, this turret can unleash a torrent of bullets in mere seconds—more than enough to tear through the armor of heavy mech units.</description>
+    <thingClass>Building_TurretGun</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>Wolfein/Building/Security/Base_Medium</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(5,5)</drawSize>
+      <drawOffset>(0,0,0)</drawOffset>
+      <damageData>
+        <rect>(0.3,0.3,1.4,1.4)</rect>
+      </damageData>
+      <shadowData>
+        <volume>(2.6,0.6,1.7)</volume>
+        <offset>(0,0,-0.4)</offset>
+      </shadowData>
+    </graphicData>
+    <uiIconPath>Wolfein/Building/Security/Turret_D_UI</uiIconPath>
+    <uiIconScale>1.0</uiIconScale>
+    <altitudeLayer>Building</altitudeLayer>
+    <stealable>false</stealable>
+    <rotatable>false</rotatable>
+    <size>(3,3)</size>
+    <statBases>
+      <MaxHitPoints>1400</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <WorkToBuild>18000</WorkToBuild>
+      <Mass>30</Mass>
+      <Beauty>-15</Beauty>
+      <ShootingAccuracyTurret>1.00</ShootingAccuracyTurret>
+    </statBases>
+    <costList>
+      <Wolfein_AlloyMaterials>175</Wolfein_AlloyMaterials>
+      <ComponentIndustrial>16</ComponentIndustrial>
+      <Wolfein_ElectronicComponent>1</Wolfein_ElectronicComponent>
+      <Wolfein_MechanicalComponent>1</Wolfein_MechanicalComponent>
+    </costList>
+    <researchPrerequisites>
+      <li>Wolfein_TurretStandardII</li>
+    </researchPrerequisites>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <researchPrerequisites>
+      <li>Wolfein_TurretStandardII</li>
+    </researchPrerequisites>
+    <tickerType>Normal</tickerType>
+    <comps>
+      <li Class="CompProperties_Stunnable">
+        <affectedDamageDefs>
+          <li>Stun</li>
+          <li>EMP</li>
+        </affectedDamageDefs>
+      </li>
+      <li Class="CompProperties_Explosive">
+        <wickTicks>240</wickTicks>
+        <explosiveRadius>6.9</explosiveRadius>
+        <explosiveDamageType>Bomb</explosiveDamageType>
+        <chanceNeverExplodeFromDamage>0.5</chanceNeverExplodeFromDamage>
+      </li>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>450</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Refuelable">
+        <fuelLabel>Shots until barrel change</fuelLabel>
+        <fuelGizmoLabel>Barrel durability</fuelGizmoLabel>
+        <outOfFuelMessage>Needs new barrel</outOfFuelMessage>
+        <fuelFilter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </fuelFilter>
+        <fuelCapacity>400</fuelCapacity>
+        <fuelMultiplier>2</fuelMultiplier>
+        <initialFuelPercent>1</initialFuelPercent>
+        <autoRefuelPercent>0.5</autoRefuelPercent>
+        <showFuelGizmo>true</showFuelGizmo>
+        <minimumFueledThreshold>1</minimumFueledThreshold>
+        <factorByDifficulty>true</factorByDifficulty>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <fuelIconPath>UI/Overlays/Barrel</fuelIconPath>
+      </li>
+    </comps>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <hasTooltip>true</hasTooltip>
+    <killedLeavings>
+      <ChunkSlagSteel>5</ChunkSlagSteel>
+    </killedLeavings>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <building>
+      <combatPower>225</combatPower>
+      <buildingTags>
+      </buildingTags>
+      <ai_combatDangerous>true</ai_combatDangerous>
+      <turretGunDef>Wolfein_TurretGun_D</turretGunDef>
+      <turretBurstCooldownTime>6</turretBurstCooldownTime>
+      <turretBurstWarmupTime>2</turretBurstWarmupTime>
+      <turretTopOffset>(0,0)</turretTopOffset>
+      <turretTopDrawSize>5</turretTopDrawSize>
+    </building>
+    <placeWorkers>
+      <li>PlaceWorker_TurretTop</li>
+      <li>PlaceWorker_ShowTurretRadius</li>
+    </placeWorkers>
+    <designationCategory>Wolfein_Facilities</designationCategory>
+    <uiOrder>265</uiOrder>
+  </ThingDef>
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>Wolfein_TurretGun_D</defName>
+    <label>Wolfein Twin-Barrel Autocannon Turret</label>
+    <description>Mounted with dual high-caliber rapid-fire machine guns, this turret can unleash a torrent of bullets in mere seconds—more than enough to tear through the armor of heavy mech units.</description>
+    <graphicData>
+      <texPath>Wolfein/Building/Security/Turret_D</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <AccuracyTouch>0.6</AccuracyTouch>
+      <AccuracyShort>0.55</AccuracyShort>
+      <AccuracyMedium>0.55</AccuracyMedium>
+      <AccuracyLong>0.45</AccuracyLong>
+      <RangedWeapon_Cooldown>6</RangedWeapon_Cooldown>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>6.5</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <defaultProjectile>W_Bullet_TurretD</defaultProjectile>
+        <warmupTime>1</warmupTime>
+        <range>41.9</range>
+        <minRange>4.9</minRange>
+        <ticksBetweenBurstShots>3</ticksBetweenBurstShots>
+        <burstShotCount>40</burstShotCount>
+        <soundCast>Shot_Autocannon</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>6</muzzleFlashScale>
+        <consumeFuelPerShot>1</consumeFuelPerShot>
+      </li>
+    </verbs>
+  </ThingDef>
+  <ThingDef ParentName="WolfeinBaseBullet">
+    <defName>W_Bullet_TurretD</defName>
+    <label>Wolfein Large Caliber Bullet</label>
+    <thingClass>AncotLibrary.Bullet_LongBarrelAdaptive</thingClass>
+    <graphicData>
+      <texPath>Wolfein/Weapon/Bullet_Large</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>22</damageAmountBase>
+      <stoppingPower>1.5</stoppingPower>
+      <armorPenetrationBase>0.32</armorPenetrationBase>
+      <speed>145</speed>
+    </projectile>
+    <modExtensions>
+      <li Class="AncotLibrary.ModExtension_Bullet_LongBarrelAdaptive">
+        <barrelLength>3</barrelLength>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!--炮塔E-沃芬族火箭炮塔========================================================================================-->
+  <ThingDef ParentName="Wolfein_Turret_D">
+    <defName>Wolfein_Turret_E</defName>
+    <label>Wolfein Rocket Turret</label>
+    <thingClass>AncotLibrary.Building_TurretGunForceAiming</thingClass>
+    <description>Equipped with a multi-barrel rocket launcher, this turret can shred enemies to pieces at mid-range. However, its long firing intervals and minimal armor mean it requires support from other units to stay operational.</description>
+    <uiIconPath>Wolfein/Building/Security/Turret_E_UI</uiIconPath>
+    <statBases>
+      <MaxHitPoints>1400</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <WorkToBuild>18000</WorkToBuild>
+      <Mass>30</Mass>
+      <Beauty>-15</Beauty>
+      <ShootingAccuracyTurret>1.00</ShootingAccuracyTurret>
+    </statBases>
+    <costList Inherit="false">
+      <Wolfein_AlloyMaterials>175</Wolfein_AlloyMaterials>
+      <ComponentIndustrial>16</ComponentIndustrial>
+      <Wolfein_ElectronicComponent>1</Wolfein_ElectronicComponent>
+      <Wolfein_MechanicalComponent>1</Wolfein_MechanicalComponent>
+    </costList>
+    <researchPrerequisites>
+      <li>Wolfein_TurretStandardII</li>
+    </researchPrerequisites>
+    <comps Inherit="false">
+      <li Class="CompProperties_Stunnable">
+        <affectedDamageDefs>
+          <li>Stun</li>
+          <li>EMP</li>
+        </affectedDamageDefs>
+      </li>
+      <li Class="CompProperties_Explosive">
+        <wickTicks>240</wickTicks>
+        <explosiveRadius>6.9</explosiveRadius>
+        <explosiveDamageType>Bomb</explosiveDamageType>
+        <chanceNeverExplodeFromDamage>0.5</chanceNeverExplodeFromDamage>
+      </li>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>450</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Refuelable">
+        <fuelLabel>Shots until barrel change</fuelLabel>
+        <fuelGizmoLabel>Barrel durability</fuelGizmoLabel>
+        <outOfFuelMessage>Needs new barrel</outOfFuelMessage>
+        <fuelFilter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </fuelFilter>
+        <fuelCapacity>200</fuelCapacity>
+        <fuelMultiplier>1</fuelMultiplier>
+        <initialFuelPercent>1</initialFuelPercent>
+        <autoRefuelPercent>0.5</autoRefuelPercent>
+        <showFuelGizmo>true</showFuelGizmo>
+        <minimumFueledThreshold>1</minimumFueledThreshold>
+        <factorByDifficulty>true</factorByDifficulty>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <fuelIconPath>UI/Overlays/Barrel</fuelIconPath>
+      </li>
+    </comps>
+    <building>
+      <combatPower>225</combatPower>
+      <buildingTags>
+      </buildingTags>
+      <ai_combatDangerous>true</ai_combatDangerous>
+      <turretGunDef>Wolfein_TurretGun_E</turretGunDef>
+      <turretBurstCooldownTime>20</turretBurstCooldownTime>
+      <turretBurstWarmupTime>4</turretBurstWarmupTime>
+      <turretTopOffset>(0,0)</turretTopOffset>
+      <turretTopDrawSize>5</turretTopDrawSize>
+    </building>
+    <designationCategory>Wolfein_Facilities</designationCategory>
+    <uiOrder>270</uiOrder>
+  </ThingDef>
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>Wolfein_TurretGun_E</defName>
+    <label>Wolfein Rocket Turret</label>
+    <description>Equipped with a multi-barrel rocket launcher, this turret can shred enemies to pieces at mid-range. However, its long firing intervals and minimal armor mean it requires support from other units to stay operational.</description>
+    <graphicData>
+      <texPath>Wolfein/Building/Security/Turret_E</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <AccuracyTouch>0.85</AccuracyTouch>
+      <AccuracyShort>0.78</AccuracyShort>
+      <AccuracyMedium>0.65</AccuracyMedium>
+      <AccuracyLong>0.5</AccuracyLong>
+      <RangedWeapon_Cooldown>20</RangedWeapon_Cooldown>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>6.5</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <defaultProjectile>W_Bullet_Missile_TurretE</defaultProjectile>
+        <requireLineOfSight>false</requireLineOfSight>
+        <warmupTime>4</warmupTime>
+        <range>52</range>
+        <minRange>4.9</minRange>
+        <forcedMissRadius>3.5</forcedMissRadius>
+        <ticksBetweenBurstShots>10</ticksBetweenBurstShots>
+        <burstShotCount>6</burstShotCount>
+        <soundCast>Shot_IncendiaryLauncher</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>6</muzzleFlashScale>
+        <consumeFuelPerShot>5</consumeFuelPerShot>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+      </li>
+    </verbs>
+  </ThingDef>
+
+  <!--抵抗军炮塔A-抵抗军哨戒重型步枪===============================================================================-->
+  <ThingDef ParentName="Wolfein_Turret_A">
+    <defName>Wolfein_RebelTurret_A</defName>
+    <label>Wolfein Resistance Sentry Rifle</label>
+    <description>A sentry rifle turret fielded by the Wolfein Resistance Army. Cheap enough to be found even in the camps of Resistance patrol units.</description>
+    <thingClass>Building_TurretGun</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>Wolfein/Building/Security/Base_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+      <drawOffset>(0,0,0)</drawOffset>
+      <damageData>
+        <rect>(0.3,0.3,1.4,1.4)</rect>
+      </damageData>
+    </graphicData>
+    <uiIconPath>Wolfein/Building/Security/RebelTurret_A_UI</uiIconPath>
+    <uiIconScale>1.0</uiIconScale>
+    <altitudeLayer>Building</altitudeLayer>
+    <stealable>false</stealable>
+    <rotatable>false</rotatable>
+    <size>(1,1)</size>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <WorkToBuild>3500</WorkToBuild>
+      <Mass>15</Mass>
+      <Beauty>-15</Beauty>
+      <ShootingAccuracyTurret>1.00</ShootingAccuracyTurret>
+    </statBases>
+    <costList Inherit="False">
+      <Steel>100</Steel>
+      <ComponentIndustrial>5</ComponentIndustrial>
+    </costList>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <researchPrerequisites>
+      <li>Wolfein_TurretStandard</li>
+    </researchPrerequisites>
+    <tickerType>Normal</tickerType>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <hasTooltip>true</hasTooltip>
+    <killedLeavings>
+      <ChunkSlagSteel>1</ChunkSlagSteel>
+    </killedLeavings>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <building>
+      <combatPower>60</combatPower>
+      <buildingTags>
+      </buildingTags>
+      <ai_combatDangerous>true</ai_combatDangerous>
+      <turretGunDef>Wolfein_RebelTurretGun_A</turretGunDef>
+      <turretBurstCooldownTime>4.8</turretBurstCooldownTime>
+      <turretBurstWarmupTime>0.4</turretBurstWarmupTime>
+      <turretTopOffset>(0,0)</turretTopOffset>
+      <turretTopDrawSize>2</turretTopDrawSize>
+    </building>
+    <placeWorkers>
+      <li>PlaceWorker_TurretTop</li>
+      <li>PlaceWorker_ShowTurretRadius</li>
+    </placeWorkers>
+    <designationCategory>Wolfein_Facilities</designationCategory>
+    <uiOrder>252</uiOrder>
+  </ThingDef>
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>Wolfein_RebelTurretGun_A</defName>
+    <label>Wolfein Resistance Sentry Rifle</label>
+    <description>A rifle designed for installation on Resistance turrets. Its low cost comes at the expense of performance.</description>
+    <graphicData>
+      <texPath>Wolfein/Building/Security/RebelTurret_A</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <AccuracyTouch>0.7</AccuracyTouch>
+      <AccuracyShort>0.48</AccuracyShort>
+      <AccuracyMedium>0.35</AccuracyMedium>
+      <AccuracyLong>0.15</AccuracyLong>
+      <RangedWeapon_Cooldown>4.8</RangedWeapon_Cooldown>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>6.5</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <defaultProjectile>W_Bullet_Large</defaultProjectile>
+        <warmupTime>0.9</warmupTime>
+        <range>30</range>
+        <ticksBetweenBurstShots>0</ticksBetweenBurstShots>
+        <burstShotCount>1</burstShotCount>
+        <soundCast>Shot_Autocannon</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>6</muzzleFlashScale>
+      </li>
+    </verbs>
+  </ThingDef>
+
+  <!--抵抗军炮塔B-抵抗军哨戒速射机枪===============================================================================-->
+  <ThingDef ParentName="Wolfein_Turret_A">
+    <defName>Wolfein_RebelTurret_B</defName>
+    <label>Wolfein Resistance Sentry Machine Gun</label>
+    <description>A machine-gun turret fielded by the Resistance, designed to provide suppressive fire at short to medium range.</description>
+    <graphicData>
+      <texPath>Wolfein/Building/Security/Base_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <uiIconPath>Wolfein/Building/Security/RebelTurret_B_UI</uiIconPath>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <WorkToBuild>3500</WorkToBuild>
+      <Mass>30</Mass>
+      <Beauty>-15</Beauty>
+      <ShootingAccuracyTurret>1.00</ShootingAccuracyTurret>
+    </statBases>
+    <costList Inherit="False">
+      <Steel>100</Steel>
+      <ComponentIndustrial>5</ComponentIndustrial>
+    </costList>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <building>
+      <combatPower>60</combatPower>
+      <buildingTags>
+      </buildingTags>
+      <ai_combatDangerous>true</ai_combatDangerous>
+      <turretGunDef>Wolfein_RebelTurretGun_B</turretGunDef>
+      <turretBurstCooldownTime>6.8</turretBurstCooldownTime>
+      <turretBurstWarmupTime>0.4</turretBurstWarmupTime>
+      <turretTopOffset>(0,0)</turretTopOffset>
+      <turretTopDrawSize>2</turretTopDrawSize>
+    </building>
+    <designationCategory>Wolfein_Facilities</designationCategory>
+    <uiOrder>253</uiOrder>
+  </ThingDef>
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>Wolfein_RebelTurretGun_B</defName>
+    <label>Wolfein Sentry Rapid-Fire Machine Gun</label>
+    <description>Resistance Sentry Machine Gun. Its devastating close-range firepower comes at the cost of becoming wildly inaccurate at longer ranges.</description>
+    <graphicData>
+      <texPath>Wolfein/Building/Security/RebelTurret_B</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <AccuracyTouch>0.33</AccuracyTouch>
+      <AccuracyShort>0.28</AccuracyShort>
+      <AccuracyMedium>0.20</AccuracyMedium>
+      <AccuracyLong>0.08</AccuracyLong>
+      <RangedWeapon_Cooldown>6.8</RangedWeapon_Cooldown>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>6.5</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <defaultProjectile>W_Bullet_Small</defaultProjectile>
+        <warmupTime>0.9</warmupTime>
+        <range>30</range>
+        <ticksBetweenBurstShots>6</ticksBetweenBurstShots>
+        <burstShotCount>6</burstShotCount>
+        <soundCast>GunShotA</soundCast>
+        <soundCastTail>GunTail_Light</soundCastTail>
+        <muzzleFlashScale>6</muzzleFlashScale>
+      </li>
+    </verbs>
+  </ThingDef>
+
+  <!--抵抗军炮塔C-抵抗军哨戒霰弹枪=================================================================================-->
+  <ThingDef ParentName="Wolfein_Turret_A">
+    <defName>Wolfein_RebelTurret_C</defName>
+    <label>Wolfein Resistance Sentry Shotgun</label>
+    <description>A sentry shotgun fielded by the Resistance, designed specifically for close-quarters defense. Anyone unlucky enough to encounter one indoors rarely walks away in one piece.</description>
+    <graphicData>
+      <texPath>Wolfein/Building/Security/Base_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <uiIconPath>Wolfein/Building/Security/RebelTurret_C_UI</uiIconPath>
+    <statBases>
+      <MaxHitPoints>550</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <WorkToBuild>3500</WorkToBuild>
+      <Mass>30</Mass>
+      <Beauty>-15</Beauty>
+      <ShootingAccuracyTurret>1.00</ShootingAccuracyTurret>
+    </statBases>
+    <costList Inherit="False">
+      <Steel>100</Steel>
+      <ComponentIndustrial>5</ComponentIndustrial>
+    </costList>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <building>
+      <combatPower>60</combatPower>
+      <buildingTags>
+      </buildingTags>
+      <ai_combatDangerous>true</ai_combatDangerous>
+      <turretGunDef>Wolfein_RebelTurretGun_C</turretGunDef>
+      <turretBurstCooldownTime>7.5</turretBurstCooldownTime>
+      <turretBurstWarmupTime>0.4</turretBurstWarmupTime>
+      <turretTopOffset>(0,0)</turretTopOffset>
+      <turretTopDrawSize>2</turretTopDrawSize>
+    </building>
+    <designationCategory>Wolfein_Facilities</designationCategory>
+    <uiOrder>254</uiOrder>
+  </ThingDef>
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>Wolfein_RebelTurretGun_C</defName>
+    <label>Wolfein Resistance Sentry Shotgun</label>
+    <description>A shotgun designed for installation on turrets. Its devastating effectiveness against unarmored targets comes at the cost of virtually no armor penetration.</description>
+    <graphicData>
+      <texPath>Wolfein/Building/Security/RebelTurret_C</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <AccuracyTouch>0.90</AccuracyTouch>
+      <AccuracyShort>0.85</AccuracyShort>
+      <AccuracyMedium>0.7</AccuracyMedium>
+      <AccuracyLong>0.2</AccuracyLong>
+      <RangedWeapon_Cooldown>7.5</RangedWeapon_Cooldown>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>6.5</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <defaultProjectile>W_Bullet_Shrapnel</defaultProjectile>
+        <warmupTime>0.9</warmupTime>
+        <range>15</range>
+        <ticksBetweenBurstShots>6</ticksBetweenBurstShots>
+        <burstShotCount>3</burstShotCount>
+        <soundCast>GunShotA</soundCast>
+        <soundCastTail>GunTail_Light</soundCastTail>
+        <muzzleFlashScale>6</muzzleFlashScale>
+      </li>
+    </verbs>
+  </ThingDef>
+
+  <!--抵抗军炮塔D-抵抗军哨戒火箭===================================================================================-->
+  <ThingDef ParentName="Wolfein_Turret_A">
+    <defName>Wolfein_RebelTurret_D</defName>
+    <label>Wolfein Resistance Rocket Sentry</label>
+    <description>A sentry rocket launcher fielded by the Wolfein Resistance Army. Even heavy mechanoids have to think twice when facing it.</description>
+    <graphicData>
+      <texPath>Wolfein/Building/Security/Base_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <uiIconPath>Wolfein/Building/Security/RebelTurret_D_UI</uiIconPath>
+    <statBases>
+      <MaxHitPoints>400</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <WorkToBuild>4500</WorkToBuild>
+      <Mass>30</Mass>
+      <Beauty>-15</Beauty>
+      <ShootingAccuracyTurret>1.00</ShootingAccuracyTurret>
+    </statBases>
+    <costList Inherit="False">
+      <Steel>150</Steel>
+      <ComponentIndustrial>7</ComponentIndustrial>
+    </costList>
+    <researchPrerequisites>
+      <li>Wolfein_BlastWeapon</li>
+    </researchPrerequisites>
+    <building>
+      <combatPower>90</combatPower>
+      <ai_combatDangerous>true</ai_combatDangerous>
+      <turretGunDef>Wolfein_RebelTurretGun_D</turretGunDef>
+      <turretBurstCooldownTime>10.5</turretBurstCooldownTime>
+      <turretBurstWarmupTime>0.8</turretBurstWarmupTime>
+      <turretTopOffset>(0,0)</turretTopOffset>
+      <turretTopDrawSize>2</turretTopDrawSize>
+    </building>
+    <designationCategory>Wolfein_Facilities</designationCategory>
+    <uiOrder>255</uiOrder>
+  </ThingDef>
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>Wolfein_RebelTurretGun_D</defName>
+    <label>Wolfein Resistance Rocket Sentry</label>
+    <description>An anti-materiel rocket launcher mounted on Resistance turrets. Its automatic heavy-target firepower comes at the cost of a poor identification system, making it prone to misidentifying friend and foe.</description>
+    <graphicData>
+      <texPath>Wolfein/Building/Security/RebelTurret_D</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <AccuracyTouch>0.95</AccuracyTouch>
+      <AccuracyShort>0.85</AccuracyShort>
+      <AccuracyMedium>0.75</AccuracyMedium>
+      <AccuracyLong>0.65</AccuracyLong>
+      <RangedWeapon_Cooldown>10.5</RangedWeapon_Cooldown>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>12</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <defaultProjectile>W_Bullet_Missile</defaultProjectile>
+        <warmupTime>1.4</warmupTime>
+        <range>40</range>
+        <minRange>3</minRange>
+        <ticksBetweenBurstShots>0</ticksBetweenBurstShots>
+        <burstShotCount>1</burstShotCount>
+        <forcedMissRadius>3</forcedMissRadius>
+        <soundCast>Shot_IncendiaryLauncher</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>10</muzzleFlashScale>
+      </li>
+    </verbs>
+  </ThingDef>
+
+  <!--麻醉炮塔A-麻醉榴弹炮塔======================================================================================-->
+  <ThingDef ParentName="Wolfein_Turret_A">
+    <defName>Wolfein_AIPTTurret_A</defName>
+    <label>Wolfein Anesthetic Grenade Turret</label>
+    <thingClass>AncotLibrary.Building_TurretGunForceAiming</thingClass>
+    <description>A zone-control turret equipped with an anesthetic grenade launcher. It fires anesthetic gas grenades at distant targets, releasing a cloud of gas that gradually incapacitates hostile personnel and anomalous organisms within the area. It is particularly effective for subduing unusual targets that are difficult to control with conventional weapons.</description>
+    <graphicData>
+      <texPath>Wolfein/Building/Security/Base_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+      <drawOffset>(0,0,0)</drawOffset>
+      <damageData>
+        <rect>(0.3,0.3,1.4,1.4)</rect>
+      </damageData>
+    </graphicData>
+    <uiIconPath>Wolfein/Building/Security/AIPTTurret_A_UI</uiIconPath>
+    <statBases>
+      <MaxHitPoints>450</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <WorkToBuild>7000</WorkToBuild>
+      <Mass>18</Mass>
+      <Beauty>-15</Beauty>
+      <ShootingAccuracyTurret>1.00</ShootingAccuracyTurret>
+    </statBases>
+    <costList Inherit="false">
+      <Wolfein_AlloyMaterials>150</Wolfein_AlloyMaterials>
+      <ComponentIndustrial>10</ComponentIndustrial>
+      <Wolfein_ElectronicComponent>1</Wolfein_ElectronicComponent>
+    </costList>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <building>
+      <combatPower>70</combatPower>
+      <buildingTags>
+      </buildingTags>
+      <ai_combatDangerous>true</ai_combatDangerous>
+      <turretGunDef>Wolfein_AIPTTurretGun_A</turretGunDef>
+      <turretBurstCooldownTime>10</turretBurstCooldownTime>
+      <turretBurstWarmupTime>1.0</turretBurstWarmupTime>
+      <turretTopOffset>(0,0)</turretTopOffset>
+      <turretTopDrawSize>2</turretTopDrawSize>
+    </building>
+    <!--消除红字-->
+    <placeWorkers Inherit="false">
+      <li>PlaceWorker_TurretTop</li>
+      <li>Wolfein.PlaceWorker_ShowTurretRadiusInherited</li>
+    </placeWorkers>
+    <designationCategory>Wolfein_Facilities</designationCategory>
+    <uiOrder>258</uiOrder>
+  </ThingDef>
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>Wolfein_AIPTTurretGun_A</defName>
+    <label>Wolfein Anesthetic Grenade Launcher</label>
+    <description>A heavy launcher module designed to fire anesthetic gas grenades over long distances. Its design is intended not only for conventional personnel targets, but also for anomalous organisms that require non-lethal means of suppression.</description>
+    <graphicData>
+      <texPath>Wolfein/Building/Security/AIPTTurret_A</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <AccuracyTouch>0.85</AccuracyTouch>
+      <AccuracyShort>0.75</AccuracyShort>
+      <AccuracyMedium>0.60</AccuracyMedium>
+      <AccuracyLong>0.40</AccuracyLong>
+      <RangedWeapon_Cooldown>10</RangedWeapon_Cooldown>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>7.5</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>Wolfein.Verb_ShootAnestheticTurret</verbClass>
+        <defaultProjectile>W_Bullet_AnesthesiaGrenade</defaultProjectile>
+        <warmupTime>1</warmupTime>
+        <range>25</range>
+        <minRange>3</minRange>
+        <burstShotCount>1</burstShotCount>
+        <soundCast>Shot_IncendiaryLauncher</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>6</muzzleFlashScale>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+      </li>
+    </verbs>
+  </ThingDef>
+
+  <!--麻醉炮塔B-麻醉镇压炮塔======================================================================================-->
+  <ThingDef ParentName="Wolfein_Turret_A">
+    <defName>Wolfein_Turret_G</defName>
+    <label>Wolfein Anesthetic Suppression Turret</label>
+    <thingClass>AncotLibrary.Building_TurretGunForceAiming</thingClass>
+    <description>A zone-control turret designed specifically for detention facilities. It continuously releases anesthetic gas around itself, gradually incapacitating prisoners attempting to escape or incite a riot. Rather than causing injury, it is intended to rapidly restore order without the use of lethal force.</description>
+    <graphicData>
+      <texPath>Wolfein/Building/Security/Turret_G</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+      <drawOffset>(0,0,0)</drawOffset>
+      <damageData>
+        <rect>(0.3,0.3,1.4,1.4)</rect>
+      </damageData>
+      <shadowData>
+        <volume>(0.9,0.4,0.8)</volume>
+        <offset>(0,0,-0.12)</offset>
+      </shadowData>
+    </graphicData>
+    <uiIconPath>Wolfein/Building/Security/Turret_G_UI</uiIconPath>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <WorkToBuild>9000</WorkToBuild>
+      <Mass>35</Mass>
+      <Beauty>-15</Beauty>
+      <ShootingAccuracyTurret>1.00</ShootingAccuracyTurret>
+    </statBases>
+    <costList Inherit="false">
+      <Wolfein_AlloyMaterials>150</Wolfein_AlloyMaterials>
+      <ComponentIndustrial>12</ComponentIndustrial>
+      <Wolfein_ElectronicComponent>2</Wolfein_ElectronicComponent>
+    </costList>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <building>
+      <combatPower>90</combatPower>
+      <buildingTags>
+      </buildingTags>
+      <ai_combatDangerous>true</ai_combatDangerous>
+      <turretGunDef>Wolfein_TurretGun_G</turretGunDef>
+      <turretBurstCooldownTime>20.0</turretBurstCooldownTime>
+      <turretBurstWarmupTime>1.0</turretBurstWarmupTime>
+      <turretTopOffset>(0,0)</turretTopOffset>
+      <turretTopDrawSize>0</turretTopDrawSize>
+    </building>
+    <designationCategory>Wolfein_Facilities</designationCategory>
+    <uiOrder>259</uiOrder>
+  </ThingDef>
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>Wolfein_TurretGun_G</defName>
+    <label>Wolfein Anesthetic Gas Dispenser</label>
+    <description>A zone-control module designed to release anesthetic gas and maintain a continuous cloud around the device. Primarily intended for detention facilities, it rapidly subdues prisoners attempting to escape or incite a riot.</description>
+    <graphicData>
+      <texPath>Wolfein/Building/Security/Turret_B</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <AccuracyTouch>0.90</AccuracyTouch>
+      <AccuracyShort>0.80</AccuracyShort>
+      <AccuracyMedium>0.65</AccuracyMedium>
+      <AccuracyLong>0.50</AccuracyLong>
+      <RangedWeapon_Cooldown>20.0</RangedWeapon_Cooldown>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>10</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <defaultProjectile>W_Bullet_AnesthesiaGrenade_B</defaultProjectile>
+        <warmupTime>1.0</warmupTime>
+        <range>6</range>
+        <minRange>0</minRange>
+        <burstShotCount>1</burstShotCount>
+        <soundCast>CryptosleepCasket_Eject</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>8</muzzleFlashScale>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+      </li>
+    </verbs>
+  </ThingDef>
+
+  <!--炮塔F-沃芬族自动迫击炮======================================================================================-->
+  <ThingDef ParentName="Wolfein_Turret_D">
+    <defName>Wolfein_Turret_F</defName>
+    <label>Wolfein Automatic Mortar</label>
+    <description>A large automated mortar equipped with heavy ammunition and a reinforced firing assembly, designed for wide-area fire support. Its shells deliver a massive blast radius and devastating power, but the long reload and cooldown time limits its rate of fire.When necessary, personnel can manually control its aim and designate targets.</description>
+    <thingClass>Wolfein.Building_AutoMortar</thingClass>
+    <uiIconPath>Wolfein/Building/Security/Turret_F_UI</uiIconPath>
+    <statBases>
+      <MaxHitPoints>1400</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <WorkToBuild>18000</WorkToBuild>
+      <Mass>30</Mass>
+      <Beauty>-15</Beauty>
+      <ShootingAccuracyTurret>0.9</ShootingAccuracyTurret>
+    </statBases>
+    <costList Inherit="false">
+      <Wolfein_AlloyMaterials>260</Wolfein_AlloyMaterials>
+      <ComponentIndustrial>28</ComponentIndustrial>
+      <Wolfein_ElectronicComponent>2</Wolfein_ElectronicComponent>
+      <Wolfein_MechanicalComponent>2</Wolfein_MechanicalComponent>
+    </costList>
+    <researchPrerequisites>
+      <li>Wolfein_TurretStandardII</li>
+      <li>Mortars</li>
+      <li>Wolfein_BlastWeapon</li>
+    </researchPrerequisites>
+    <comps Inherit="false">
+      <li Class="CompProperties_Stunnable">
+        <affectedDamageDefs>
+          <li>Stun</li>
+          <li>EMP</li>
+        </affectedDamageDefs>
+      </li>
+      <li Class="CompProperties_Explosive">
+        <wickTicks>240</wickTicks>
+        <explosiveRadius>6.9</explosiveRadius>
+        <explosiveDamageType>Bomb</explosiveDamageType>
+        <chanceNeverExplodeFromDamage>0.5</chanceNeverExplodeFromDamage>
+      </li>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>400</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="Wolfein.CompProperties_OperatableMortar" />
+      <li Class="CompProperties_Refuelable">
+        <fuelLabel>Shots until barrel change</fuelLabel>
+        <fuelGizmoLabel>Barrel durability</fuelGizmoLabel>
+        <outOfFuelMessage>Needs new barrel</outOfFuelMessage>
+        <fuelFilter>
+          <thingDefs>
+            <li>ComponentSpacer</li>
+          </thingDefs>
+        </fuelFilter>
+        <fuelCapacity>5</fuelCapacity>
+        <fuelMultiplier>0.5</fuelMultiplier>
+        <initialFuelPercent>1</initialFuelPercent>
+        <autoRefuelPercent>0.5</autoRefuelPercent>
+        <showFuelGizmo>true</showFuelGizmo>
+        <minimumFueledThreshold>1</minimumFueledThreshold>
+        <factorByDifficulty>true</factorByDifficulty>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <fuelIconPath>UI/Overlays/Barrel</fuelIconPath>
+      </li>
+    </comps>
+    <placeWorkers Inherit="false">
+      <li>PlaceWorker_TurretTop</li>
+    </placeWorkers>
+    <building>
+      <combatPower>260</combatPower>
+      <buildingTags>
+      </buildingTags>
+      <ai_combatDangerous>false</ai_combatDangerous>
+      <turretGunDef>Wolfein_TurretGun_F</turretGunDef>
+      <turretBurstWarmupTime>6.0</turretBurstWarmupTime>
+      <turretBurstCooldownTime>50</turretBurstCooldownTime>
+      <turretTopOffset>(0,0)</turretTopOffset>
+      <turretTopDrawSize>5</turretTopDrawSize>
+    </building>
+    <designationCategory>Wolfein_Facilities</designationCategory>
+    <uiOrder>275</uiOrder>
+  </ThingDef>
+  <ThingDef ParentName="BaseArtilleryWeapon">
+    <defName>Wolfein_TurretGun_F</defName>
+    <label>Wolfein Automatic Mortar</label>
+    <description>A standalone turret assembly for a heavy automated mortar, equipped with a large-caliber mortar and an automatic loading mechanism. Its substantial size is built around delivering long-range, wide-area fire support.</description>
+    <graphicData>
+      <texPath>Wolfein/Building/Security/Turret_F</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <uiIconScale>1.25</uiIconScale>
+    <weaponTags>
+      <li>Artillery_BaseDestroyer</li>
+    </weaponTags>
+    <statBases>
+      <RangedWeapon_Cooldown>50</RangedWeapon_Cooldown>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>15</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>Wolfein.Verb_ShootFullExplosionRing</verbClass>
+        <defaultProjectile>W_Bullet_Shell_HighExplosive</defaultProjectile>
+        <forcedMissRadius>3</forcedMissRadius>
+        <ai_AvoidFriendlyFireRadius>3</ai_AvoidFriendlyFireRadius>
+        <warmupTime>6</warmupTime>
+        <minRange>35</minRange>
+        <range>500</range>
+        <burstShotCount>1</burstShotCount>
+        <soundCast>Mortar_LaunchA</soundCast>
+        <soundCastTail>GunTail_Light</soundCastTail>
+        <muzzleFlashScale>16</muzzleFlashScale>
+        <requireLineOfSight>false</requireLineOfSight>
+        <consumeFuelPerShot>1</consumeFuelPerShot>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+      </li>
+    </verbs>
+  </ThingDef>
+
+</Defs>

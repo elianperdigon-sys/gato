@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <SitePartDef Name="Wolfein_ShuttleCrashed">
+    <defName>Wolfein_ShuttleCrashed</defName>
+    <label>Crashed MegaCorp Transport</label>
+    <description>A heavy transport developed by the Wolfein military MegaCorp has crash-landed near the colony, sustaining severe damage. The wreckage still radiates residual heat, and the pilot and accompanying personnel are present, attempting to secure the site.\n\nResistance forces may have tracked this location and could strike at any moment. Anyone approaching should exercise caution, as this area is likely to become the center of combat.</description>
+    <workerClass>SitePartWorker</workerClass>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>Wolfein/Icon/ShuttleCrashed</expandingIconTexture>
+    <forceExitAndRemoveMapCountdownDurationDays>3</forceExitAndRemoveMapCountdownDurationDays>
+    <wantsThreatPoints>true</wantsThreatPoints>
+    <minThreatPoints>400</minThreatPoints>
+    <minMapSize>(75,1,75)</minMapSize>
+    <tags>
+      <li>Wolfein_ShuttleCrashed</li>
+    </tags>
+  </SitePartDef>
+  <GenStepDef>
+    <defName>Wolfein_ShuttleCrashed</defName>
+    <linkWithSite>Wolfein_ShuttleCrashed</linkWithSite>
+    <order>460</order>
+    <genStep Class="Wolfein.GenStep_ShuttleCrashed">
+      <count>1</count>
+      <nearMapCenter>true</nearMapCenter>
+    </genStep>
+  </GenStepDef>
+
+  <SitePartDef ParentName="Wolfein_ShuttleCrashed">
+    <defName>Wolfein_ShuttleCrashed_UnderAttack</defName>
+    <tags Inherit="false">
+      <li>Wolfein_ShuttleCrashed_UnderAttack</li>
+    </tags>
+  </SitePartDef>
+  <GenStepDef>
+    <defName>Wolfein_ShuttleCrashed_UnderAttack</defName>
+    <linkWithSite>Wolfein_ShuttleCrashed_UnderAttack</linkWithSite>
+    <order>460</order>
+    <genStep Class="Wolfein.GenStep_ShuttleCrashed_UnderAttack">
+      <count>1</count>
+      <nearMapCenter>true</nearMapCenter>
+    </genStep>
+  </GenStepDef>
+
+
+  <SitePartDef Name="Wolfein_BattleSite_Mechanoid">
+    <defName>Wolfein_BattleSite_Mechanoid</defName>
+    <label>Combat Site</label>
+    <description>An active battlefield where both sides are Wolfein forces: MegaCorp units and resistance squads are clashing here, and the outcome remains uncertain.</description>
+    <workerClass>SitePartWorker</workerClass>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>Wolfein/Icon/BattleSite</expandingIconTexture>
+    <forceExitAndRemoveMapCountdownDurationDays>3</forceExitAndRemoveMapCountdownDurationDays>
+    <wantsThreatPoints>true</wantsThreatPoints>
+    <minThreatPoints>400</minThreatPoints>
+    <minMapSize>(150,1,150)</minMapSize>
+    <tags>
+      <li>Wolfein_BattleSite_Mechanoid</li>
+    </tags>
+  </SitePartDef>
+  <GenStepDef>
+    <defName>Wolfein_BattleSite_Mechanoid</defName>
+    <linkWithSite>Wolfein_BattleSite_Mechanoid</linkWithSite>
+    <order>460</order>
+    <genStep Class="Wolfein.GenStep_WolfeinBattleSite_Mechanoid">
+      <pawnkindsWithCommonality>
+        <li>
+          <pawnkindDef>Wolfein_Mechanoid_MilitaryA</pawnkindDef>
+          <commonality>10</commonality>
+        </li>
+        <li>
+          <pawnkindDef>Wolfein_Mechanoid_MilitaryB</pawnkindDef>
+          <commonality>10</commonality>
+        </li>
+        <li>
+          <pawnkindDef>Wolfein_Mechanoid_MilitaryC</pawnkindDef>
+          <commonality>10</commonality>
+        </li>
+        <li>
+          <pawnkindDef>Wolfein_Mechanoid_MilitaryD</pawnkindDef>
+          <commonality>6</commonality>
+        </li>
+        <li>
+          <pawnkindDef>Wolfein_Mechanoid_Drone</pawnkindDef>
+          <commonality>6</commonality>
+        </li>
+        <li>
+          <pawnkindDef>Wolfein_Mechanoid_DroneArmed</pawnkindDef>
+          <commonality>3</commonality>
+        </li>
+        <li>
+          <pawnkindDef>Wolfein_Mechanoid_MilitaryE</pawnkindDef>
+          <commonality>2</commonality>
+        </li>
+        <li>
+          <pawnkindDef>Wolfein_Mechanoid_MilitaryF</pawnkindDef>
+          <commonality>2</commonality>
+        </li>
+        <li>
+          <pawnkindDef>Wolfein_Mechanoid_MilitaryGiant</pawnkindDef>
+          <commonality>1</commonality>
+        </li>
+      </pawnkindsWithCommonality>
+    </genStep>
+  </GenStepDef>
+
+  <SitePartDef ParentName="Wolfein_BattleSite_Mechanoid">
+    <defName>Wolfein_BattleSite_RebelSurround</defName>
+    <tags>
+      <li>Wolfein_BattleSite_RebelSurround</li>
+    </tags>
+  </SitePartDef>
+  <GenStepDef>
+    <defName>Wolfein_BattleSite_RebelSurround</defName>
+    <linkWithSite>Wolfein_BattleSite_RebelSurround</linkWithSite>
+    <order>460</order>
+    <genStep Class="Wolfein.GenStep_WolfeinBattleSite_RebelSurround">
+    </genStep>
+  </GenStepDef>
+
+
+  <SitePartDef>
+    <defName>Wolfein_DroneRaidSource</defName>
+    <label>Drone Factory</label>
+    <description>A mobile mechanoid factory built by the Wolfein MegaCorp, located in a remote area to maintain pressure on nearby colonies. While smaller than facilities on the homeworld, it continues to produce drones and periodically launches harassment operations.</description>
+    <workerClass>Wolfein.SitePartWorker_DroneRaidSource</workerClass>
+    <siteTexture>World/WorldObjects/Sites/Outpost</siteTexture>
+    <expandingIconTexture>Wolfein/Icon/DroneBase</expandingIconTexture>
+    <showFactionInInspectString>true</showFactionInInspectString>
+    <!-- <requiresFaction>true</requiresFaction> -->
+    <approachOrderString>Attack {0}</approachOrderString>
+    <approachingReportString>Attacking {0}.</approachingReportString>
+    <arrivedLetter>You have arrived at the drone factory; the area may be attacked at any moment.</arrivedLetter>
+    <arrivedLetterDef>NegativeEvent</arrivedLetterDef>
+    <wantsThreatPoints>true</wantsThreatPoints>
+    <badEvenIfNoMap>true</badEvenIfNoMap>
+    <tags>
+      <li>Wolfein_DroneRaidSource</li>
+    </tags>
+    <excludesTags>
+      <li>Outpost</li>
+      <li>MechCluster</li>
+      <li>MechClusterForceNoConditionCauser</li>
+      <li>SleepingMechanoids</li>
+      <li>Manhunters</li>
+    </excludesTags>
+  </SitePartDef>
+  <GenStepDef>
+    <defName>Wolfein_DroneFactory</defName>
+    <linkWithSite>Wolfein_DroneRaidSource</linkWithSite>
+    <order>1400</order>
+    <genStep Class="Wolfein.GenStep_RandomPrefab">
+      <count>1</count>
+      <nearMapCenter>true</nearMapCenter>
+      <factionDef>Wolfein_Faction_MegaCorp</factionDef>
+      <prefabDefs><li>Wolfein_DroneFactory</li></prefabDefs>
+    </genStep>
+  </GenStepDef>
+  <GenStepDef>
+    <defName>Wolfein_DroneFactoryUnit</defName>
+    <linkWithSite>Wolfein_DroneRaidSource</linkWithSite>
+    <order>1401</order>
+    <genStep Class="Wolfein.GenStep_GenPawnAroundMapCenter_DefendBase">
+      <factionDef>Wolfein_Faction_MegaCorp</factionDef>
+      <defendRadius>35</defendRadius>
+      <pawnkindsWithCommonality>
+        <li>
+          <pawnkindDef>Wolfein_MegaCorpArmedClerk</pawnkindDef>
+          <commonality>1</commonality>
+        </li>
+      </pawnkindsWithCommonality>
+    </genStep>
+  </GenStepDef>
+
+  <SitePartDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>Wolfein_RebelToxicBase</defName>
+    <label>Toxic Gas Generator</label>
+    <description>A Wolfein resistance gas generator is actively releasing deadly fumes into the surrounding area. Armed units have been deployed nearby to defend the device.</description>
+    <workerClass>Wolfein.SitePartWorker_RebelToxicBase</workerClass>
+    <conditionCauserDef>ToxicSpewer</conditionCauserDef>
+    <siteTexture>World/WorldObjects/Sites/Outpost</siteTexture>
+    <expandingIconTexture>Wolfein/Icon/ToxicThreat</expandingIconTexture>
+    <showFactionInInspectString>true</showFactionInInspectString>
+    <approachOrderString>Attack {0}</approachOrderString>
+    <approachingReportString>Attacking {0}.</approachingReportString>
+    <arrivedLetter>You have arrived at the toxic gas generator; lethal fumes fill the area, and resistance forces are guarding the device.</arrivedLetter>
+    <arrivedLetterDef>NegativeEvent</arrivedLetterDef>
+    <wantsThreatPoints>true</wantsThreatPoints>
+    <badEvenIfNoMap>true</badEvenIfNoMap>
+    <tags>
+      <li>Wolfein_RebelToxicBase</li>
+    </tags>
+    <excludesTags>
+      <li>Outpost</li>
+      <li>MechCluster</li>
+      <li>MechClusterForceNoConditionCauser</li>
+      <li>SleepingMechanoids</li>
+      <li>Manhunters</li>
+    </excludesTags>
+  </SitePartDef>
+  <GenStepDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>Wolfein_RebelToxicBase</defName>
+    <linkWithSite>Wolfein_RebelToxicBase</linkWithSite>
+    <order>1400</order>
+    <genStep Class="Wolfein.GenStep_RebelToxic">
+      <count>1</count>
+      <nearMapCenter>true</nearMapCenter>
+      <factionDef>Wolfein_Faction_Rebel</factionDef>
+      <prefabDefs><li>Wolfein_GasBase</li></prefabDefs>
+    </genStep>
+  </GenStepDef>
+  <GenStepDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>Wolfein_RebelToxicUnit</defName>
+    <linkWithSite>Wolfein_RebelToxicBase</linkWithSite>
+    <order>1401</order>
+    <genStep Class="Wolfein.GenStep_GenPawnAroundMapCenter_DefendBase">
+      <factionDef>Wolfein_Faction_Rebel</factionDef>
+      <defendRadius>35</defendRadius>
+      <pawnkindsWithCommonality>
+        <li>
+          <pawnkindDef>Wolfein_RebelGasSoldier</pawnkindDef>
+          <commonality>1</commonality>
+        </li>
+      </pawnkindsWithCommonality>
+    </genStep>
+  </GenStepDef>
+
+  <SitePartDef Name="Wolfein_FoodDrop">
+    <defName>Wolfein_FoodDrop</defName>
+    <label>Supply Site</label>
+    <description>A cache of supplies of unknown origin has been dropped here. It seems to have been left specifically for you.</description>
+    <workerClass>SitePartWorker</workerClass>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>Wolfein/Icon/SupplyDrop</expandingIconTexture>
+    <forceExitAndRemoveMapCountdownDurationDays>3</forceExitAndRemoveMapCountdownDurationDays>
+    <wantsThreatPoints>true</wantsThreatPoints>
+    <minThreatPoints>400</minThreatPoints>
+    <minMapSize>(75,1,75)</minMapSize>
+    <tags>
+      <li>Wolfein_FoodDrop</li>
+    </tags>
+  </SitePartDef>
+  <GenStepDef>
+    <defName>Wolfein_FoodDrop</defName>
+    <linkWithSite>Wolfein_FoodDrop</linkWithSite>
+    <order>460</order>
+    <genStep Class="Wolfein.GenStep_RandomPrefab">
+      <count>1</count>
+      <nearMapCenter>true</nearMapCenter>
+      <factionDef>Wolfein_Faction_MegaCorp</factionDef>
+      <prefabDefs><li>Wolfein_FoodDrop_SupplyCrate</li></prefabDefs>
+    </genStep>
+  </GenStepDef>
+
+  <SitePartDef ParentName="Wolfein_FoodDrop">
+    <defName>Wolfein_FoodDrop_Rebel</defName>
+    <label>Supply Site</label>
+    <description>A cache of supplies of unknown origin has been dropped here. It seems that someone else has their eyes on the supplies as well.</description>
+    <tags inherited="false">
+      <li>Wolfein_FoodDrop_Rebel</li>
+    </tags>
+  </SitePartDef>
+  <GenStepDef>
+    <defName>Wolfein_FoodDrop_Rebel</defName>
+    <linkWithSite>Wolfein_FoodDrop_Rebel</linkWithSite>
+    <order>460</order>
+    <genStep Class="Wolfein.GenStep_RandomPrefab">
+      <count>1</count>
+      <nearMapCenter>true</nearMapCenter>
+      <factionDef>Wolfein_Faction_MegaCorp</factionDef>
+      <prefabDefs><li>Wolfein_FoodDrop_SupplyCrate</li></prefabDefs>
+    </genStep>
+  </GenStepDef>
+  <GenStepDef>
+    <defName>Wolfein_FoodDrop_RebelUnit</defName>
+    <linkWithSite>Wolfein_FoodDrop_Rebel</linkWithSite>
+    <order>1401</order>
+    <genStep Class="Wolfein.GenStep_GenPawnAroundMapCenter_DefendBase">
+      <factionDef>Wolfein_Faction_Rebel</factionDef>
+      <defendRadius>35</defendRadius>
+      <pawnkindsWithCommonality>
+        <li>
+          <pawnkindDef>Wolfein_RebelSoldier</pawnkindDef>
+          <commonality>1</commonality>
+        </li>
+        <li>
+          <pawnkindDef>Wolfein_RebelScout</pawnkindDef>
+          <commonality>1</commonality>
+        </li>
+        <li>
+          <pawnkindDef>Wolfein_RebelMelee</pawnkindDef>
+          <commonality>1</commonality>
+        </li>
+      </pawnkindsWithCommonality>
+    </genStep>
+  </GenStepDef>
+
+</Defs>

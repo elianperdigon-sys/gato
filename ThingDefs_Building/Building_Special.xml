@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThingDef>
+    <defName>Wolfein_AirdropCrate_Food</defName>
+    <label>Supply Crate</label>
+    <description>A standard supply crate designed for storing and transporting provisions. Its sturdy construction allows it to hold a large quantity of supplies.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(2, 2)</size>
+    <graphicData>
+      <texPath>Wolfein/Building/Furniture/SupplyCrate</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(5, 5)</drawSize>
+      <shadowData>
+        <volume>(1.8, 0.5, 1.8)</volume>
+      </shadowData>
+    </graphicData>
+    <building>
+      <isInert>true</isInert>
+    </building>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Flammability>0.4</Flammability>
+      <Beauty>-2</Beauty>
+    </statBases>
+    <passability>Impassable</passability>
+    <pathCost>50</pathCost>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+    <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <!-- 拆卸时掉出的食物 -->
+    <costList>
+      <RawPotatoes>35</RawPotatoes>
+      <RawCorn>25</RawCorn>
+      <RawRice>25</RawRice>
+      <RawBerries>20</RawBerries>
+      <Meat_Chicken>20</Meat_Chicken>
+      <Meat_Pig>20</Meat_Pig>
+      <Meat_Cow>15</Meat_Cow>
+      <Meat_Muffalo>15</Meat_Muffalo>
+    </costList>
+    <!-- 被打爆/摧毁时掉出的食物 -->
+    <killedLeavings>
+      <RawPotatoes>35</RawPotatoes>
+      <RawCorn>25</RawCorn>
+      <RawRice>25</RawRice>
+      <RawBerries>20</RawBerries>
+      <Meat_Chicken>20</Meat_Chicken>
+      <Meat_Pig>20</Meat_Pig>
+      <Meat_Cow>15</Meat_Cow>
+      <Meat_Muffalo>15</Meat_Muffalo>
+    </killedLeavings>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <resourcesFractionWhenDeconstructed>1</resourcesFractionWhenDeconstructed>
+  </ThingDef>
+</Defs>

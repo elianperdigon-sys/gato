@@ -1,0 +1,87 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThingDef ParentName="ShuttleCrashingSkyfallerBase">
+    <defName>Wolfein_ShuttleCrashing</defName>
+    <label>Crashed MegaCorp Transport</label>
+    <description>The wreckage of a heavy transport developed by the Wolfein military MegaCorp. This model was originally designed for the rapid deployment of high-intensity combat units within an atmosphere. After suffering severe damage during the forced landing, the aircraft has completely lost its flight and transport capabilities, leaving behind nothing but a mass of metal wreckage still radiating residual heat.</description>
+    <thingClass>Wolfein.ShuttleIncoming_Wolfein</thingClass>
+    <graphicData>
+      <texPath>Wolfein/Vehicle/CrashedTransportPlane_Inflight</texPath>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>(10,10)</drawSize>
+      <drawOffset>(0, 0, -0.4)</drawOffset>
+      <shadowData>
+        <volume>(1.8, 1.0, 4.1)</volume>
+        <offset>(-0.1, 0, 0)</offset>
+      </shadowData>
+    </graphicData>
+    <skyfaller>
+      <explosionRadius>5</explosionRadius>
+      <explosionDamage>Flame</explosionDamage>
+    </skyfaller>
+    <comps>
+      <li Class="CompProperties_ThrownFleckEmitter">
+        <fleck>Wolfein_Dust</fleck>
+        <offsetMin>(-2,0,-2)</offsetMin>
+        <offsetMax>(2,0,2)</offsetMax>
+        <emissionInterval>1</emissionInterval>
+        <burstCount>2</burstCount>
+        <scale>4.5~6.5</scale>
+        <rotationRate>-30~30</rotationRate>
+        <velocityX>-50~50</velocityX>
+        <velocityY>-10~10</velocityY>
+        <colorA>(0.1,0.1,0.1,0.9)</colorA>
+        <colorB>(0.1,0.1,0.1,0.9)</colorB>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ShuttleCrashedBase">
+    <defName>Wolfein_ShuttleCrashed</defName>
+    <label>Crashed MegaCorp Transport</label>
+    <description>The wreckage of a heavy transport developed by the Wolfein military MegaCorp. This model was originally designed for the rapid deployment of high-intensity combat units within an atmosphere. After suffering severe damage during the forced landing, the aircraft has completely lost its flight and transport capabilities, leaving behind nothing but a mass of metal wreckage still radiating residual heat.</description>
+    <size>(5,3)</size>
+    <highlightColor>(0.56, 0.62, 0.9)</highlightColor>
+    <uiIconScale>1</uiIconScale>
+    <graphicData>
+      <texPath>Wolfein/Vehicle/CrashedTransportPlane</texPath>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>(10,10)</drawSize>
+      <drawOffset>(0, 0, -0.4)</drawOffset>
+      <shadowData>
+        <volume>(1.8, 1.0, 4.1)</volume>
+        <offset>(-0.1, 0, 0)</offset>
+      </shadowData>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>850</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <WorkToBuild>48000</WorkToBuild>
+      <Mass>125</Mass>
+    </statBases>
+    <comps Inherit="False" />
+    <killedLeavings Inherit="False">
+      <Wolfein_AlloyMaterials>100</Wolfein_AlloyMaterials>
+      <Steel>60</Steel>
+      <Uranium>10</Uranium>
+      <ComponentIndustrial>2</ComponentIndustrial>
+      <Wolfein_ElectronicComponent>1</Wolfein_ElectronicComponent>
+      <Wolfein_MechanicalComponent>1</Wolfein_MechanicalComponent>
+    </killedLeavings>
+    <building>
+      <claimable>true</claimable>
+      <alwaysDeconstructible>false</alwaysDeconstructible>
+    </building>
+    <costList>
+      <Wolfein_AlloyMaterials>300</Wolfein_AlloyMaterials>
+      <Steel>200</Steel>
+      <Uranium>60</Uranium>
+      <ComponentIndustrial>10</ComponentIndustrial>
+      <Wolfein_ElectronicComponent>5</Wolfein_ElectronicComponent>
+      <Wolfein_MechanicalComponent>5</Wolfein_MechanicalComponent>
+      <ShuttleEngine MayRequire="Ludeon.RimWorld.Odyssey">1</ShuttleEngine>
+    </costList>
+  </ThingDef>
+
+</Defs>

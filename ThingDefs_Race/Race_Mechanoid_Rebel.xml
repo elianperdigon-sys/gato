@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 反抗军a -->
+  <ThingDef ParentName="Wolfein_BaseMechMilitary">
+    <defName>Wolfein_Mechanoid_RebelA</defName>
+    <label>Basic Resistance Army Mech Unit</label>
+    <description>A product created by hacking and rewriting the underlying systems of military mechs that, for various reasons, temporarily lost connection with the MegaCorp network. These mechanoids are likewise deployed on the frontlines as infantry. Since the resistance army lacks large bases capable of maintaining mechanoids, these units often develop individual malfunctions that require frequent adjustments by mechanitors.</description>
+    <statBases>
+      <BandwidthCost MayRequire="Ludeon.Rimworld.Biotech">2</BandwidthCost>
+      <MoveSpeed>4.0</MoveSpeed>
+      <ArmorRating_Blunt>0.1</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.25</ArmorRating_Sharp>
+    </statBases>
+    <race>
+      <baseHealthScale>1.2</baseHealthScale>
+    </race>
+    <comps>
+    </comps>
+  </ThingDef>
+  <PawnKindDef ParentName="Wolfein_BaseMechKind_Military">
+    <defName>Wolfein_Mechanoid_RebelA</defName>
+    <label>Basic Resistance Army Mech Unit</label>
+    <race>Wolfein_Mechanoid_RebelA</race>
+    <defaultFactionType>Wolfein_Faction_Rebel</defaultFactionType>
+    <combatPower>175</combatPower>
+    <weaponTags>
+      <li>Weapon_RebelAssaultRifle</li>
+    </weaponTags>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Wolfein/Mech/RebelBaseA/RebelBaseA</texPath>
+          <maskPath>Wolfein/Mech/Mask/Mask</maskPath>
+          <shaderType>CutoutWithOverlay</shaderType>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>1.6</drawSize>
+          <shadowData>
+            <volume>(0.4, 0.8, 0.4)</volume>
+          </shadowData>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!-- 反抗军b -->
+  <ThingDef ParentName="Wolfein_BaseMechMilitary">
+    <defName>Wolfein_Mechanoid_RebelB</defName>
+    <label>Close-Combat Resistance Mech Unit</label>
+    <description>Also obtained through hacking by the resistance army. Due to their combat range, the number of close-combat mechanoids equipped by the resistance army is greater compared to the basic type.</description>
+    <statBases>
+      <BandwidthCost MayRequire="Ludeon.Rimworld.Biotech">2</BandwidthCost>
+      <MoveSpeed>4.0</MoveSpeed>
+      <ArmorRating_Blunt>0.1</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.25</ArmorRating_Sharp>
+    </statBases>
+    <race>
+      <baseHealthScale>1.2</baseHealthScale>
+    </race>
+    <comps>
+    </comps>
+  </ThingDef>
+  <PawnKindDef ParentName="Wolfein_BaseMechKind_Military">
+    <defName>Wolfein_Mechanoid_RebelB</defName>
+    <label>Close-Combat Resistance Mech Unit</label>
+    <race>Wolfein_Mechanoid_RebelB</race>
+    <defaultFactionType>Wolfein_Faction_Rebel</defaultFactionType>
+    <combatPower>175</combatPower>
+    <weaponTags>
+      <li>Wolfein_RebelPowerHammer</li>
+    </weaponTags>
+    <weaponStuffOverride>Wolfein_AlloyMaterials</weaponStuffOverride>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Wolfein/Mech/RebelBaseB/RebelBaseB</texPath>
+          <maskPath>Wolfein/Mech/Mask/Mask</maskPath>
+          <shaderType>CutoutWithOverlay</shaderType>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>1.6</drawSize>
+          <shadowData>
+            <volume>(0.4, 0.8, 0.4)</volume>
+          </shadowData>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+
+
+</Defs>

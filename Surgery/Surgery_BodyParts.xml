@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 人工假狼耳 -->
+  <ThingDef ParentName="BodyPartProstheticMakeableBase">
+    <defName>Wolfein_ArtificialEar</defName>
+    <label>Wolfein artificial ear</label>
+    <description>A rudimentary Wolfein bionic ear, suitable only for temporary use.</description>
+    <recipeMaker>
+      <researchPrerequisite>Wolfein_SimpleProsthesis</researchPrerequisite>
+    </recipeMaker>
+    <descriptionHyperlinks>
+      <RecipeDef>Wolfein_InstallArtificialEar</RecipeDef>
+    </descriptionHyperlinks>
+    <techLevel>Medieval</techLevel>
+    <costList>
+      <Cloth>20</Cloth>
+      <Steel>15</Steel>
+    </costList>
+    <statBases>
+      <WorkToMake>7500</WorkToMake>
+      <Mass>0.1</Mass>
+    </statBases>
+  </ThingDef>
+
+  <!-- 仿生狼耳 -->
+  <ThingDef ParentName="BodyPartBionicBase">
+    <defName>Wolfein_BionicEar</defName>
+    <label>Wolfein bionic ear</label>
+    <description>A Wolfein bionic ear, which looks exactly like a real wolf's ear, provides the user with clearer and more accurate sound perception.</description>
+    <graphicData>
+      <texPath>Wolfein/Items/WolfeinHealthItem</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <color>(255,255,255)</color>
+    </graphicData>
+    <recipeMaker>
+      <unfinishedThingDef>Wolfein_UnfinishedHealthItem</unfinishedThingDef>
+      <researchPrerequisite>Wolfein_ComplexBionic</researchPrerequisite>
+    </recipeMaker>
+    <descriptionHyperlinks>
+      <RecipeDef>Wolfein_InstallBionicEar</RecipeDef>
+    </descriptionHyperlinks>
+    <techLevel>Industrial</techLevel>
+    <costList>
+      <Steel>25</Steel>
+      <Plasteel>15</Plasteel>
+      <ComponentSpacer>1</ComponentSpacer>
+      <Cloth>30</Cloth>
+    </costList>
+    <statBases>
+      <WorkToMake>22000</WorkToMake>
+      <Mass>0.1</Mass>
+    </statBases>
+    <techHediffsTags Inherit="False" />
+  </ThingDef>
+
+  <!-- 战斗机械狼耳 -->
+  <ThingDef ParentName="BodyPartBionicBase">
+    <defName>Wolfein_CombatBionicEar</defName>
+    <label>Wolfein combat mech ear</label>
+    <description>Highly optimized mechanical auditory devices, equipped with directional detection and noise filtering functions. Commonly used for reconnaissance, night operations, and urban warfare missions.</description>
+    <graphicData>
+      <texPath>Wolfein/Items/WolfeinHealthItem</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <color>(255,255,255)</color>
+    </graphicData>
+    <recipeMaker>
+      <unfinishedThingDef>Wolfein_UnfinishedHealthItem</unfinishedThingDef>
+      <researchPrerequisite>Wolfein_CombatBionic</researchPrerequisite>
+    </recipeMaker>
+    <descriptionHyperlinks>
+      <RecipeDef>Wolfein_InstallBionicEar</RecipeDef>
+    </descriptionHyperlinks>
+    <techLevel>Industrial</techLevel>
+    <costList>
+      <Steel>25</Steel>
+      <Plasteel>15</Plasteel>
+      <ComponentSpacer>1</ComponentSpacer>
+      <Cloth>30</Cloth>
+    </costList>
+    <statBases>
+      <WorkToMake>22000</WorkToMake>
+      <Mass>0.1</Mass>
+    </statBases>
+    <techHediffsTags Inherit="False">
+      <li>Wolfein_CombatBionicEar</li>
+    </techHediffsTags>
+  </ThingDef>
+
+  <!-- 人工假狼尾 -->
+  <ThingDef ParentName="BodyPartProstheticMakeableBase">
+    <defName>Wolfein_ArtificialTail</defName>
+    <label>Wolfein artificial tail</label>
+    <description>A temporary Wolfein bionic tail, at least better than none.</description>
+    <recipeMaker>
+      <researchPrerequisite>Wolfein_SimpleProsthesis</researchPrerequisite>
+    </recipeMaker>
+    <descriptionHyperlinks>
+      <RecipeDef>Wolfein_InstallArtificialTail</RecipeDef>
+    </descriptionHyperlinks>
+    <techLevel>Medieval</techLevel>
+    <costList>
+      <Cloth>25</Cloth>
+      <Steel>15</Steel>
+    </costList>
+    <statBases>
+      <WorkToMake>8000</WorkToMake>
+      <Mass>0.1</Mass>
+    </statBases>
+  </ThingDef>
+
+  <!-- 仿生狼尾 -->
+  <ThingDef ParentName="BodyPartBionicBase">
+    <defName>Wolfein_BionicTail</defName>
+    <label>Wolfein bionic tail</label>
+    <description>A Wolfein bionic tail that enhances the user's mobility and coordination, providing greater stability while walking or running.</description>
+    <graphicData>
+      <texPath>Wolfein/Items/WolfeinHealthItem</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <color>(255,255,255)</color>
+    </graphicData>
+    <recipeMaker>
+      <unfinishedThingDef>Wolfein_UnfinishedHealthItem</unfinishedThingDef>
+      <researchPrerequisite>Wolfein_ComplexBionic</researchPrerequisite>
+    </recipeMaker>
+    <descriptionHyperlinks>
+      <RecipeDef>Wolfein_InstallBionicTail</RecipeDef>
+    </descriptionHyperlinks>
+    <techLevel>Industrial</techLevel>
+    <costList>
+      <Steel>35</Steel>
+      <Plasteel>20</Plasteel>
+      <ComponentSpacer>1</ComponentSpacer>
+      <Cloth>40</Cloth>
+    </costList>
+    <statBases>
+      <WorkToMake>25000</WorkToMake>
+      <Mass>0.1</Mass>
+    </statBases>
+    <techHediffsTags Inherit="False" />
+  </ThingDef>
+
+  <!-- 战斗机械狼尾 -->
+  <ThingDef ParentName="BodyPartBionicBase">
+    <defName>Wolfein_CombatBionicTail</defName>
+    <label>Wolfein combat mech tail</label>
+    <description>A mechanical metal tail composed of multiple joints, designed for powerful attacks and flexible manipulation. It is specifically built for close-quarters combat and high-mobility tasks.</description>
+    <graphicData>
+      <texPath>Wolfein/Items/WolfeinHealthItem</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <color>(255,255,255)</color>
+    </graphicData>
+    <recipeMaker>
+      <unfinishedThingDef>Wolfein_UnfinishedHealthItem</unfinishedThingDef>
+      <researchPrerequisite>Wolfein_CombatBionic</researchPrerequisite>
+    </recipeMaker>
+    <descriptionHyperlinks>
+      <RecipeDef>Wolfein_InstallCombatBionicTail</RecipeDef>
+    </descriptionHyperlinks>
+    <techLevel>Industrial</techLevel>
+    <costList>
+      <Steel>35</Steel>
+      <Plasteel>20</Plasteel>
+      <ComponentSpacer>1</ComponentSpacer>
+      <Cloth>40</Cloth>
+    </costList>
+    <statBases>
+      <WorkToMake>25000</WorkToMake>
+      <Mass>0.1</Mass>
+    </statBases>
+    <techHediffsTags Inherit="False">
+      <li>Wolfein_CombatBionicTail</li>
+    </techHediffsTags>
+  </ThingDef>
+
+  <!-- 金属指爪 -->
+  <ThingDef ParentName="BodyPartBionicBase">
+    <defName>Wolfein_MetalClaw</defName>
+    <label>Wolfein metal claw</label>
+    <description>A modified bionic body designed for close combat, featuring metal retractable claws with excellent piercing ability, allowing the user to strike quickly and unexpectedly.</description>
+    <graphicData>
+      <texPath>Wolfein/Items/WolfeinHealthItem</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <color>(255,255,255)</color>
+    </graphicData>
+    <recipeMaker>
+      <unfinishedThingDef>Wolfein_UnfinishedHealthItem</unfinishedThingDef>
+      <researchPrerequisite>Wolfein_CombatBionic</researchPrerequisite>
+    </recipeMaker>
+    <descriptionHyperlinks>
+      <RecipeDef>Wolfein_InstallMetalClaw</RecipeDef>
+    </descriptionHyperlinks>
+    <techLevel>Industrial</techLevel>
+    <costList>
+      <Steel>15</Steel>
+      <Plasteel>10</Plasteel>
+      <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <statBases>
+      <WorkToMake>20000</WorkToMake>
+      <Mass>0.1</Mass>
+    </statBases>
+    <techHediffsTags Inherit="False">
+      <li>Wolfein_MetalClaw</li>
+    </techHediffsTags>
+  </ThingDef>
+
+  <!-- 机械义腿 -->
+  <ThingDef ParentName="BodyPartBionicBase">
+    <defName>Wolfein_MechinalLeg</defName>
+    <label>Wolfein mechinal leg</label>
+    <description>A pre-installed military-grade prosthetic limb manufactured by the MegaCorp, equipped with stable gait support and basic power-assisted movement. Designed for use across various terrains and combat environments.</description>
+    <graphicData>
+      <texPath>Wolfein/Items/WolfeinHealthItem</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <color>(255,255,255)</color>
+    </graphicData>
+    <recipeMaker>
+      <unfinishedThingDef>Wolfein_UnfinishedHealthItem</unfinishedThingDef>
+      <researchPrerequisite>Wolfein_CombatBionic</researchPrerequisite>
+    </recipeMaker>
+    <descriptionHyperlinks>
+      <RecipeDef>Wolfein_InstallMechinalLeg</RecipeDef>
+    </descriptionHyperlinks>
+    <techLevel>Industrial</techLevel>
+    <costList>
+      <Steel>15</Steel>
+      <Plasteel>15</Plasteel>
+      <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <statBases>
+      <WorkToMake>25000</WorkToMake>
+      <Mass>0.1</Mass>
+    </statBases>
+    <techHediffsTags Inherit="False" />
+  </ThingDef>
+
+  <!-- 机械手臂 -->
+  <ThingDef ParentName="BodyPartBionicBase">
+    <defName>Wolfein_MechinalArm</defName>
+    <label>Wolfein mechinal arm</label>
+    <description>A mechanical arm designed to assist natural limb movement, with precision servos providing fast and responsive motion. When installed, it significantly improves melee accuracy and attack speed.</description>
+    <graphicData>
+      <texPath>Wolfein/Items/WolfeinHealthItem</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <color>(255,255,255)</color>
+    </graphicData>
+    <recipeMaker>
+      <unfinishedThingDef>Wolfein_UnfinishedHealthItem</unfinishedThingDef>
+      <researchPrerequisite>Wolfein_CombatBionic</researchPrerequisite>
+    </recipeMaker>
+    <descriptionHyperlinks>
+      <RecipeDef>Wolfein_InstallMechinalArm</RecipeDef>
+    </descriptionHyperlinks>
+    <techLevel>Industrial</techLevel>
+    <costList>
+      <Steel>15</Steel>
+      <Plasteel>15</Plasteel>
+      <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <statBases>
+      <WorkToMake>25000</WorkToMake>
+      <Mass>0.1</Mass>
+    </statBases>
+    <techHediffsTags Inherit="False" />
+  </ThingDef>
+
+  <!-- 外骨骼 -->
+  <ThingDef ParentName="BodyPartBionicBase">
+    <defName>Wolfein_HeavyGearAugmentation</defName>
+    <label>Wolfein heavy gear augmentation</label>
+    <description>The war between the Wolfein and the mechanoids has spanned two administrations. The prolonged conflict and resulting manpower shortages forced MegaCorp’s old aristocrats and newly risen commanders to jointly decide on developing mechanoids specifically for the Wolfein. Despite extensive loyalty tests and large-scale deployments, the board remained concerned about potential mechanoid uprisings, leading to the consensus to form a secret police force to handle possible rebellions and dissenters. The Heavy Gear Augmentation was established for this force, cybernetically enhancing the Wolfein’s limbs and spine with high-powered motors, granting them superhuman strength and load-bearing capability, and finally making single-soldier, oversized weapons—once only a fantasy—viable in actual combat.
+      After installing this bionic augmentation, the following work types will be disabled: Doctor, Handle, Cook, Grow, Plant Cut, Smith, Tailor, Art, Craft, Clean, Research, Childcare, Dark Study, Fish.</description>
+    <graphicData>
+      <texPath>Wolfein/Items/WolfeinHealthItem</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <color>(255,255,255)</color>
+    </graphicData>
+    <recipeMaker>
+      <unfinishedThingDef>Wolfein_UnfinishedHealthItem</unfinishedThingDef>
+      <researchPrerequisite>Wolfein_CombatBionic</researchPrerequisite>
+    </recipeMaker>
+    <descriptionHyperlinks>
+      <RecipeDef>Wolfein_InstallHeavyGearAugmentation</RecipeDef>
+    </descriptionHyperlinks>
+    <techLevel>Industrial</techLevel>
+    <costList>
+      <Steel>15</Steel>
+      <Plasteel>15</Plasteel>
+      <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <statBases>
+      <WorkToMake>25000</WorkToMake>
+      <Mass>0.1</Mass>
+    </statBases>
+    <techHediffsTags Inherit="False">
+      <li>Wolfein_HeavyGearAugmentation</li>
+    </techHediffsTags>
+  </ThingDef>
+
+  <!-- 外骨骼轻量 -->
+  <ThingDef ParentName="BodyPartBionicBase">
+    <defName>Wolfein_HeavyGearAugmentationLight</defName>
+    <label>Wolfein light heavy gear augmentation</label>
+    <description>The Lightweight Heavy Gear Augmentation Module differs from the standard version: its lower-limb prosthetics are designed to closely resemble those of a normal Wolfein, nearly indistinguishable at a glance. However, as a result, the augmented individual’s limb strength is comparatively weaker than that of a standard augmentation.
+      After installing this bionic augmentation, the following work types will be disabled: Doctor, Cook, Grow, Plant Cut, Smith, Tailor, Art, Craft, Childcare.</description>
+    <graphicData>
+      <texPath>Wolfein/Items/WolfeinHealthItem</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <color>(255,255,255)</color>
+    </graphicData>
+    <recipeMaker>
+      <unfinishedThingDef>Wolfein_UnfinishedHealthItem</unfinishedThingDef>
+      <researchPrerequisite>Wolfein_CombatBionic</researchPrerequisite>
+    </recipeMaker>
+    <descriptionHyperlinks>
+      <RecipeDef>Wolfein_InstallHeavyGearAugmentationLight</RecipeDef>
+    </descriptionHyperlinks>
+    <techLevel>Industrial</techLevel>
+    <costList>
+      <Steel>15</Steel>
+      <Plasteel>15</Plasteel>
+      <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <statBases>
+      <WorkToMake>25000</WorkToMake>
+      <Mass>0.1</Mass>
+    </statBases>
+    <techHediffsTags Inherit="False">
+      <li>Wolfein_HeavyGearAugmentationLight</li>
+    </techHediffsTags>
+  </ThingDef>
+</Defs>

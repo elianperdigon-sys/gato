@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 拿针扎沃芬同事的工作定义（其实不止沃芬能用） -->
+  <JobDef>
+    <defName>Wolfein_AdministerInjector</defName>
+    <driverClass>Wolfein.JobDriver_AdministerInjector</driverClass>
+    <reportString>injecting TargetA into TargetB.</reportString>
+    <suspendable>false</suspendable>
+    <casualInterruptible>false</casualInterruptible>
+    <collideWithPawns>true</collideWithPawns>
+  </JobDef>
+
+  <!-- 操作自动迫击炮 -->
+  <JobDef>
+    <defName>Wolfein_OperateAutoMortar</defName>
+    <driverClass>Wolfein.JobDriver_OperateAutoMortar</driverClass>
+    <reportString>operating TargetA.</reportString>
+    <suspendable>false</suspendable>
+    <casualInterruptible>false</casualInterruptible>
+    <collideWithPawns>true</collideWithPawns>
+  </JobDef>
+
+</Defs>

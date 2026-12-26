@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <QuestScriptDef>
+    <defName>Wolfein_HospitalityRebelDeserter</defName>
+    <rootSelectionWeight>1.0</rootSelectionWeight>
+    <rootSelectionWeightFactorFromPointsCurve>      <!-- More common at lower points values -->
+      <points>
+        <li>(0,3)</li>
+        <li>(200,3)</li>
+        <li>(500,1)</li>
+      </points>
+    </rootSelectionWeightFactorFromPointsCurve>
+    <rootMinPoints>500</rootMinPoints>
+    <minRefireDays>20</minRefireDays>
+    <expireDaysRange>4~8</expireDaysRange>
+    <hideInvolvedFactionsInfo>true</hideInvolvedFactionsInfo>
+    <affectedByPopulation>true</affectedByPopulation>
+    <affectedByPoints>false</affectedByPoints>
+    <defaultCharity>true</defaultCharity>
+    <layerWhitelist>
+      <li>Surface</li>
+    </layerWhitelist>
+    <successHistoryEvent MayRequire="Ludeon.RimWorld.Ideology">CharityFulfilled_HospitalityRefugees</successHistoryEvent>
+    <failedOrExpiredHistoryEvent MayRequire="Ludeon.RimWorld.Ideology">CharityRefused_HospitalityRefugees</failedOrExpiredHistoryEvent>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->Fleeing Resistance army</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionAndNameRules>
+      <rulesStrings>
+        <li>lodgersLabel->refugee</li>
+        <li>lodgersLabelPlural->refugees</li>
+      </rulesStrings>
+    </questDescriptionAndNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+
+        <!-- Misc -->
+        <li>offer(lodgerCount==1)->offers</li>
+        <li>offer(lodgerCount>=2)->offer</li>
+        
+        <!-- General use -->
+        <li>lodgersPronoun(lodgerCount==1)->[asker_pronoun]</li>
+        <li>lodgersPronoun(lodgerCount>=2)->they</li>
+        <li>lodgersPreposition(lodgerCount==1)->[asker_objective]self</li>
+        <li>lodgersPreposition(lodgerCount>=2)->themselves</li>
+        <li>lodgersObjective(lodgerCount==1)->[asker_objective]</li>
+        <li>lodgersObjective(lodgerCount>=2)->them</li>
+        <li>lodgersPossessive(lodgerCount==1)->[asker_possessive]</li>
+        <li>lodgersPossessive(lodgerCount>=2)->their</li>
+        <li>lodgersSingularOrPluralDef(lodgerCount==1)->[asker_nameDef]</li>
+        <li>lodgersSingularOrPluralDef(lodgerCount>=2)->the [lodgersLabelPlural]</li>
+        
+        <!-- Quest description -->
+        <li>questDescription->A group of Wolfein resistance deserters has appeared near the colony. They claim to have grown weary of the resistance’s cause, one steeped in bloodshed and sacrifice, and that they broke away from the original chain of command during a violent internal conflict, ultimately escaping the resistance’s control.\n\nNow they linger around the outskirts of the colony, seeking a brief period of shelter. However, given how decisively they acted to free themselves from resistance authority, you cannot help but wonder whether taking them in will provoke retaliatory action from the resistance.</li>
+        <li>approachInfo(lodgerCount==1)->A desperate [faction_pawnSingular] named [asker_nameDef] is approaching.</li>
+        <li>approachInfo(lodgerCount==2)->[asker_nameDef] and another desperate [faction_pawnSingular] are approaching.</li>
+        <li>approachInfo(lodgerCount==2,childCount==1,priority=1)->[asker_nameDef] is approaching with a child in tow.</li>
+        <li>approachInfo(lodgerCount>=3)->[lodgerCount] desperate [faction_pawnsPlural] are approaching. Their leader is called [asker_nameDef].</li>
+        <li>approachInfo(lodgerCount>=3,childCount==1,priority=1)->[lodgerCount] desperate [faction_pawnsPlural] including a child are approaching. Their leader is called [asker_nameDef].</li>
+        <li>approachInfo(lodgerCount>=3,childCount>=2,priority=1)->[lodgerCount] desperate [faction_pawnsPlural] including some children are approaching. Their leader is called [asker_nameDef].</li>
+        <li>approachInfo(lodgerCount>=3,allButOneChildren==true,priority=2)->A group of [lodgerCount] desperate [faction_pawnsPlural] are approaching consisting of [asker_nameDef] and [lodgersCountMinusOne] children [asker_pronoun] has taken under [asker_possessive] wing.</li>
+        <li>claimInfo(lodgerCount==1)->[asker_nameDef] claims to have lost [asker_possessive] home in a recent attack.</li>
+        <li>claimInfo(lodgerCount==1)->[asker_nameDef] claims to woken up from cryptosleep all alone and friendless.</li>
+        <li>claimInfo(lodgerCount==1)->[asker_nameDef] claims to have been chased from [asker_possessive] home by a vengeful ex-lover.</li>
+        <li>claimInfo(lodgerCount==1)->[asker_nameDef] claims to have been banished after an argument with a village leader.</li>
+        <li>claimInfo(lodgerCount>=2)->They claim to have lost their home in a recent attack.</li>
+        <li>claimInfo(lodgerCount>=2)->They claim to have escaped an organ harvesting operation.</li>
+        <li>claimInfo(lodgerCount>=2)->They say they escaped from a slave caravan.</li>
+        <li>claimInfo(lodgerCount>=2)->They say that crop blights starved them out of their village.</li>
+        <li>claimInfo(lodgerCount>=2)->They say a great flashstorm burned down their home.</li>
+        <li>claimInfo(lodgerCount>=2)->They say their caravan was ambushed and everything was taken.</li>
+        <li>claimInfo(lodgerCount>=2)->They say they were banished from their town due to moral disagreements.</li>
+        <li>joinInfo(lodgerCount==1)->If you make [asker_objective] happy, [asker_pronoun] may offer to join you.</li>
+        <li>joinInfo(lodgerCount>=2)->If you make them happy, some of them may offer to join you.</li>
+        <li>travelerInfo(lodgerCount==1)->This [faction_pawnSingular] is</li>
+        <li>travelerInfo(lodgerCount>=2)->These [faction_pawnsPlural] are</li>
+
+      </rulesStrings>
+    </questDescriptionRules>
+    <questContentRules>
+      <rulesStrings>
+        
+        <!-- Misc -->
+        <li>lastOrNot(lodgerCount==1)-></li>
+        <li>lastOrNot(lodgerCount>=2)->last</li>
+        <li>lodgersLabelSingularOrPlural(lodgerCount==1)->[lodgersLabel]</li>
+        <li>lodgersLabelSingularOrPlural(lodgerCount>=2)->[lodgersLabelPlural]</li>
+
+        <!-- Arrived -->
+        <li>lodgersArriveLetterLabel->[lodgersLabelSingularOrPlural] arrived</li>
+        <li>lodgersArriveLetterText->[lodgersSingularOrPluralDef] [hasHave] arrived. [lodgersPronoun] will stay with you for [questDurationTicks_duration] so [lodgersPronoun] can rest and regroup.</li>
+        <li>hasHave(lodgerCount==1)->has</li>
+        <li>hasHave(lodgerCount>=2)->have</li>
+
+        <!-- No lodger action -->
+        <li>appalledButNoAction->The {PAWNSALIVECOUNT_multiple ? others seem : last [lodgersLabel] is} appalled at this, but {PAWNSALIVECOUNT_multiple ? are: is} not taking action against you.</li>
+
+        <!-- Lodger action -->
+        <li>othersWillNotAccept->The {PAWNSALIVECOUNT_multiple ? others are : last [lodgersLabel] is} not willing to accept this</li>
+        <li>turnedViolent->[othersWillNotAccept], and {PAWNSALIVECOUNT_multiple ? have : has } turned violently against you.</li>
+        <li>decidedToLeave->[othersWillNotAccept], and {PAWNSALIVECOUNT_multiple ? have : has } decided to leave.</li>
+        
+        <li>whoAskedToStay->who asked to stay with you</li>
+        <li>oneOfThe->one of the desperate [faction_pawnsPlural] who asked to stay with you</li>
+        <li>questOver->The quest '[resolvedQuestName]' is over.</li>
+
+        <!-- Interaction response: Lodger death -->
+        <li>letterIntroDeath->{SUBJECT_definite}, [oneOfThe] has died.</li>
+
+        <li>lodgerDiedMemoryThoughtLetterLabel->[lodgersLabel] died: Anger</li>
+        <li>lodgerDiedMemoryThoughtLetterText->[letterIntroDeath]\n\n[appalledButNoAction]</li>
+
+        <li>lodgerDiedAttackPlayerLetterLabel->[lodgersLabel] died: Revenge</li>
+        <li>lodgerDiedAttackPlayerLetterText->[letterIntroDeath]\n\n[turnedViolent]</li>
+
+        <li>lodgerDiedLeaveMapLetterLabel->[lodgersLabel] died: Departure</li>
+        <li>lodgerDiedLeaveMapLetterText->[letterIntroDeath]\n\n[decidedToLeave]</li>
+
+        <li>lodgersAllDiedLetterLabel->Quest failed</li>
+        <li>lodgersAllDiedLetterText->{SUBJECT_definite}, the [lastOrNot] desperate [faction_pawnSingular] [whoAskedToStay], has died.\n\n[questOver]</li>
+
+        <!-- Interaction response: Lodger arrested -->
+        <li>letterIntroArrested->You arrested {SUBJECT_definite}, [oneOfThe].</li>
+
+        <li>lodgerArrestedMemoryThoughtLetterLabel->[lodgersLabel] arrested: Anger</li>
+        <li>lodgerArrestedMemoryThoughtLetterText->[letterIntroArrested]\n\n[appalledButNoAction]</li>
+
+        <li>lodgerArrestedAttackPlayerLetterLabel->[lodgersLabel] arrested: Revenge</li>
+        <li>lodgerArrestedAttackPlayerLetterText->[letterIntroArrested]\n\n[turnedViolent]</li>
+
+        <li>lodgerArrestedLeaveMapLetterLabel->[lodgersLabel] arrested: Departure</li>
+        <li>lodgerArrestedLeaveMapLetterText->[letterIntroArrested]\n\n[decidedToLeave]</li>
+
+        <li>lodgersAllArrestedLetterLabel->Quest failed</li>
+        <li>lodgersAllArrestedLetterText->You arrested {SUBJECT_definite}, the [lastOrNot] desperate [faction_pawnSingular] [whoAskedToStay].\n\n[questOver]</li>
+
+        <!-- Interaction response: Lodger left behind -->
+        <li>letterIntroLeftBehind->{SUBJECT_definite}, [oneOfThe], was left behind.</li>
+
+        <li>lodgerLeftBehindMemoryThoughtLetterLabel->[lodgersLabel] left behind: Anger</li>
+        <li>lodgerLeftBehindMemoryThoughtLetterText->[letterIntroLeftBehind]\n\n[appalledButNoAction]</li>
+
+        <li>lodgerLeftBehindLeaveMapLetterLabel->[lodgersLabel] left behind: Departure</li>
+        <li>lodgerLeftBehindLeaveMapLetterText->[letterIntroLeftBehind]\n\n[decidedToLeave]</li>
+
+        <!-- Interaction response: Lodger violated by surgery -->
+        <li>letterIntroViolated->{SUBJECT_definite}, [oneOfThe], was violated by surgery.</li>
+
+        <li>lodgerViolatedMemoryThoughtLetterLabel->[lodgersLabel] violated: Anger</li>
+        <li>lodgerViolatedMemoryThoughtLetterText->[letterIntroViolated]\n\n[appalledButNoAction]</li>
+
+        <li>lodgerViolatedAttackPlayerLetterLabel->[lodgersLabel] violated: Revenge</li>
+        <li>lodgerViolatedAttackPlayerLetterText->[letterIntroViolated]\n\n[turnedViolent]</li>
+
+        <li>lodgerViolatedLeaveMapLetterLabel->[lodgersLabel] violated: Departure</li>
+        <li>lodgerViolatedLeaveMapLetterText->[letterIntroViolated]\n\n[decidedToLeave]</li>
+
+        <!-- Interaction response: Lodger was psychic ritual target -->
+        <li>letterIntroPsychicRitualTarget->{SUBJECT_definite}, [oneOfThe], was the target of a psychic ritual.</li>
+
+        <li>lodgerPsychicRitualTargetMemoryThoughtLetterLabel->[lodgersLabel] violated: Anger</li>
+        <li>lodgerPsychicRitualTargetMemoryThoughtLetterText->[letterIntroPsychicRitualTarget]\n\n[appalledButNoAction]</li>
+
+        <li>lodgerPsychicRitualTargetAttackPlayerLetterLabel->[lodgersLabel] violated: Revenge</li>
+        <li>lodgerPsychicRitualTargetAttackPlayerLetterText->[letterIntroPsychicRitualTarget]\n\n[turnedViolent]</li>
+
+        <li>lodgerPsychicRitualTargetLeaveMapLetterLabel->[lodgersLabel] violated: Departure</li>
+        <li>lodgerPsychicRitualTargetLeaveMapLetterText->[letterIntroPsychicRitualTarget]\n\n[decidedToLeave]</li>
+
+        <!-- Mid-Events: Betrayal -->
+        <!-- <li>mutinyLetterLabel->Betrayal</li>
+        <li>mutinyLetterText->[lodgersSingularOrPluralDef] [whoAskedToStay] [areIs] turning against you!\n\nIt seems [lodgersPronoun] had this treachery planned all along.</li>
+        <li>areIs(lodgerCount==1)->is</li>
+        <li>areIs(lodgerCount>=2)->are</li> -->
+
+        <!-- Quest completed -->
+        <li>lodgersLeavingLetterLabel->[lodgersLabelSingularOrPlural] leaving</li>
+        <li>lodgersLeavingLetterText->{FACTION_leaderNameDef} thanks you for allowing {FACTION_leaderObjective} to stay at [map_definite] for these [questDurationTicks_duration]. {FACTION_leaderPronoun} is now moving on with {FACTION_leaderPossessive} people.\n\n{FACTION_leaderNameDef} says {FACTION_leaderPronoun} won't forget what you've done.</li>
+
+      </rulesStrings>
+    </questContentRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_Set">
+          <name>enemyFaction</name>
+          <value>Wolfein_Faction_Rebel</value>
+        </li>
+        <li Class="QuestNode_GetMap" />
+        <li Class="QuestNode_EvaluateSimpleCurve">
+          <value>$points</value>
+          <storeAs>points</storeAs>
+          <curve>
+            <points>
+              <li>   35,  15</li>
+              <li>  400,  200</li>
+              <li> 1000,  500</li>
+              <li> 2000,  1000</li>
+              <li> 3000,  1500</li>
+              <li> 4000,  2000</li>
+              <li> 5000,  2500</li>
+              <li>10000, 5000</li>
+            </points>
+          </curve>
+        </li>
+        <li Class="Wolfein.QuestNode_Root_Hospitality_RebelDeserter" />
+
+
+
+        <li Class="QuestNode_Greater">
+          <value1>$(randInt(0,10))</value1>
+          <value2>0</value2>
+          <node Class="QuestNode_Sequence">
+            <nodes>
+              <li Class="QuestNode_Set">
+                <name>raidDelayTicks</name>
+                <value>$(roundToTicksRough(randInt(120000, 500000)))</value>
+              </li>
+              <li Class="QuestNode_Delay">
+                <delayTicks>$raidDelayTicks</delayTicks>
+                <node Class="QuestNode_SubScript">
+                  <def>Util_Raid</def>
+                  <prefix>raid</prefix>
+                  <parms>
+                    <inSignal>$inSignal</inSignal>
+                    <map>$map</map>
+                    <points>$points</points>
+                    <enemyFaction>$enemyFaction</enemyFaction>
+                    <walkInSpot>$walkInSpot</walkInSpot>
+                    <!-- <arrivalMode>EdgeWalkIn</arrivalMode> -->
+                    <customLetterLabel>{BASELABEL}</customLetterLabel>
+                    <customLetterText>{BASETEXT}</customLetterText>
+                  </parms>
+                </node>
+              </li>
+            </nodes>
+          </node>
+        </li>
+
+
+      </nodes>
+    </root>
+  </QuestScriptDef>
+
+</Defs>

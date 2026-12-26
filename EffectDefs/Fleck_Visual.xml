@@ -1,0 +1,359 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>Wolfein_LaserStartPoint</defName>
+    <graphicData>
+      <texPath>Wolfein/Effect/GlowPointSmall</texPath>
+      <renderInstanced>true</renderInstanced>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.01</fadeInTime>
+    <solidTime>0.05</solidTime>
+    <fadeOutTime>0.03</fadeOutTime>
+    <growthRate>0</growthRate>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>Wolfein_Fleck_ArtificialMoonGlow</defName>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <fadeInTime>0.1</fadeInTime>
+    <fadeOutTime>0.55</fadeOutTime>
+    <solidTime>0.4</solidTime>
+    <growthRate>2</growthRate>
+    <graphicData>
+      <texPath>Wolfein/Effect/ArtificialMoonGlow</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>(4.5, 4.5)</drawSize>
+    </graphicData>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>Wolfein_Fleck_ArtificialMoonRays_A</defName>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <fadeInTime>0.2</fadeInTime>
+    <fadeOutTime>1.0</fadeOutTime>
+    <solidTime>0.2</solidTime>
+    <graphicData>
+      <texPath>Wolfein/Effect/ArtificialMoonRays_A</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>(14, 14)</drawSize>
+    </graphicData>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>Wolfein_Fleck_ArtificialMoonRays_B</defName>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <fadeInTime>0.2</fadeInTime>
+    <fadeOutTime>1.0</fadeOutTime>
+    <solidTime>0.2</solidTime>
+    <graphicData>
+      <texPath>Wolfein/Effect/ArtificialMoonRays_B</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>(14, 14)</drawSize>
+    </graphicData>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckGlowDistortBackground">
+    <defName>Wolfein_ArtificialMoonDistortion</defName>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <altitudeLayer>MoteOverheadLow</altitudeLayer>
+    <graphicData>
+      <texPath>Things/Mote/Black</texPath>
+      <shaderParameters>
+        <_distortionIntensity>0.18</_distortionIntensity>
+        <_brightnessMultiplier>10.0</_brightnessMultiplier>
+        <_DistortionTex>/Wolfein/Effect/Distortion</_DistortionTex>
+      </shaderParameters>
+      <color>(0.95,0.93,0.42,1.0)</color>
+      <drawSize>(2, 2)</drawSize>
+    </graphicData>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.1</solidTime>
+    <fadeOutTime>1.0</fadeOutTime>
+    <growthRate>20.0</growthRate>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>Wolfein_AirPuff</defName>
+    <graphicData>
+      <texPath>Things/Mote/AirPuff</texPath>
+      <renderInstanced>true</renderInstanced>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.1</fadeInTime>
+    <solidTime>40.5</solidTime>
+    <fadeOutTime>1</fadeOutTime>
+    <growthRate>0</growthRate>
+  </FleckDef>
+
+  <FleckDef Name="Wolfein_Sprint" ParentName="FleckBase_Thrown">
+    <defName>Wolfein_SprintA</defName>
+    <graphicData>
+      <texPath>Wolfein/Effect/SprintA</texPath>
+      <renderInstanced>true</renderInstanced>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>(1, 1)</drawSize>
+    </graphicData>
+    <rotateTowardsMoveDirection>true</rotateTowardsMoveDirection>
+    <growthRate>-0.3</growthRate>
+    <altitudeLayer>PawnUnused</altitudeLayer>
+    <fadeInTime>0.01</fadeInTime>
+    <solidTime>0.05</solidTime>
+    <fadeOutTime>0.1</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="Wolfein_Sprint">
+    <defName>Wolfein_SprintB</defName>
+    <graphicData>
+      <texPath>Wolfein/Effect/SprintB</texPath>
+    </graphicData>
+  </FleckDef>
+  <FleckDef ParentName="Wolfein_Sprint">
+    <defName>Wolfein_SprintC</defName>
+    <graphicData>
+      <texPath>Wolfein/Effect/SprintC</texPath>
+    </graphicData>
+  </FleckDef>
+  <FleckDef ParentName="Wolfein_Sprint">
+    <defName>Wolfein_SprintD</defName>
+    <graphicData>
+      <texPath>Wolfein/Effect/SprintD</texPath>
+    </graphicData>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>Wolfein_WarpSlash</defName>
+    <graphicData>
+      <texPath>Wolfein/Effect/Slash</texPath>
+      <renderInstanced>true</renderInstanced>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>(1, 1)</drawSize>
+    </graphicData>
+    <rotateTowardsMoveDirection>true</rotateTowardsMoveDirection>
+    <growthRate>-0.3</growthRate>
+    <altitudeLayer>PawnUnused</altitudeLayer>
+    <fadeInTime>0.01</fadeInTime>
+    <solidTime>0.05</solidTime>
+    <fadeOutTime>0.1</fadeOutTime>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>Wolfein_SlashOnTarget</defName>
+    <graphicData>
+      <texPath>Wolfein/Effect/SlashOnTarget</texPath>
+      <renderInstanced>true</renderInstanced>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>(1, 1)</drawSize>
+    </graphicData>
+    <rotateTowardsMoveDirection>true</rotateTowardsMoveDirection>
+    <growthRate>-0.3</growthRate>
+    <altitudeLayer>Gas</altitudeLayer>
+    <fadeInTime>0.01</fadeInTime>
+    <solidTime>0.15</solidTime>
+    <fadeOutTime>0.1</fadeOutTime>
+  </FleckDef>
+
+  <FleckDef Name="Wolfein_PrototypeShield" ParentName="FleckBase_RandomGraphic_Thrown">
+    <defName>Wolfein_PrototypeShieldA</defName>
+    <randomGraphics>
+      <li>
+        <texPath>Wolfein/Effect/PrototypeShieldA</texPath>
+        <graphicClass>Graphic_Fleck</graphicClass>
+        <renderInstanced>true</renderInstanced>
+        <shaderType>MoteGlow</shaderType>
+        <shaderParameters>
+          <_Color2>(1, 1, 1, 0.8)</_Color2>
+        </shaderParameters>
+      </li>
+      <li>
+        <texPath>Wolfein/Effect/PrototypeShieldB</texPath>
+        <graphicClass>Graphic_Fleck</graphicClass>
+        <renderInstanced>true</renderInstanced>
+        <shaderType>MoteGlow</shaderType>
+        <shaderParameters>
+          <_Color2>(1, 1, 1, 0.8)</_Color2>
+        </shaderParameters>
+      </li>
+      <li>
+        <texPath>Wolfein/Effect/PrototypeShieldC</texPath>
+        <graphicClass>Graphic_Fleck</graphicClass>
+        <renderInstanced>true</renderInstanced>
+        <shaderType>MoteGlow</shaderType>
+        <shaderParameters>
+          <_Color2>(1, 1, 1, 0.8)</_Color2>
+        </shaderParameters>
+      </li>
+      <li>
+        <texPath>Wolfein/Effect/PrototypeShieldD</texPath>
+        <graphicClass>Graphic_Fleck</graphicClass>
+        <renderInstanced>true</renderInstanced>
+        <shaderType>MoteGlow</shaderType>
+        <shaderParameters>
+          <_Color2>(1, 1, 1, 0.8)</_Color2>
+        </shaderParameters>
+      </li>
+    </randomGraphics>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>.1</fadeInTime>
+    <solidTime>.6</solidTime>
+    <fadeOutTime>.2</fadeOutTime>
+    <useAttachLink>true</useAttachLink>
+    <scalers>
+      <li>
+        <scaleTime>1.0</scaleTime>
+        <scaleAmt>1.1</scaleAmt>
+        <curve>
+          <points>
+            <li>(0,0.7430447)</li>
+            <li>(0.2,0.8336748)</li>
+            <li>(0.24,0.8986948)</li>
+            <li>(0.28,0.9402529)</li>
+            <li>(0.32,0.9627749)</li>
+            <li>(0.36,0.9723766)</li>
+            <li>(0.3999999,0.9767269)</li>
+            <li>(0.4399999,0.9783706)</li>
+            <li>(0.4799999,0.978039)</li>
+            <li>(0.5199999,0.9772476)</li>
+            <li>(0.5599999,0.9762664)</li>
+            <li>(0.6,0.975273)</li>
+            <li>(0.64,0.974445)</li>
+            <li>(0.68,0.9739599)</li>
+            <li>(0.72,0.9739954)</li>
+            <li>(0.7600001,0.9734936)</li>
+            <li>(0.8000001,0.9718959)</li>
+            <li>(0.8400001,0.9508023)</li>
+            <li>(0.8800001,0.8760892)</li>
+            <li>(0.9200001,0.7138872)</li>
+            <li>(0.9600002,0.4319071)</li>
+            <li>(1,0)</li>
+          </points>
+        </curve>
+      </li>
+    </scalers>
+  </FleckDef>
+  <!-- <FleckDef ParentName="Wolfein_PrototypeShield">
+    <defName>Wolfein_PrototypeShieldB</defName>
+    <graphicData>
+      <texPath>Wolfein/Effect/PrototypeShieldB</texPath>
+    </graphicData>
+  </FleckDef>
+  <FleckDef ParentName="Wolfein_PrototypeShield">
+    <defName>Wolfein_PrototypeShieldC</defName>
+    <graphicData>
+      <texPath>Wolfein/Effect/PrototypeShieldC</texPath>
+    </graphicData>
+  </FleckDef>
+  <FleckDef ParentName="Wolfein_PrototypeShield">
+    <defName>Wolfein_PrototypeShieldD</defName>
+    <graphicData>
+      <texPath>Wolfein/Effect/PrototypeShieldD</texPath>
+    </graphicData>
+  </FleckDef> -->
+
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>Wolfein_Dust</defName>
+    <graphicData>
+      <texPath>Things/Mote/DustPuff</texPath>
+      <renderInstanced>true</renderInstanced>
+    </graphicData>
+    <altitudeLayer>Weather</altitudeLayer>
+    <fadeInTime>0</fadeInTime>
+    <solidTime>0.2</solidTime>
+    <fadeOutTime>0.6</fadeOutTime>
+    <growthRate>12</growthRate>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>Wolfein_FireSpew_Glow</defName>
+    <altitudeLayer>LightingOverlay</altitudeLayer>
+    <fadeInTime>0.1</fadeInTime>
+    <solidTime>0</solidTime>
+    <fadeOutTime>0.1</fadeOutTime>
+    <graphicData>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <texPath>Things/Mote/FireGlow</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>7</drawSize>
+      <color>(1, 1, 1, 0.75)</color>
+    </graphicData>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>Wolfein_FireSpew_Base</defName>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.1</fadeInTime>
+    <solidTime>0</solidTime>
+    <fadeOutTime>0.1</fadeOutTime>
+    <rotateTowardsMoveDirection>true</rotateTowardsMoveDirection>
+    <graphicData>
+      <graphicClass>Graphic_FleckPulse</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <texPath>Wolfein/Effect/FireSpew_Base</texPath>
+      <drawSize>(1.25, 2.5)</drawSize>
+    </graphicData>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>Wolfein_FireSpew_Short</defName>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.1</fadeInTime>
+    <solidTime>0</solidTime>
+    <fadeOutTime>0.1</fadeOutTime>
+    <rotateTowardsMoveDirection>true</rotateTowardsMoveDirection>
+    <rotateTowardsMoveDirectionExtraAngle>-90</rotateTowardsMoveDirectionExtraAngle>
+    <graphicData>
+      <graphicClass>Graphic_FleckPulse</graphicClass>
+      <shaderType>GlowAnimated</shaderType>
+      <texPath>Wolfein/Effect/FireSpew_A</texPath>
+      <shaderParameters>
+        <_NumFrames>5</_NumFrames>
+        <_FramesPerSec>7</_FramesPerSec>
+      </shaderParameters>
+      <drawSize>1.2</drawSize>
+    </graphicData>
+  </FleckDef>
+
+
+
+  <FleckDef Name="Woflein_MuzzleFlashMegaCrop" ParentName="FleckBase_Thrown">
+    <defName>Woflein_MuzzleFlashMegaCrop</defName>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.0</fadeInTime>
+    <solidTime>0.02</solidTime>
+    <fadeOutTime>0.18</fadeOutTime>
+    <growthRate>0</growthRate>
+    <graphicData>
+      <graphicClass>Graphic_FleckPulse</graphicClass>
+      <shaderType>GlowAnimated</shaderType>
+      <texPath>Wolfein/Weapon/FiringEffects/MuzzleFlash_A</texPath>
+      <drawSize>(2.5, 5.0)</drawSize>
+      <shaderParameters>
+        <_NumFrames>6</_NumFrames>        <!--一共几帧-->
+        <_FramesPerSec>30</_FramesPerSec>        <!--一秒几帧-->
+      </shaderParameters>
+    </graphicData>
+  </FleckDef>
+  <FleckDef ParentName="Woflein_MuzzleFlashMegaCrop">
+    <defName>Woflein_MuzzleFlashRebel</defName>
+    <graphicData>
+      <texPath>Wolfein/Weapon/FiringEffects/MuzzleFlash_B</texPath>
+    </graphicData>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>Woflein_MuzzleFlashPuff</defName>
+    <graphicData>
+      <texPath>Wolfein/Weapon/FiringEffects/MuzzleFlashPuff</texPath>
+      <renderInstanced>true</renderInstanced>
+      <shaderType>MoteGlow</shaderType>
+      <color>(1, 1, 1, 0.35)</color>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.01</fadeInTime>
+    <solidTime>0.4</solidTime>
+    <fadeOutTime>0.2</fadeOutTime>
+    <growthRate>-3</growthRate>
+  </FleckDef>
+
+</Defs>

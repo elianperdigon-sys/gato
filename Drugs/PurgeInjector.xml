@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+    <!-- ============ 注射剂本体 ============ -->
+    <ThingDef>
+        <defName>PurgeInjector</defName>
+        <label>Purge Injector</label>
+        <description>A syringe filled with pale blue fluid. Once administered, it accelerates the body's immune response, rapidly suppressing diseases and toxins while giving the patient additional time to recover. The effect lasts for approximately five days, with additional resistance to psychic disturbances.\n\nThis class of drugs has a more pronounced effect on pure-blooded Wolfein, typically producing more noticeable effects.</description>
+        <descriptionHyperlinks>
+            <HediffDef>PurgeHigh</HediffDef>
+        </descriptionHyperlinks>
+        <thingClass>ThingWithComps</thingClass>
+        <techLevel>Industrial</techLevel>
+        <category>Item</category>
+        <altitudeLayer>Item</altitudeLayer>
+        <rotatable>false</rotatable>
+        <selectable>true</selectable>
+        <alwaysHaulable>true</alwaysHaulable>
+        <stackLimit>10</stackLimit>
+        <drawerType>MapMeshOnly</drawerType>
+        <drawGUIOverlay>true</drawGUIOverlay>
+        <graphicData>
+            <texPath>Wolfein/Items/Drugs/PurgeInjector</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+        </graphicData>
+        <useHitPoints>true</useHitPoints>
+        <healthAffectsPrice>false</healthAffectsPrice>
+        <pathCost>14</pathCost>
+        <socialPropernessMatters>false</socialPropernessMatters>
+        <orderedTakeGroup>Drug</orderedTakeGroup>
+        <thingCategories>
+            <li>Drugs</li>
+        </thingCategories>
+        <tradeTags>
+            <li>Drugs</li>
+        </tradeTags>
+        <comps>
+            <li Class="CompProperties_Forbiddable"></li>
+            <li Class="CompProperties_Drug">
+                <listOrder>1200</listOrder>
+                <teetotalerCanConsume>true</teetotalerCanConsume>
+            </li>
+            <li Class="CompProperties_Usable">
+                <useLabel>Inject {0_label}</useLabel>
+                <useJob>Ingest</useJob>
+                <showUseGizmo>true</showUseGizmo>
+            </li>
+            <li Class="Wolfein.CompProperties_UseEffectAddHediffPureBloodAware">
+                <hediffDef>PurgeHigh</hediffDef>
+                <hediffDef_PureBlood>PurgeHigh_PureBlood</hediffDef_PureBlood>
+                <allowRepeatedUse>true</allowRepeatedUse>
+            </li>
+        </comps>
+        <ingestible>
+            <preferability>NeverForNutrition</preferability>
+            <maxNumToIngestAtOnce>1</maxNumToIngestAtOnce>
+            <defaultNumToIngestAtOnce>1</defaultNumToIngestAtOnce>
+            <drugCategory>Medical</drugCategory>
+            <foodType>Processed</foodType>
+            <baseIngestTicks>100</baseIngestTicks>
+            <humanlikeOnly>true</humanlikeOnly>
+            <chairSearchRadius>0</chairSearchRadius>
+            <ingestSound>Ingest_Inject</ingestSound>
+            <ingestHoldUsesTable>false</ingestHoldUsesTable>
+            <ingestCommandString>Inject {0}</ingestCommandString>
+            <ingestReportString>Injecting {0}.</ingestReportString>
+            <showIngestFloatOption>false</showIngestFloatOption>
+            <outcomeDoers>
+                <li Class="IngestionOutcomeDoer_UseThing"></li>
+            </outcomeDoers>
+        </ingestible>
+        <statBases>
+            <MaxHitPoints>50</MaxHitPoints>
+            <Flammability>0.7</Flammability>
+            <DeteriorationRate>2</DeteriorationRate>
+            <Beauty>-4</Beauty>
+            <Mass>0.3</Mass>
+            <MarketValue>250</MarketValue>
+        </statBases>
+        <costList>
+            <Wolfein_MedicineIndustrial>2</Wolfein_MedicineIndustrial>
+            <Neutroamine>1</Neutroamine>
+        </costList>
+        <recipeMaker>
+            <productCount>1</productCount>
+            <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+            <workSkill>Intellectual</workSkill>
+            <workAmount>1000</workAmount>
+            <recipeUsers>
+                <li>DrugLab</li>
+            </recipeUsers>
+            <skillRequirements>
+                <Intellectual>5</Intellectual>
+                <Medicine>3</Medicine>
+                <Crafting>4</Crafting>
+            </skillRequirements>
+            <researchPrerequisite>Wolfein_EclipseTrigger</researchPrerequisite>
+        </recipeMaker>
+    </ThingDef>
+
+</Defs>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+    <!-- ==================== 药物本体 ==================== -->
+    <ThingDef ParentName="MakeableDrugPillBase">
+        <defName>NeurocalmTablet</defName>
+        <label>Neurocalm Tablet</label>
+        <description>A prescription neuroregulatory medication developed by the corporation to alleviate dependency caused by prolonged neural activation and overstimulation, helping users return to a normal mental state. Its high cost makes treatment a significant financial burden, yet for employees who need to regain their ability to work, the expense is generally regarded as an unavoidable personal cost.</description>
+        <possessionCount>10</possessionCount>
+        <descriptionHyperlinks>
+            <HediffDef>NeurocalmHigh</HediffDef>
+        </descriptionHyperlinks>
+        <graphicData>
+            <texPath>Wolfein/Items/Drugs/NeurocalmTablet</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+        </graphicData>
+        <socialPropernessMatters>false</socialPropernessMatters>
+        <rotatable>false</rotatable>
+        <stackLimit>10</stackLimit>
+        <statBases>
+            <WorkToMake>1200</WorkToMake>
+            <MarketValue>1500</MarketValue>
+            <Mass>0.05</Mass>
+            <Flammability>0.7</Flammability>
+        </statBases>
+        <techLevel>Industrial</techLevel>
+        <ingestible>
+            <drugCategory>Medical</drugCategory>
+            <outcomeDoers>
+                <li Class="IngestionOutcomeDoer_GiveHediff">
+                    <hediffDef>NeurocalmHigh</hediffDef>
+                    <severity>1.0</severity>
+                </li>
+            </outcomeDoers>
+        </ingestible>
+        <comps>
+            <li Class="CompProperties_Drug">
+                <listOrder>1000</listOrder>
+                <overdoseSeverityOffset>0.05~0.10</overdoseSeverityOffset>
+            </li>
+        </comps>
+        <recipeMaker>
+            <researchPrerequisite>Wolfein_EclipseTrigger</researchPrerequisite>
+            <recipeUsers>
+                <li>DrugLab</li>
+            </recipeUsers>
+            <skillRequirements>
+                <Crafting>6</Crafting>
+                <Intellectual>6</Intellectual>
+                <Medicine>5</Medicine>
+            </skillRequirements>
+            <displayPriority>2100</displayPriority>
+        </recipeMaker>
+        <costList>
+            <Luciferium>1</Luciferium>
+            <Wolfein_MedicineIndustrial>1</Wolfein_MedicineIndustrial>
+            <Neutroamine>8</Neutroamine>
+            <Uranium>16</Uranium>
+        </costList>
+    </ThingDef>
+
+</Defs>

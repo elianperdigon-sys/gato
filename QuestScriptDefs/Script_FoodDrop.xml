@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <QuestScriptDef>
+    <defName>Wolfein_FoodDrop</defName>
+    <defaultChallengeRating>1</defaultChallengeRating>
+    <minRefireDays>60</minRefireDays>
+    <autoAccept>true</autoAccept>
+    <rootSelectionWeight>1.5</rootSelectionWeight>
+    <rootMinPoints>500</rootMinPoints>
+    <rootEarliestDay>30</rootEarliestDay>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->Supply Drop Signal</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->You have received an encrypted signal from an unknown source. The sender claims to have been observing you for some time and has taken notice of your current situation.\n\nThey have not revealed their identity, only stating that they have dropped a supply cache not far from your colony. Perhaps it will be of some help.\n\nIf you arrive too late, someone else may get to the supplies first.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+
+        <!--设置地点距离-->
+        <li Class="QuestNode_Set">
+          <name>siteDistRange</name>
+          <value>6~16</value>
+        </li>
+
+        <li Class="QuestNode_GetMap" />
+
+        <li Class="Wolfein.QuestNode_FoodStoreAmountLess">
+          <map>$map</map>
+          <amount>20</amount>
+        </li>
+        
+        <li Class="QuestNode_Set">
+          <name>askerFaction</name>
+          <value>Wolfein_Faction_MegaCorp</value>
+        </li>
+        <li Class="AncotLibrary.QuestNode_IsFactionRelationKind">
+          <factionRelationKind>Hostile</factionRelationKind>
+          <factionDefs>
+            <li>Wolfein_Faction_MegaCorp</li>
+          </factionDefs>
+        </li>
+
+        <li Class="QuestNode_EvaluateSimpleCurve">
+          <value>$points</value>
+          <storeAs>points</storeAs>
+          <curve>
+            <points>
+              <li>   35,  300</li>
+              <li>  400,  300</li>
+              <li> 1000,  300</li>
+              <li> 2000,  800</li>
+              <li> 3000,  800</li>
+              <li> 4000,  800</li>
+              <li> 5000,  1200</li>
+              <li>10000, 1200</li>
+            </points>
+          </curve>
+        </li>
+
+        <!-- 任务唯一性 -->
+        <li Class="QuestNode_QuestUnique">
+          <tag>Wolfein_FoodDrop</tag>
+          <faction>$askerFaction</faction>
+        </li>
+
+        <li Class="QuestNode_GetSiteTile">
+          <storeAs>siteTile</storeAs>
+          <preferCloserTiles>true</preferCloserTiles>
+        </li>
+
+        <li Class="QuestNode_RandomNode">
+          <nodes>
+            <li Class="QuestNode_GetSitePartDefsByTagsAndFaction">
+              <storeAs>sitePartDefs</storeAs>
+              <storeFactionAs>siteFaction</storeFactionAs>
+              <sitePartsTags>
+                <li>
+                  <tag>Wolfein_FoodDrop_Rebel</tag>
+                </li>
+              </sitePartsTags>
+            </li>
+            <li Class="QuestNode_GetSitePartDefsByTagsAndFaction">
+              <storeAs>sitePartDefs</storeAs>
+              <storeFactionAs>siteFaction</storeFactionAs>
+              <sitePartsTags>
+                <li>
+                  <tag>Wolfein_FoodDrop</tag>
+                </li>
+              </sitePartsTags>
+            </li>
+          </nodes>
+        </li>
+
+        <li Class="QuestNode_GetDefaultSitePartsParams">
+          <tile>$siteTile</tile>
+          <faction>$siteFaction</faction>
+          <sitePartDefs>$sitePartDefs</sitePartDefs>
+          <storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs>
+        </li>
+
+        <li Class="QuestNode_SubScript">
+          <def>Util_GenerateSite</def>
+          <parms>
+            <hiddenSitePartsPossible>true</hiddenSitePartsPossible>
+          </parms>
+        </li>
+
+        <li Class="QuestNode_SpawnWorldObjects">
+          <worldObjects>$site</worldObjects>
+          <defsToExcludeFromHyperlinks>Human</defsToExcludeFromHyperlinks>
+        </li>
+
+        <li Class="QuestNode_WorldObjectTimeout">
+          <worldObject>$site</worldObject>
+          <isQuestTimeout>true</isQuestTimeout>
+          <delayTicks>$(randInt(8,12)*60000)</delayTicks>
+          <inSignalDisable>site.MapGenerated</inSignalDisable>
+          <node Class="QuestNode_End">
+            <outcome>Fail</outcome>
+            <sendStandardLetter>true</sendStandardLetter>
+          </node>
+        </li>
+
+        <li Class="QuestNode_NoWorldObject">
+          <worldObject>$site</worldObject>
+          <node Class="QuestNode_End" />
+        </li>
+
+      </nodes>
+    </root>
+  </QuestScriptDef>
+
+</Defs>

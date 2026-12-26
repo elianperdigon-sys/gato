@@ -1,0 +1,458 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 缝纫台 -->
+  <ThingDef ParentName="BenchBase">
+    <defName>Wolfein_Electric_TailoringBench</defName>
+    <label>wolfein electric tailor bench</label>
+    <description>The Wolfein electric sewing station combines advanced technology with traditional tailoring craftsmanship, allowing sewing workers to operate more efficiently.</description>
+    <thingClass>Building_WorkTable</thingClass>
+    <graphicData>
+      <texPath>Wolfein/Building/Workbenches/ElectricTailoringBench</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3.95, 4.15)</drawSize>
+      <shaderType>CutoutComplex</shaderType>
+    </graphicData>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>0.20</staticSunShadowHeight>
+    <costStuffCount>150</costStuffCount>
+    <costList>
+      <Steel>50</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <stuffCategories>
+      <li>Metallic</li>
+    </stuffCategories>
+    <altitudeLayer>Building</altitudeLayer>
+    <fillPercent>0.5</fillPercent>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <WorkToBuild>3000</WorkToBuild>
+      <MaxHitPoints>250</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+    </statBases>
+    <size>(3,1)</size>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <hasInteractionCell>True</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <surfaceType>Item</surfaceType>
+    <designationHotKey>Misc12</designationHotKey>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <inspectorTabs>
+      <li>ITab_Bills</li>
+    </inspectorTabs>
+    <building>
+      <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+      <unpoweredWorkTableWorkSpeedFactor>0.5</unpoweredWorkTableWorkSpeedFactor>
+    </building>
+    <comps>
+      <li Class="CompProperties_ReportWorkSpeed">
+        <workSpeedStat>WorkSpeedGlobal</workSpeedStat>
+      </li>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <shortCircuitInRain>true</shortCircuitInRain>
+        <basePowerConsumption>140</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_AffectedByFacilities">
+        <linkableFacilities>
+          <li>ToolCabinet</li>
+          <li>Wolfein_SurveillanceCamera</li>
+          <li>Wolfein_OfficeDesk</li>
+        </linkableFacilities>
+      </li>
+      <li Class="CompProperties_Breakdownable" />
+    </comps>
+    <recipes>
+    </recipes>
+    <placeWorkers>
+      <li>PlaceWorker_ShowFacilitiesConnections</li>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+    <researchPrerequisites>
+      <li>Wolfein_Apparel_Basic</li>
+      <li>Electricity</li>
+    </researchPrerequisites>
+    <designationCategory>Wolfein_Facilities</designationCategory>
+    <uiOrder>150</uiOrder>
+  </ThingDef>
+
+  <!-- 工作台 -->
+  <ThingDef ParentName="BenchBase">
+    <defName>Wolfein_TableMachining</defName>
+    <label>Wolfein machining table</label>
+    <description>The Wolfein machining station integrates advanced CNC technology, enabling high-precision processing and manufacturing of complex components, providing Wolfein engineers with a reliable and safe machining platform.</description>
+    <thingClass>Building_WorkTable</thingClass>
+    <graphicData>
+      <texPath>Wolfein/Building/Workbenches/TableMachining</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3.95, 4.15)</drawSize>
+      <shaderType>CutoutComplex</shaderType>
+    </graphicData>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>0.20</staticSunShadowHeight>
+    <costStuffCount>150</costStuffCount>
+    <costList>
+      <Steel>50</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <stuffCategories>
+      <li>Metallic</li>
+    </stuffCategories>
+    <altitudeLayer>Building</altitudeLayer>
+    <fillPercent>0.5</fillPercent>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <WorkToBuild>3000</WorkToBuild>
+      <MaxHitPoints>250</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+    </statBases>
+    <size>(3,1)</size>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <hasInteractionCell>True</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <surfaceType>Item</surfaceType>
+    <designationHotKey>Misc12</designationHotKey>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <inspectorTabs>
+      <li>ITab_Bills</li>
+    </inspectorTabs>
+    <building>
+      <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+      <unpoweredWorkTableWorkSpeedFactor>0.5</unpoweredWorkTableWorkSpeedFactor>
+    </building>
+    <comps>
+      <li Class="CompProperties_ReportWorkSpeed">
+        <workSpeedStat>WorkSpeedGlobal</workSpeedStat>
+      </li>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <shortCircuitInRain>true</shortCircuitInRain>
+        <basePowerConsumption>140</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_AffectedByFacilities">
+        <linkableFacilities>
+          <li>ToolCabinet</li>
+          <li>Wolfein_SurveillanceCamera</li>
+          <li>Wolfein_OfficeDesk</li>
+        </linkableFacilities>
+      </li>
+      <li Class="CompProperties_Breakdownable" />
+    </comps>
+    <recipes>
+      <li>Make_ComponentIndustrial</li>
+      <li>Make_ComponentSpacer</li>
+    </recipes>
+    <placeWorkers>
+      <li>PlaceWorker_ShowFacilitiesConnections</li>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+    <researchPrerequisites>
+      <li>Wolfein_Industrial_production</li>
+      <li>Electricity</li>
+    </researchPrerequisites>
+    <designationCategory>Wolfein_Facilities</designationCategory>
+    <uiOrder>155</uiOrder>
+  </ThingDef>
+
+  <!-- 工作台 -->
+  <ThingDef ParentName="BenchBase">
+    <defName>Wolfein_ReverseResearchBench</defName>
+    <label>Reverse engineering bench</label>
+    <description>A workstation designed to bypass the heavy security protocols on MegaCorp mech units in order to extract their core components. It can also be used to craft equipment hidden behind encrypted disk drives.</description>
+    <thingClass>Building_WorkTable</thingClass>
+    <graphicData>
+      <texPath>Wolfein/Building/Workbenches/ReverseResearchBench</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3.95, 4.15)</drawSize>
+      <shaderType>CutoutComplex</shaderType>
+    </graphicData>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>0.20</staticSunShadowHeight>
+    <costStuffCount>150</costStuffCount>
+    <costList>
+      <Steel>50</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <stuffCategories>
+      <li>Metallic</li>
+    </stuffCategories>
+    <altitudeLayer>Building</altitudeLayer>
+    <fillPercent>0.5</fillPercent>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <WorkToBuild>3000</WorkToBuild>
+      <MaxHitPoints>250</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+    </statBases>
+    <size>(3,1)</size>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <hasInteractionCell>True</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <surfaceType>Item</surfaceType>
+    <designationHotKey>Misc12</designationHotKey>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <inspectorTabs>
+      <li>ITab_Bills</li>
+    </inspectorTabs>
+    <building>
+      <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+      <unpoweredWorkTableWorkSpeedFactor>0.5</unpoweredWorkTableWorkSpeedFactor>
+    </building>
+    <comps>
+      <li Class="CompProperties_ReportWorkSpeed">
+        <workSpeedStat>WorkSpeedGlobal</workSpeedStat>
+      </li>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <shortCircuitInRain>true</shortCircuitInRain>
+        <basePowerConsumption>140</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_AffectedByFacilities">
+        <linkableFacilities>
+          <li>ToolCabinet</li>
+          <li>Wolfein_SurveillanceCamera</li>
+          <li>Wolfein_OfficeDesk</li>
+        </linkableFacilities>
+      </li>
+      <li Class="CompProperties_Breakdownable" />
+    </comps>
+    <recipes>
+    </recipes>
+    <placeWorkers>
+      <li>PlaceWorker_ShowFacilitiesConnections</li>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+    <researchPrerequisites>
+      <li>Wolfein_Industrial_production</li>
+      <li>Electricity</li>
+    </researchPrerequisites>
+    <designationCategory>Wolfein_Facilities</designationCategory>
+    <uiOrder>160</uiOrder>
+  </ThingDef>
+
+  <!-- 太阳能发电机 -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>Wolfein_SolarGenerator</defName>
+    <label>Wolfein Solar generator</label>
+    <description>A proud achievement of the MegaCorp energy division: in addition to boasting photoelectric conversion efficiency far surpassing comparable products, its built-in automatic tracking system allows the solar panels to remain constantly aligned at the optimal azimuth for maximum power generation.</description>
+    <thingClass>Building</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>Wolfein/Building/Furniture/SolarGenerator</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(6.8,6.8)</drawSize>
+      <shadowData>
+        <volume>(3.5,0.75,3.4)</volume>
+        <offset>(0,0,0)</offset>
+      </shadowData>
+      <damageData>
+        <rect>(0,0.6,4,2.8)</rect>
+      </damageData>
+    </graphicData>
+    <uiIconPath>Wolfein/Building/Furniture/SolarGenerator</uiIconPath>
+    <uiIconScale>1.5</uiIconScale>
+    <castEdgeShadows>true</castEdgeShadows>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <statBases>
+      <MaxHitPoints>800</MaxHitPoints>
+      <WorkToBuild>5000</WorkToBuild>
+      <Flammability>0.7</Flammability>
+    </statBases>
+    <tickerType>Normal</tickerType>
+    <size>(4,4)</size>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+    </building>
+    <costList>
+      <Steel>100</Steel>
+      <Wolfein_AlloyMaterials>50</Wolfein_AlloyMaterials>
+      <ComponentIndustrial>6</ComponentIndustrial>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerPlantSolar</compClass>
+        <basePowerConsumption>-3800</basePowerConsumption>
+        <transmitsPower>true</transmitsPower>
+      </li>
+      <li Class="CompProperties_Breakdownable"/>
+      <li Class="CompProperties_Stunnable">
+        <useLargeEMPEffecter>true</useLargeEMPEffecter>
+        <empChancePerTick>0.03</empChancePerTick>
+        <affectedDamageDefs>
+          <li>EMP</li>
+        </affectedDamageDefs>
+      </li>
+    </comps>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>Wolfein_Facilities</designationCategory>
+    <uiOrder>2100</uiOrder>
+    <constructEffect>ConstructMetal</constructEffect>
+    <uiOrder>100</uiOrder>
+    <researchPrerequisites>
+      <li>SolarPanels</li>
+      <li>Wolfein_StandardFacility</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+  </ThingDef>
+
+  <!-- 燃油发电机 -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>Wolfein_FuelGenerator</defName>
+    <label>Wolfein Fuel Generator</label>
+    <description>A fuel generator featuring a high-capacity fuel tank, delivering longer-lasting and more stable power output within a compact footprint. Compared to conventional models, it offers greater fuel reserves and higher power generation performance to support heavier electrical loads.</description>
+    <thingClass>Building</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Wolfein/Building/Furniture/FuelGenerator</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.8,3.8)</drawSize>
+      <shadowData>
+        <volume>(2.0,0.5,1.5)</volume>
+        <offset>(0,0,-0.18)</offset>
+      </shadowData>
+    </graphicData>
+    <uiIconPath>Wolfein/Building/Furniture/FuelGenerator</uiIconPath>
+    <uiIconScale>1.5</uiIconScale>
+    <size>(2,2)</size>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>1.0</fillPercent>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+    </building>
+    <statBases>
+      <WorkToBuild>2500</WorkToBuild>
+      <Mass>80</Mass>
+      <MaxHitPoints>500</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>-5</Beauty>
+    </statBases>
+    <tickerType>Normal</tickerType>
+    <canOverlapZones>false</canOverlapZones>
+    <costList>
+      <Steel>60</Steel>
+      <Wolfein_AlloyMaterials>30</Wolfein_AlloyMaterials>
+      <ComponentIndustrial>5</ComponentIndustrial>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerPlant</compClass>
+        <basePowerConsumption>-2000</basePowerConsumption>
+        <transmitsPower>true</transmitsPower>
+        <soundAmbientProducingPower>ChemfuelFiredGenerator_Ambience</soundAmbientProducingPower>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Refuelable">
+        <fuelConsumptionRate>8</fuelConsumptionRate>
+        <fuelCapacity>50</fuelCapacity>
+        <fuelFilter>
+          <thingDefs>
+            <li>Chemfuel</li>
+          </thingDefs>
+        </fuelFilter>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+      </li>
+      <li Class="CompProperties_HeatPusher">
+        <compClass>CompHeatPusherPowered</compClass>
+        <heatPerSecond>4</heatPerSecond>
+      </li>
+      <li Class="CompProperties_Breakdownable"/>
+      <li Class="CompProperties_Explosive">
+        <explosiveRadius>0</explosiveRadius>
+        <explosiveExpandPerFuel>0.5</explosiveExpandPerFuel>
+        <explosiveDamageType>Flame</explosiveDamageType>
+        <destroyThingOnExplosionSize>1</destroyThingOnExplosionSize>
+        <startWickHitPointsPercent>0.1</startWickHitPointsPercent>
+        <preExplosionSpawnThingDef>Filth_Fuel</preExplosionSpawnThingDef>
+        <preExplosionSpawnChance>1</preExplosionSpawnChance>
+        <wickTicks>20~40</wickTicks>
+      </li>
+    </comps>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>Wolfein_Facilities</designationCategory>
+    <constructEffect>ConstructMetal</constructEffect>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <pathCost>60</pathCost>
+    <uiOrder>99</uiOrder>
+    <researchPrerequisites>
+      <li>Wolfein_Furniture</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <!-- 大型储能电池 -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>Wolfein_LargeBattery</defName>
+    <label>Wolfein Large Battery</label>
+    <description>A large modular battery bank designed to store substantial amounts of electrical energy for peak demand and unexpected outages. Its weather-resistant casing allows outdoor deployment without additional cover, making it suitable for facilities with high continuous power requirements.</description>
+    <thingClass>Building_Battery</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Wolfein/Building/Furniture/LargeBattery</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(5.6,5.6)</drawSize>
+    </graphicData>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>0.20</staticSunShadowHeight>
+    <uiIconPath>Wolfein/Building/Furniture/LargeBattery</uiIconPath>
+    <uiIconScale>1.8</uiIconScale>
+    <size>(2,2)</size>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.6</fillPercent>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+    </building>
+    <statBases>
+      <WorkToBuild>1800</WorkToBuild>
+      <Mass>80</Mass>
+      <MaxHitPoints>500</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>-5</Beauty>
+    </statBases>
+    <tickerType>Normal</tickerType>
+    <canOverlapZones>false</canOverlapZones>
+    <costList>
+      <Steel>150</Steel>
+      <Wolfein_AlloyMaterials>25</Wolfein_AlloyMaterials>
+      <ComponentIndustrial>6</ComponentIndustrial>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Battery">
+        <storedEnergyMax>4000</storedEnergyMax>
+        <efficiency>1.0</efficiency>
+        <shortCircuitInRain>false</shortCircuitInRain>
+        <transmitsPower>true</transmitsPower>
+      </li>
+      <li Class="CompProperties_Breakdownable"/>
+    </comps>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>Wolfein_Facilities</designationCategory>
+    <constructEffect>ConstructMetal</constructEffect>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <pathCost>60</pathCost>
+    <uiOrder>100</uiOrder>
+    <researchPrerequisites>
+      <li>Wolfein_Furniture</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+</Defs>

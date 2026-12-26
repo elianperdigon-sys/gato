@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+    <!-- ============ 注射剂本体 ============ -->
+    <ThingDef ParentName="MakeableDrugPillBase">
+        <defName>CombatAidInjector</defName>
+        <label>Combat Aid Injector</label>
+        <description>A somewhat crude but reliable combat injector designed to stabilize wounded personnel in the field. It rapidly restores vitality and alleviates pain, allowing the injured to remain mobile even while suffering from severe wounds. However, once its effects wear off, the user will experience noticeable fatigue.\n\nThis class of drugs has a more pronounced effect on pure-blooded Wolfein, typically producing more noticeable effects.</description>
+        <descriptionHyperlinks>
+            <HediffDef>CombatAidRegen</HediffDef>
+            <HediffDef>CombatAidFatigue</HediffDef>
+        </descriptionHyperlinks>
+        <thingClass>ThingWithComps</thingClass>
+        <category>Item</category>
+        <altitudeLayer>Item</altitudeLayer>
+        <alwaysHaulable>true</alwaysHaulable>
+        <selectable>true</selectable>
+        <rotatable>false</rotatable>
+        <drawGUIOverlay>true</drawGUIOverlay>
+        <drawerType>MapMeshOnly</drawerType>
+        <stackLimit>10</stackLimit>
+        <useHitPoints>true</useHitPoints>
+        <graphicData>
+            <texPath>Wolfein/Items/Drugs/CombatAidInjector</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+        </graphicData>
+        <comps>
+            <li Class="CompProperties_Drug">
+                <listOrder>1200</listOrder>
+                <teetotalerCanConsume>true</teetotalerCanConsume>
+            </li>
+            <li Class="CompProperties_Usable">
+                <useLabel>Use {0_label}</useLabel>
+                <useJob>Ingest</useJob>
+                <showUseGizmo>true</showUseGizmo>
+            </li>
+            <li Class="Wolfein.CompProperties_UseEffectAddHediffPureBloodAware">
+                <hediffDef>CombatAidRegen</hediffDef>
+                <hediffDef_PureBlood>CombatAidRegen_PureBlood</hediffDef_PureBlood>
+                <allowRepeatedUse>false</allowRepeatedUse>
+            </li>
+            <li Class="Wolfein.CompProperties_UseEffectBlacklistHediff">
+                <blacklistedHediffs>
+                    <li>CombatAidRegen</li>
+                    <li>CombatAidFatigue</li>
+                    <li>CombatAidRegen_PureBlood</li>
+                    <li>CombatAidFatigue_PureBlood</li>
+                </blacklistedHediffs>
+                <reasonKey>Wolfein.InjectorBlacklistCombatAid</reasonKey>
+            </li>
+        </comps>
+        <ingestible>
+            <preferability>NeverForNutrition</preferability>
+            <maxNumToIngestAtOnce>1</maxNumToIngestAtOnce>
+            <defaultNumToIngestAtOnce>1</defaultNumToIngestAtOnce>
+            <drugCategory>Medical</drugCategory>
+            <foodType>Processed</foodType>
+            <baseIngestTicks>100</baseIngestTicks>
+            <humanlikeOnly>true</humanlikeOnly>
+            <chairSearchRadius>0</chairSearchRadius>
+            <ingestSound>Ingest_Inject</ingestSound>
+            <ingestHoldUsesTable>false</ingestHoldUsesTable>
+            <ingestCommandString>Ingest {0}</ingestCommandString>
+            <ingestReportString>Ingesting {0}.</ingestReportString>
+            <showIngestFloatOption>false</showIngestFloatOption>
+            <outcomeDoers>
+                <li Class="IngestionOutcomeDoer_UseThing"></li>
+            </outcomeDoers>
+        </ingestible>
+        <orderedTakeGroup>Drug</orderedTakeGroup>
+        <pathCost>14</pathCost>
+        <recipeMaker>
+            <researchPrerequisite>Wolfein_EclipseTrigger</researchPrerequisite>
+            <recipeUsers>
+                <li>DrugLab</li>
+            </recipeUsers>
+            <bulkRecipeCount>0</bulkRecipeCount>
+            <displayPriority>900</displayPriority>
+        </recipeMaker>
+        <costList>
+            <Neutroamine>1</Neutroamine>
+            <MedicineIndustrial>2</MedicineIndustrial>
+        </costList>
+        <statBases>
+            <Beauty>-4</Beauty>
+            <MaxHitPoints>40</MaxHitPoints>
+            <Mass>0.3</Mass>
+            <DeteriorationRate>2</DeteriorationRate>
+            <Flammability>0.7</Flammability>
+            <MarketValue>180</MarketValue>
+        </statBases>
+        <tradeTags>
+            <li>ExoticMisc</li>
+        </tradeTags>
+        <tradeability>Sellable</tradeability>
+        <thingSetMakerTags>
+            <li>RewardStandardLowFreq</li>
+        </thingSetMakerTags>
+    </ThingDef>
+
+
+</Defs>

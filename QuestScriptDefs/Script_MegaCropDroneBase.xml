@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <QuestScriptDef>
+    <defName>Wolfein_MegaCropDroneBase</defName>
+    <defaultChallengeRating>1</defaultChallengeRating>
+    <minRefireDays>60</minRefireDays>
+    <autoAccept>true</autoAccept>
+    <rootSelectionWeight>1.5</rootSelectionWeight>
+    <rootMinPoints>1400</rootMinPoints>
+    <rootEarliestDay>90</rootEarliestDay>
+    <questAvailableLetterDef>ThreatBig</questAvailableLetterDef>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->Drone Factory</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->Due to your hostile relationship with the Wolfein military MegaCorp, the corporation has established a field mechanoid factory near the colony. Although its scale and efficiency cannot compare to similar facilities on the Wolfein homeworld, it is still capable of continuously producing military mechanoids and launching periodic drone harassment against the colony.\n\nAs long as the factory remains operational, the mechanoid threat will not cease. If it is not destroyed in time, the colony will eventually be worn down and overwhelmed by a steady stream of MegaCorp mechanoids.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+
+        <!--设置地点距离-->
+        <li Class="QuestNode_Set">
+          <name>siteDistRange</name>
+          <value>3~8</value>
+        </li>
+
+        <li Class="QuestNode_GetMap" />
+
+        <li Class="AncotLibrary.QuestNode_IsFactionRelationKind">
+          <factionRelationKind>Hostile</factionRelationKind>
+          <factionDefs>
+            <li>Wolfein_Faction_MegaCorp</li>
+          </factionDefs>
+        </li>
+
+        <li Class="QuestNode_EvaluateSimpleCurve">
+          <value>$points</value>
+          <storeAs>points</storeAs>
+          <curve>
+            <points>
+              <li>   35,  30</li>
+              <li>  400,  350</li>
+              <li> 1000,  870</li>
+              <li> 2000,  1750</li>
+              <li> 3000,  2600</li>
+              <li> 4000,  3400</li>
+              <li> 5000,  3800</li>
+              <li>10000, 8300</li>
+            </points>
+          </curve>
+        </li>
+
+        <li Class="QuestNode_GetSiteTile">
+          <storeAs>siteTile</storeAs>
+          <preferCloserTiles>true</preferCloserTiles>
+        </li>
+
+        <li Class="QuestNode_GetSitePartDefsByTagsAndFaction">
+          <storeAs>sitePartDefs</storeAs>
+          <storeFactionAs>siteFaction</storeFactionAs>
+          <sitePartsTags>
+            <li>
+              <tag>Wolfein_DroneRaidSource</tag>
+            </li>
+          </sitePartsTags>
+        </li>
+
+        <li Class="QuestNode_Set">
+          <name>siteFaction</name>
+          <value>Wolfein_Faction_MegaCorp</value>
+        </li>
+
+        <!-- 任务唯一性 -->
+        <li Class="QuestNode_QuestUnique">
+          <tag>Wolfein_MegaCropDroneBase</tag>
+          <faction>$siteFaction</faction>
+        </li>
+
+        <li Class="QuestNode_GetDefaultSitePartsParams">
+          <tile>$siteTile</tile>
+          <faction>$siteFaction</faction>
+          <sitePartDefs>$sitePartDefs</sitePartDefs>
+          <storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs>
+        </li>
+
+        <li Class="QuestNode_SubScript">
+          <def>Util_GenerateSite</def>
+          <parms>
+            <hiddenSitePartsPossible>true</hiddenSitePartsPossible>
+          </parms>
+        </li>
+
+        <li Class="QuestNode_SpawnWorldObjects">
+          <worldObjects>$site</worldObjects>
+          <defsToExcludeFromHyperlinks>Human</defsToExcludeFromHyperlinks>
+        </li>
+
+        <li Class="QuestNode_NoWorldObject">
+          <worldObject>$site</worldObject>
+          <node Class="QuestNode_End" />
+        </li>
+
+      </nodes>
+    </root>
+  </QuestScriptDef>
+
+</Defs>

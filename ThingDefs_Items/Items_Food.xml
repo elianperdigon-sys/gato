@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <!-- 沃芬包装员工餐 -->
+    <ThingDef ParentName="MealBase">
+        <defName>Wolfein_PackingStaffMeals</defName>
+        <label>Wolfein Packing Staff Meals</label>
+        <description>Pre-packaged meals provided by Wolfein companies for their employees. These meals come in a variety of flavors and include ingredients that enhance mental clarity and focus, aiming to encourage more productive work.</description>
+        <graphicData>
+            <texPath>Wolfein/Items/PackingStaffMeals</texPath>
+            <graphicClass>Graphic_StackCount</graphicClass>
+        </graphicData>
+        <socialPropernessMatters>true</socialPropernessMatters>
+        <statBases>
+            <DeteriorationRate>0.25</DeteriorationRate>
+            <MarketValue>30</MarketValue>
+            <Mass>0.3</Mass>
+            <WorkToMake>460</WorkToMake>
+            <Nutrition>0.8</Nutrition>
+        </statBases>
+        <ingestible>
+            <preferability>MealFine</preferability>
+            <foodType>Meal</foodType>
+            <joyKind>Chemical</joyKind>
+            <joy>0.08</joy>
+            <!-- <optimalityOffsetHumanlikes>-5</optimalityOffsetHumanlikes> -->
+            <optimalityOffsetFeedingAnimals>-10</optimalityOffsetFeedingAnimals>
+            <ingestEffect>EatVegetarian</ingestEffect>
+            <ingestSound>Meal_Eat</ingestSound>
+            <tasteThought>Wolfein_AtePackingStaffMeals</tasteThought>
+            <outcomeDoers>
+                <li Class="IngestionOutcomeDoer_GiveHediff">
+                    <hediffDef>Wolfein_PackingStaffMeals</hediffDef>
+                    <severity>1.0</severity>
+                </li>
+            </outcomeDoers>
+        </ingestible>
+        <allowedArchonexusCount>40</allowedArchonexusCount>
+    </ThingDef>
+
+    <!-- 沃芬抵抗军口粮 -->
+    <ThingDef ParentName="MealFineBase">
+        <defName>Wolfein_ResistanceArmyRations</defName>
+        <label>Wolfein Resistance Army Rations</label>
+        <description>A high-density compressed meat ration regularly consumed by the Wolfein Resistance Army. It is easy to carry and designed for long-term preservation. The taste is unremarkable, but it provides enough sustenance to endure prolonged combat.</description>
+        <possessionCount>2</possessionCount>
+        <graphicData>
+            <texPath>Wolfein/Items/ResistanceArmyRations</texPath>
+            <graphicClass>Graphic_StackCount</graphicClass>
+        </graphicData>
+        <ingestible>
+            <preferability>MealSimple</preferability>
+            <foodType>Meal</foodType>
+            <optimalityOffsetHumanlikes>-5</optimalityOffsetHumanlikes>
+            <optimalityOffsetFeedingAnimals>-10</optimalityOffsetFeedingAnimals>
+            <ingestEffect>EatVegetarian</ingestEffect>
+        </ingestible>
+        <comps Inherit="false">
+            <li Class="CompProperties_Ingredients">
+                <noIngredientsFoodKind>Meat</noIngredientsFoodKind>
+            </li>
+            <li Class="CompProperties_Rottable">
+                <daysToRotStart>30</daysToRotStart>
+                <rotDestroys>true</rotDestroys>
+            </li>
+            <li Class="CompProperties_Forbiddable" />
+            <li Class="CompProperties_FoodPoisonable" />
+            <li MayRequire="Ludeon.RimWorld.Anomaly" Class="CompProperties_MetalhorrorInfectible" />
+        </comps>
+    </ThingDef>
+
+    <!-- 蜜汁火腿 -->
+    <ThingDef ParentName="MealBase">
+        <defName>Wolfein_HoneyGlazedHam</defName>
+        <label>Honey-Glazed Ham</label>
+        <description>One of the traditional delicacies of the Wolfein, and no Wolfein can resist such a carefully prepared all-meat feast. According to MegaCorp prison records, many criminals, after being starved for several days, could not withstand the temptation of honey-glazed ham and chose to confess.</description>
+        <graphicData>
+            <texPath>Wolfein/Items/HoneyGlazedHam</texPath>
+            <graphicClass>Graphic_StackCount</graphicClass>
+        </graphicData>
+        <socialPropernessMatters>true</socialPropernessMatters>
+        <statBases>
+            <DeteriorationRate>10</DeteriorationRate>
+            <MarketValue>30</MarketValue>
+            <Mass>0.3</Mass>
+            <WorkToMake>460</WorkToMake>
+            <Nutrition>0.9</Nutrition>
+        </statBases>
+        <ingestible>
+            <preferability>MealFine</preferability>
+            <foodType>Meal</foodType>
+            <joyKind>Gluttonous</joyKind>
+            <joy>0.08</joy>
+            <optimalityOffsetFeedingAnimals>-10</optimalityOffsetFeedingAnimals>
+            <ingestEffect>EatVegetarian</ingestEffect>
+            <ingestSound>Meal_Eat</ingestSound>
+            <tasteThought>Wolfein_AteHoneyGlazedHam</tasteThought>
+            <outcomeDoers>
+            </outcomeDoers>
+        </ingestible>
+        <allowedArchonexusCount>40</allowedArchonexusCount>
+        <comps>
+            <li Class="CompProperties_Rottable">
+                <daysToRotStart>4</daysToRotStart>
+            </li>
+        </comps>
+    </ThingDef>
+
+    <!-- 烤肉排 -->
+    <ThingDef ParentName="MealBase">
+        <defName>Wolfein_GrilledSteak</defName>
+        <label>Grilled Steak</label>
+        <description>Grilled meat chops may be one of the oldest dishes among the Wolfein. Their skill in grilling meat is highly reliable. However, one should be cautious about the doneness—when a Wolfein offers you a freshly grilled chop, be sure to check it carefully, as most non-Wolfein who consume it tend to experience some degree of stomach discomfort.</description>
+        <graphicData>
+            <texPath>Wolfein/Items/GrilledSteak</texPath>
+            <graphicClass>Graphic_StackCount</graphicClass>
+        </graphicData>
+        <socialPropernessMatters>true</socialPropernessMatters>
+        <statBases>
+            <DeteriorationRate>8</DeteriorationRate>
+            <MarketValue>22</MarketValue>
+            <Mass>0.28</Mass>
+            <WorkToMake>320</WorkToMake>
+            <Nutrition>0.85</Nutrition>
+        </statBases>
+        <ingestible>
+            <preferability>MealFine</preferability>
+            <foodType>Meal</foodType>
+            <optimalityOffsetFeedingAnimals>-10</optimalityOffsetFeedingAnimals>
+            <ingestEffect>EatVegetarian</ingestEffect>
+            <ingestSound>Meal_Eat</ingestSound>
+            <tasteThought>Wolfein_AteGrilledMeat</tasteThought>
+            <outcomeDoers>
+            </outcomeDoers>
+        </ingestible>
+        <allowedArchonexusCount>40</allowedArchonexusCount>
+        <comps>
+            <li Class="CompProperties_Rottable">
+                <daysToRotStart>5</daysToRotStart>
+            </li>
+        </comps>
+    </ThingDef>
+
+    <!-- 大骨汤 -->
+    <ThingDef ParentName="MealBase">
+        <defName>Wolfein_BoneBroth</defName>
+        <label>Bone Broth</label>
+        <description>A stewed bone soup rich in various meats and vegetables, even the least vegetable lover Wolfein child won't refuse to have a hot big bone soup.</description>
+        <graphicData>
+            <texPath>Wolfein/Items/BoneBroth</texPath>
+            <graphicClass>Graphic_StackCount</graphicClass>
+        </graphicData>
+        <socialPropernessMatters>true</socialPropernessMatters>
+        <statBases>
+            <DeteriorationRate>12</DeteriorationRate>
+            <MarketValue>14</MarketValue>
+            <Mass>0.35</Mass>
+            <WorkToMake>280</WorkToMake>
+            <Nutrition>0.6</Nutrition>
+        </statBases>
+        <ingestible>
+            <preferability>MealFine</preferability>
+            <foodType>Meal</foodType>
+            <joyKind>Gluttonous</joyKind>
+            <joy>0.02</joy>
+            <optimalityOffsetFeedingAnimals>-10</optimalityOffsetFeedingAnimals>
+            <ingestEffect>EatVegetarian</ingestEffect>
+            <ingestSound>Meal_Eat</ingestSound>
+            <outcomeDoers>
+            </outcomeDoers>
+        </ingestible>
+        <allowedArchonexusCount>40</allowedArchonexusCount>
+        <comps>
+            <li Class="CompProperties_Rottable">
+                <daysToRotStart>3</daysToRotStart>
+            </li>
+        </comps>
+    </ThingDef>
+
+    <!-- 培根煎蛋 -->
+    <ThingDef ParentName="MealBase">
+        <defName>Wolfein_BaconAndEggs</defName>
+        <label>Bacon and eggs</label>
+        <description>A classic dish that nearly all Wolfein can prepare, typically eaten for breakfast. Its rich fat and protein content is sufficient to sustain an average Wolfein through the first half of the night.</description>
+        <graphicData>
+            <texPath>Wolfein/Items/BaconAndEggs</texPath>
+            <graphicClass>Graphic_StackCount</graphicClass>
+        </graphicData>
+        <socialPropernessMatters>true</socialPropernessMatters>
+        <statBases>
+            <DeteriorationRate>9</DeteriorationRate>
+            <MarketValue>18</MarketValue>
+            <Mass>0.3</Mass>
+            <WorkToMake>280</WorkToMake>
+            <Nutrition>0.8</Nutrition>
+        </statBases>
+        <ingestible>
+            <preferability>MealSimple</preferability>
+            <foodType>Meal</foodType>
+            <optimalityOffsetFeedingAnimals>-10</optimalityOffsetFeedingAnimals>
+            <ingestEffect>EatVegetarian</ingestEffect>
+            <ingestSound>Meal_Eat</ingestSound>
+            <outcomeDoers>
+            </outcomeDoers>
+        </ingestible>
+        <allowedArchonexusCount>40</allowedArchonexusCount>
+        <comps>
+            <li Class="CompProperties_Rottable">
+                <daysToRotStart>4</daysToRotStart>
+            </li>
+        </comps>
+    </ThingDef>
+
+    <!-- 肉粒块零食 -->
+    <ThingDef ParentName="MealBase">
+        <defName>Wolfein_MeatBites</defName>
+        <label>Meat bites</label>
+        <description>A snack suitable for all ages, it consistently ranks first on the list of the fastest disappearing snacks in Mega Corp lounges.</description>
+        <graphicData>
+            <texPath>Wolfein/Items/MeatBites</texPath>
+            <graphicClass>Graphic_StackCount</graphicClass>
+        </graphicData>
+        <statBases>
+            <DeteriorationRate>4</DeteriorationRate>
+            <MarketValue>12</MarketValue>
+            <Mass>0.12</Mass>
+            <WorkToMake>180</WorkToMake>
+            <Nutrition>0.3</Nutrition>
+        </statBases>
+        <ingestible>
+            <preferability>MealSimple</preferability>
+            <foodType>Meal</foodType>
+            <joyKind>Gluttonous</joyKind>
+            <joy>0.05</joy>
+            <optimalityOffsetFeedingAnimals>-10</optimalityOffsetFeedingAnimals>
+            <ingestEffect>EatVegetarian</ingestEffect>
+            <ingestSound>Meal_Eat</ingestSound>
+            <tasteThought>Wolfein_AteMeatBites</tasteThought>
+            <outcomeDoers>
+            </outcomeDoers>
+        </ingestible>
+        <allowedArchonexusCount>40</allowedArchonexusCount>
+        <comps>
+            <li Class="CompProperties_Rottable">
+                <daysToRotStart>10</daysToRotStart>
+            </li>
+        </comps>
+    </ThingDef>
+
+    <!-- 蛋黄派 -->
+    <ThingDef ParentName="MealBase">
+        <defName>Wolfein_CustardCake</defName>
+        <label>Custard Cake</label>
+        <description>Although it has nothing to do with meat—the essential element of life for the Wolfein—it inexplicably became popular among Wolfein spacecraft pilots born in the highlands, thanks to its high energy content and pleasant taste. Later, promoted by a Wolfein influencer, it gradually turned into a national snack.</description>
+        <graphicData>
+            <texPath>Wolfein/Items/CustardCake</texPath>
+            <graphicClass>Graphic_StackCount</graphicClass>
+        </graphicData>
+        <socialPropernessMatters>true</socialPropernessMatters>
+        <statBases>
+            <DeteriorationRate>5</DeteriorationRate>
+            <MarketValue>30</MarketValue>
+            <Mass>0.3</Mass>
+            <WorkToMake>460</WorkToMake>
+            <Nutrition>0.3</Nutrition>
+        </statBases>
+        <ingestible>
+            <preferability>MealFine</preferability>
+            <foodType>Meal</foodType>
+            <joyKind>Gluttonous</joyKind>
+            <joy>0.08</joy>
+            <optimalityOffsetFeedingAnimals>-10</optimalityOffsetFeedingAnimals>
+            <ingestEffect>EatVegetarian</ingestEffect>
+            <ingestSound>Meal_Eat</ingestSound>
+            <tasteThought>Wolfein_AteCustardCake</tasteThought>
+            <outcomeDoers>
+            </outcomeDoers>
+        </ingestible>
+        <allowedArchonexusCount>40</allowedArchonexusCount>
+        <comps>
+            <li Class="CompProperties_Rottable">
+                <daysToRotStart>8</daysToRotStart>
+            </li>
+        </comps>
+    </ThingDef>
+
+    <!-- 肉味营养汁 -->
+    <ThingDef ParentName="MealBase">
+        <defName>Wolfein_MeatNutrientJuice</defName>
+        <label>Meat-Flavored Nutrient Juice</label>
+        <description>A liquid meat substitute recently promoted by MegaCorp. It is produced by blending plant-based meat materials with real meat and introducing food additives to improve taste, aiming to satisfy the Wolfein’s carnivorous cravings while reducing the overall meat content to the greatest extent possible.</description>
+        <graphicData>
+            <texPath>Wolfein/Items/MeatNutrientJuice</texPath>
+            <graphicClass>Graphic_StackCount</graphicClass>
+        </graphicData>
+        <socialPropernessMatters>true</socialPropernessMatters>
+        <statBases>
+            <DeteriorationRate>0.25</DeteriorationRate>
+            <MarketValue>30</MarketValue>
+            <Mass>0.3</Mass>
+            <WorkToMake>460</WorkToMake>
+            <Nutrition>0.3</Nutrition>
+        </statBases>
+        <ingestible>
+            <preferability>MealSimple</preferability>
+            <foodType>Meal</foodType>
+            <optimalityOffsetFeedingAnimals>-10</optimalityOffsetFeedingAnimals>
+            <ingestEffect>EatVegetarian</ingestEffect>
+            <ingestSound>Meal_Eat</ingestSound>
+            <outcomeDoers>
+            </outcomeDoers>
+        </ingestible>
+        <allowedArchonexusCount>40</allowedArchonexusCount>
+    </ThingDef>
+
+</Defs>

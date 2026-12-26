@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 人工假狼耳 -->
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>Wolfein_ArtificialEarInstalled</defName>
+    <label>installed artificial ear</label>
+    <labelNoun>an installed artificial ear</labelNoun>
+    <description>An already installed artificial ear, though it may cause some initial discomfort for the user.</description>
+    <descriptionHyperlinks>
+      <ThingDef>Wolfein_ArtificialEar</ThingDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>Wolfein_ArtificialEar</spawnThingOnRemoved>
+    <woundAnchorRange>0</woundAnchorRange>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>0.85</partEfficiency>
+      <betterThanNatural>false</betterThanNatural>
+    </addedPartProps>
+  </HediffDef>
+
+  <!-- 仿生狼耳 -->
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>Wolfein_BionicEarInstalled</defName>
+    <label>installed bionic ear</label>
+    <labelNoun>an installed bionic ear</labelNoun>
+    <description>An already installed bionic ear, allowing the user to perceive environmental sounds with greater clarity.</description>
+    <descriptionHyperlinks>
+      <ThingDef>Wolfein_BionicEar</ThingDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>Wolfein_BionicEar</spawnThingOnRemoved>
+    <woundAnchorRange>0</woundAnchorRange>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.2</partEfficiency>
+      <betterThanNatural>true</betterThanNatural>
+    </addedPartProps>
+  </HediffDef>
+
+  <!-- 战斗机械狼耳 -->
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>Wolfein_CombatBionicEarInstalled</defName>
+    <label>installed combat mech ear</label>
+    <labelNoun>an installed combat mech ear</labelNoun>
+    <description>An installed metal mechanical ear, requiring the user some time to adapt to the enhanced hearing and directional perception provided by the device.</description>
+    <descriptionHyperlinks>
+      <ThingDef>Wolfein_CombatBionicEar</ThingDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>Wolfein_CombatBionicEar</spawnThingOnRemoved>
+    <woundAnchorRange>0</woundAnchorRange>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.4</partEfficiency>
+      <betterThanNatural>true</betterThanNatural>
+    </addedPartProps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>0.1</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 人工假狼尾 -->
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>Wolfein_ArtificialTailInstalled</defName>
+    <label>installed artificial tail</label>
+    <labelNoun>an installed artificial tail</labelNoun>
+    <description>An already installed artificial tail—though not as aesthetically pleasing as a natural one, it's still better than having none.</description>
+    <descriptionHyperlinks>
+      <ThingDef>Wolfein_ArtificialTail</ThingDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>Wolfein_ArtificialTail</spawnThingOnRemoved>
+    <woundAnchorRange>0</woundAnchorRange>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>0.85</partEfficiency>
+      <betterThanNatural>false</betterThanNatural>
+    </addedPartProps>
+  </HediffDef>
+
+  <!-- 仿生狼尾 -->
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>Wolfein_BionicTailInstalled</defName>
+    <label>installed bionic tail</label>
+    <labelNoun>an installed bionic tail</labelNoun>
+    <description>An already installed bionic tail, which requires the user some time to adjust to its new sense of balance.</description>
+    <descriptionHyperlinks>
+      <ThingDef>Wolfein_BionicTail</ThingDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>Wolfein_BionicTail</spawnThingOnRemoved>
+    <woundAnchorRange>0</woundAnchorRange>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.2</partEfficiency>
+      <betterThanNatural>true</betterThanNatural>
+    </addedPartProps>
+  </HediffDef>
+
+  <!-- 战斗仿生狼尾 -->
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>Wolfein_CombatBionicTailInstalled</defName>
+    <label>installed combat mech tail</label>
+    <labelNoun>an installed combat mech tail</labelNoun>
+    <description>An installed metal mechanical tail, though not as flexible as a natural tail, provides enhanced balance and offensive power, effectively improving combat performance.</description>
+    <descriptionHyperlinks>
+      <ThingDef>Wolfein_CombatBionicTail</ThingDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>Wolfein_CombatBionicTail</spawnThingOnRemoved>
+    <woundAnchorRange>0</woundAnchorRange>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.4</partEfficiency>
+      <betterThanNatural>true</betterThanNatural>
+      <isGoodWeapon>true</isGoodWeapon>
+    </addedPartProps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>0.2</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>Wolfein_Tail</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <armorPenetration>0.3</armorPenetration>
+            <power>30</power>
+            <cooldownTime>2</cooldownTime>
+          </li>
+        </tools>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- 金属指爪 -->
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>Wolfein_MetalClawInstalled</defName>
+    <label>installed metal claw</label>
+    <labelNoun>a metal claw</labelNoun>
+    <description>An already installed set of metal claws, further enhancing the user's close-combat capabilities.</description>
+    <descriptionHyperlinks>
+      <ThingDef>Wolfein_MetalClaw</ThingDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>Wolfein_MetalClaw</spawnThingOnRemoved>
+    <woundAnchorRange>0</woundAnchorRange>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.0</partEfficiency>
+      <betterThanNatural>true</betterThanNatural>
+      <isGoodWeapon>true</isGoodWeapon>
+    </addedPartProps>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>Claw</label>
+            <capacities>
+              <li>Scratch</li>
+            </capacities>
+            <armorPenetration>0.3</armorPenetration>
+            <power>25</power>
+            <cooldownTime>0.8</cooldownTime>
+          </li>
+        </tools>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- 机械义腿 -->
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>Wolfein_MechinalLegInstalled</defName>
+    <label>installed mechinal leg</label>
+    <labelNoun>a mechinal leg</labelNoun>
+    <description>A fully installed mechanical prosthetic leg that effectively enhances the user's basic mobility and maintains stable performance across various terrains.</description>
+    <descriptionHyperlinks>
+      <ThingDef>Wolfein_MechinalLeg</ThingDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>Wolfein_MechinalLeg</spawnThingOnRemoved>
+    <woundAnchorRange>0</woundAnchorRange>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.0</partEfficiency>
+      <betterThanNatural>true</betterThanNatural>
+      <isGoodWeapon>true</isGoodWeapon>
+    </addedPartProps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>0.1</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>leg</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <armorPenetration>0.25</armorPenetration>
+            <power>20</power>
+            <cooldownTime>1.2</cooldownTime>
+          </li>
+        </tools>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- 机械义臂 -->
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>Wolfein_MechinalArmInstalled</defName>
+    <label>installed mechinal arm</label>
+    <labelNoun>a mechinal arm</labelNoun>
+    <description>A fully installed mechanical arm that effectively enhances the user's melee accuracy and attack speed while maintaining stable performance in combat.</description>
+  <descriptionHyperlinks>
+    <ThingDef>Wolfein_MechinalArm</ThingDef>
+  </descriptionHyperlinks>
+  <spawnThingOnRemoved>Wolfein_MechinalArm</spawnThingOnRemoved>
+  <woundAnchorRange>0</woundAnchorRange>
+  <addedPartProps>
+    <solid>true</solid>
+    <partEfficiency>1.0</partEfficiency>
+    <betterThanNatural>true</betterThanNatural>
+  </addedPartProps>
+  <stages>
+    <li>
+      <statOffsets>
+        <MeleeHitChance>0.1</MeleeHitChance>
+        <MeleeCooldownFactor>-0.15</MeleeCooldownFactor>
+      </statOffsets>
+    </li>
+  </stages>
+</HediffDef>
+
+  <!-- 外骨骼 -->
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>Wolfein_HeavyGearAugmentationInstalled</defName>
+    <label>installed heavy gear augmentation</label>
+    <labelNoun>a heavy gear augmentation</labelNoun>
+    <description>A fully installed heavy gear augmentation that cybernetically enhances the limbs and spine with high-powered motors, significantly boosting the user’s strength and load-bearing capacity. It enables stable operation of oversized single-soldier weapons while maintaining tactical mobility across complex battlefield terrains.
+      Installing this augmentation will disable the following work types: Doctor, handle, cook, grow, plant cut, art, clean, research, childcare, dark study, fish.</description>
+    <descriptionHyperlinks>
+      <ThingDef>Wolfein_HeavyGearAugmentation</ThingDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>Wolfein_HeavyGearAugmentation</spawnThingOnRemoved>
+    <woundAnchorRange>0</woundAnchorRange>
+    <addedPartProps>
+      <solid>true</solid>
+      <betterThanNatural>true</betterThanNatural>
+    </addedPartProps>
+    <comps>
+      <li Class="Wolfein.HediffCompProperties_RestoreWorkPriorities" />
+    </comps>
+    <renderNodeProperties>
+      <li Class="AncotLibrary.PawnRenderNodeProperties_Race">
+        <debugLabel>Wolfein_HeavyGearAugmentationInstalled</debugLabel>
+        <nodeClass>AncotLibrary.PawnRenderNode_Race</nodeClass>
+        <workerClass>AncotLibrary.PawnRenderNodeWorker_Race</workerClass>
+        <pawnType>Any</pawnType>
+        <races>
+          <li>Wolfein_Race</li>
+        </races>
+        <texPath>Wolfein/BionicBody/HeavyGearAugmentation/HeavyGearAugmentation</texPath>
+        <baseLayer>15</baseLayer>
+        <parentTagDef>Body</parentTagDef>
+      </li>
+    </renderNodeProperties>
+    <stages>
+      <li>
+        <disabledWorkTags>
+          <li>Caring</li>
+          <li>Cooking</li>
+          <li>Artistic</li>
+          <li>PlantWork</li>
+          <li>Intellectual</li>
+          <li>Cleaning</li>
+          <li>Animals</li>
+        </disabledWorkTags>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.1</offset>
+          </li>
+        </capMods>
+        <statOffsets>
+          <CarryingCapacity>45</CarryingCapacity>
+          <Ancot_ExtraCaravanCarryCapacity>6</Ancot_ExtraCaravanCarryCapacity>
+          <Ancot_ExtraCaravanCarryCapacity>6</Ancot_ExtraCaravanCarryCapacity>
+          <MeleeCooldownFactor>-0.2</MeleeCooldownFactor>
+          <IncomingDamageFactor>-0.2</IncomingDamageFactor>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 外骨骼轻量 -->
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>Wolfein_HeavyGearAugmentationLightInstalled</defName>
+    <label>installed heavy gear augmentation light</label>
+    <labelNoun>a heavy gear augmentation light</labelNoun>
+    <description>A fully installed lightweight augmentation module whose lower-limb prosthetics closely resemble those of a normal Wolfein, facilitating concealment and everyday activity. It maintains good mobility across various terrains, though it sacrifices some limb strength and load-bearing capacity compared to the standard version.
+      Installing this augmentation will disable the following work types: Doctor, grow, plant cut, art, childcare.</description>
+    <descriptionHyperlinks>
+      <ThingDef>Wolfein_HeavyGearAugmentationLight</ThingDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>Wolfein_HeavyGearAugmentationLight</spawnThingOnRemoved>
+    <woundAnchorRange>0</woundAnchorRange>
+    <addedPartProps>
+      <solid>true</solid>
+      <betterThanNatural>true</betterThanNatural>
+    </addedPartProps>
+    <comps>
+      <li Class="Wolfein.HediffCompProperties_RestoreWorkPriorities" />
+    </comps>
+    <renderNodeProperties>
+      <li Class="AncotLibrary.PawnRenderNodeProperties_Race">
+        <debugLabel>Wolfein_HeavyGearAugmentationLightInstalled</debugLabel>
+        <nodeClass>AncotLibrary.PawnRenderNode_Race</nodeClass>
+        <workerClass>AncotLibrary.PawnRenderNodeWorker_Race</workerClass>
+        <pawnType>Any</pawnType>
+        <races>
+          <li>Wolfein_Race</li>
+        </races>
+        <texPath>Wolfein/BionicBody/HeavyGearAugmentationLightweight/HeavyGearAugmentationLightweight</texPath>
+        <baseLayer>15</baseLayer>
+        <parentTagDef>Body</parentTagDef>
+      </li>
+    </renderNodeProperties>
+    <stages>
+      <li>
+        <disabledWorkTags>
+          <li>Caring</li>
+          <li>Artistic</li>
+          <li>PlantWork</li>
+        </disabledWorkTags>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.05</offset>
+          </li>
+        </capMods>
+        <statOffsets>
+          <CarryingCapacity>30</CarryingCapacity>
+          <Ancot_ExtraCaravanCarryCapacity>3</Ancot_ExtraCaravanCarryCapacity>
+          <Ancot_ExtraCaravanCarryCapacity>3</Ancot_ExtraCaravanCarryCapacity>
+          <MeleeCooldownFactor>-0.1</MeleeCooldownFactor>
+          <IncomingDamageFactor>-0.1</IncomingDamageFactor>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>

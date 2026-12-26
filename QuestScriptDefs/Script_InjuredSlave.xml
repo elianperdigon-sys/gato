@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <QuestScriptDef>
+    <defName>Wolfein_InjuredSlave</defName>
+    <autoAccept>true</autoAccept>
+    <defaultCharity>true</defaultCharity>
+    <defaultHidden>true</defaultHidden>
+    <minRefireDays>999999</minRefireDays>
+    <rootSelectionWeight>1.5</rootSelectionWeight>
+    <layerWhitelist>
+      <li>Surface</li>
+    </layerWhitelist>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName-></li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription-></li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="Wolfein.QuestNode_Root_InjuredSlave">
+      <pawnKind>Wolfein_MegaCorpSlave</pawnKind>
+    </root>
+  </QuestScriptDef>
+
+</Defs>

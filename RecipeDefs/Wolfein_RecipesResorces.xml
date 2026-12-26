@@ -1,0 +1,898 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 沃芬复合面料 -->
+  <RecipeDef>
+    <defName>Make_Wolfein_CompositeFabric</defName>
+    <label>make compositefabric</label>
+    <description>Sewing a set of Wolfein composite fabric.</description>
+    <jobString>Making CompositeFabric.</jobString>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workAmount>3000</workAmount>
+    <effectWorking>Tailor</effectWorking>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <recipeUsers>
+      <li>Wolfein_Electric_TailoringBench</li>
+      <li>ElectricTailoringBench</li>
+      <li>HandTailoringBench</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>Leathers</li>
+          </categories>
+        </filter>
+        <count>50</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Cloth</li>
+          </thingDefs>
+        </filter>
+        <count>80</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Cloth</li>
+      </thingDefs>
+      <categories>
+        <li>Leathers</li>
+      </categories>
+    </fixedIngredientFilter>
+    <products>
+      <Wolfein_CompositeFabric>75</Wolfein_CompositeFabric>
+    </products>
+    <skillRequirements>
+      <Crafting>6</Crafting>
+    </skillRequirements>
+    <workSkill>Crafting</workSkill>
+    <researchPrerequisite>Wolfein_Apparel_Basic</researchPrerequisite>
+  </RecipeDef>
+
+  <!-- 沃芬超合金 -->
+  <RecipeDef>
+    <defName>Make_Wolfein_AlloyMaterials</defName>
+    <label>make alloymaterials</label>
+    <description>Forging a set of Wolfein alloy materials.</description>
+    <jobString>Making AlloyMaterials.</jobString>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workAmount>6000</workAmount>
+    <effectWorking>Tailor</effectWorking>
+    <recipeUsers>
+      <li>Wolfein_TableMachining</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Silver</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Plasteel</li>
+          </thingDefs>
+        </filter>
+        <count>60</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Silver</li>
+        <li>Plasteel</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <Wolfein_AlloyMaterials>60</Wolfein_AlloyMaterials>
+    </products>
+    <skillRequirements>
+      <Crafting>6</Crafting>
+    </skillRequirements>
+    <workSkill>Crafting</workSkill>
+    <researchPrerequisite>Wolfein_Industrial_production</researchPrerequisite>
+  </RecipeDef>
+
+  <!-- 沃芬包装员工餐 -->
+  <RecipeDef ParentName="CookMealBase">
+    <defName>Cook_Wolfein_PackingStaffMeals</defName>
+    <label>cook Wolfein Packing Staff Meals</label>
+    <description>Preparing packaged staff meals for the Wolfein.</description>
+    <jobString>cook Wolfein Packing Staff Meals.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workAmount>450</workAmount>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <ingredients>
+      <li>
+        <filter>
+          <customSummary>protein</customSummary>
+          <categories>
+            <li>MeatRaw</li>
+            <li>AnimalProductRaw</li>
+          </categories>
+        </filter>
+        <count>0.30</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>0.25</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>PsychoidLeaves</li>
+          </thingDefs>
+        </filter>
+        <count>0.1</count>
+      </li>
+    </ingredients>
+    <products>
+      <Wolfein_PackingStaffMeals>1</Wolfein_PackingStaffMeals>
+    </products>
+    <recipeUsers>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+    <skillRequirements>
+      <Cooking>5</Cooking>
+    </skillRequirements>
+    <researchPrerequisite>Wolfein_PackagedFood</researchPrerequisite>
+  </RecipeDef>
+  <RecipeDef ParentName="CookMealBase">
+    <defName>Cook_Wolfein_PackingStaffMealsBulk</defName>
+    <label>cook Wolfein Packing Staff Meals x4</label>
+    <description>Preparing packaged staff meals for the Wolfein.</description>
+    <jobString>cook Wolfein Packing Staff Meals.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <workAmount>2000</workAmount>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <ingredients>
+      <li>
+        <filter>
+          <customSummary>protein</customSummary>
+          <categories>
+            <li>MeatRaw</li>
+            <li>AnimalProductRaw</li>
+          </categories>
+        </filter>
+        <count>1.2</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>1.0</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>PsychoidLeaves</li>
+          </thingDefs>
+        </filter>
+        <count>0.4</count>
+      </li>
+    </ingredients>
+    <products>
+      <Wolfein_PackingStaffMeals>4</Wolfein_PackingStaffMeals>
+    </products>
+    <recipeUsers>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+    <skillRequirements>
+      <Cooking>5</Cooking>
+    </skillRequirements>
+    <researchPrerequisite>Wolfein_PackagedFood</researchPrerequisite>
+  </RecipeDef>
+
+  <!-- 沃芬抵抗军口粮 -->
+  <RecipeDef ParentName="CookMealBase">
+    <defName>Cook_Wolfein_ResistanceArmyRations</defName>
+    <label>cook wolfein resistance army rations</label>
+    <description>Preparing resistance army rations for the Wolfein.</description>
+    <jobString>cook canned resistance army rations.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <workAmount>450</workAmount>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <ingredients>
+      <li>
+        <filter>
+          <customSummary>protein</customSummary>
+          <categories>
+            <li>MeatRaw</li>
+            <li>AnimalProductRaw</li>
+          </categories>
+        </filter>
+        <count>0.35</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>0.2</count>
+      </li>
+    </ingredients>
+    <products>
+      <Wolfein_ResistanceArmyRations>1</Wolfein_ResistanceArmyRations>
+    </products>
+    <recipeUsers>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+    <skillRequirements>
+      <Cooking>5</Cooking>
+    </skillRequirements>
+    <researchPrerequisite>Wolfein_PackagedFood</researchPrerequisite>
+  </RecipeDef>
+  <RecipeDef ParentName="CookMealBase">
+    <defName>Cook_Wolfein_ResistanceArmyRationsBulk</defName>
+    <label>cook wolfein resistance army rations x4</label>
+    <description>Preparing resistance army rations for the Wolfein.</description>
+    <jobString>cook canned resistance army rations.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <workAmount>2000</workAmount>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <ingredients>
+      <li>
+        <filter>
+          <customSummary>protein</customSummary>
+          <categories>
+            <li>MeatRaw</li>
+            <li>AnimalProductRaw</li>
+          </categories>
+        </filter>
+        <count>1.4</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>0.8</count>
+      </li>
+    </ingredients>
+    <products>
+      <Wolfein_ResistanceArmyRations>4</Wolfein_ResistanceArmyRations>
+    </products>
+    <recipeUsers>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+    <skillRequirements>
+      <Cooking>5</Cooking>
+    </skillRequirements>
+    <researchPrerequisite>Wolfein_PackagedFood</researchPrerequisite>
+  </RecipeDef>
+
+  <!-- 月蚀药剂 -->
+  <RecipeDef>
+    <defName>Make_Wolfein_EclipseTrigger</defName>
+    <label>make eclipse trigger x3</label>
+    <description>make some Wolfein eclipse trigger.</description>
+    <jobString>Making eclipse triggers.</jobString>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+    <workAmount>6000</workAmount>
+    <effectWorking>Cook</effectWorking>
+    <recipeUsers>
+      <li>DrugLab</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>GoJuice</li>
+          </thingDefs>
+        </filter>
+        <count>2</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Luciferium</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>GoJuice</li>
+        <li>Luciferium</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <Wolfein_EclipseTrigger>3</Wolfein_EclipseTrigger>
+    </products>
+    <skillRequirements>
+      <Medicine>5</Medicine>
+    </skillRequirements>
+    <workSkill>Medicine</workSkill>
+    <researchPrerequisite>Wolfein_EclipseTrigger</researchPrerequisite>
+  </RecipeDef>
+
+  <!-- 烹饪蜜汁火腿 -->
+  <RecipeDef ParentName="CookMealBase">
+    <defName>Wolfein_CookHoneyGlazedHam</defName>
+    <label>cook honey glazed ham</label>
+    <description>Preparing honey glazed ham for the Wolfein.</description>
+    <jobString>Cook honey glazed ham.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <workAmount>450</workAmount>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <ingredients>
+      <li>
+        <filter>
+          <customSummary>protein</customSummary>
+          <categories>
+            <li>MeatRaw</li>
+          </categories>
+        </filter>
+        <count>0.55</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <disallowedCategories>
+        <li>PlantFoodRaw</li>
+        <li>AnimalProductRaw</li>
+      </disallowedCategories>
+    </fixedIngredientFilter>
+    <products>
+      <Wolfein_HoneyGlazedHam>1</Wolfein_HoneyGlazedHam>
+    </products>
+    <recipeUsers>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+    <skillRequirements>
+      <Cooking>8</Cooking>
+    </skillRequirements>
+    <researchPrerequisite>Wolfein_PackagedFood</researchPrerequisite>
+  </RecipeDef>
+  <RecipeDef ParentName="CookMealBase">
+    <defName>Wolfein_CookHoneyGlazedHamBulk</defName>
+    <label>cook honey glazed ham x4</label>
+    <description>Preparing honey glazed ham for the Wolfein.</description>
+    <jobString>Cook honey glazed ham.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <workAmount>1600</workAmount>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <ingredients>
+      <li>
+        <filter>
+          <customSummary>protein</customSummary>
+          <categories>
+            <li>MeatRaw</li>
+          </categories>
+        </filter>
+        <count>2.2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <disallowedCategories>
+        <li>PlantFoodRaw</li>
+        <li>AnimalProductRaw</li>
+      </disallowedCategories>
+    </fixedIngredientFilter>
+    <products>
+      <Wolfein_HoneyGlazedHam>4</Wolfein_HoneyGlazedHam>
+    </products>
+    <recipeUsers>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+    <skillRequirements>
+      <Cooking>8</Cooking>
+    </skillRequirements>
+    <researchPrerequisite>Wolfein_PackagedFood</researchPrerequisite>
+  </RecipeDef>
+
+  <!-- 烹饪烤肉排 -->
+  <RecipeDef ParentName="CookMealBase">
+    <defName>Wolfein_CookGrilledSteak</defName>
+    <label>cook grilled steak</label>
+    <description>Prepare grilled steak for the Wolfein.</description>
+    <jobString>Cook grilled steak.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <workAmount>300</workAmount>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <ingredients>
+      <li>
+        <filter>
+          <customSummary>protein</customSummary>
+          <categories>
+            <li>MeatRaw</li>
+          </categories>
+        </filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <disallowedCategories>
+        <li>PlantFoodRaw</li>
+        <li>AnimalProductRaw</li>
+      </disallowedCategories>
+    </fixedIngredientFilter>
+    <products>
+      <Wolfein_GrilledSteak>1</Wolfein_GrilledSteak>
+    </products>
+    <recipeUsers>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+    <skillRequirements>
+      <Cooking>4</Cooking>
+    </skillRequirements>
+    <researchPrerequisite>Wolfein_PackagedFood</researchPrerequisite>
+  </RecipeDef>
+  <RecipeDef ParentName="CookMealBase">
+    <defName>Wolfein_CookGrilledSteakBulk</defName>
+    <label>cook grilled steak x4</label>
+    <description>Preparing grilled steak for the Wolfein.</description>
+    <jobString>Cook grilled steak.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <workAmount>1100</workAmount>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <ingredients>
+      <li>
+        <filter>
+          <customSummary>protein</customSummary>
+          <categories>
+            <li>MeatRaw</li>
+          </categories>
+        </filter>
+        <count>2.0</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <disallowedCategories>
+        <li>PlantFoodRaw</li>
+        <li>AnimalProductRaw</li>
+      </disallowedCategories>
+    </fixedIngredientFilter>
+    <products>
+      <Wolfein_GrilledSteak>4</Wolfein_GrilledSteak>
+    </products>
+    <recipeUsers>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+    <skillRequirements>
+      <Cooking>4</Cooking>
+    </skillRequirements>
+    <researchPrerequisite>Wolfein_PackagedFood</researchPrerequisite>
+  </RecipeDef>
+
+  <!-- 烹饪大骨汤 -->
+  <RecipeDef ParentName="CookMealBase">
+    <defName>Wolfein_CookBoneBroth</defName>
+    <label>cook bone broth</label>
+    <description>Prepare bone broth for the Wolfein.</description>
+    <jobString>Cook bone broth.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <workAmount>260</workAmount>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <ingredients>
+      <li>
+        <filter>
+          <customSummary>protein</customSummary>
+          <categories>
+            <li>MeatRaw</li>
+            <li>AnimalProductRaw</li>
+          </categories>
+        </filter>
+        <count>0.3</count>
+      </li>
+      <li>
+        <filter>
+          <customSummary>vegetables</customSummary>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>0.2</count>
+      </li>
+    </ingredients>
+    <products>
+      <Wolfein_BoneBroth>1</Wolfein_BoneBroth>
+    </products>
+    <recipeUsers>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+    <skillRequirements>
+      <Cooking>4</Cooking>
+    </skillRequirements>
+    <researchPrerequisite>Wolfein_PackagedFood</researchPrerequisite>
+  </RecipeDef>
+  <RecipeDef ParentName="CookMealBase">
+    <defName>Wolfein_CookBoneBrothBulk</defName>
+    <label>cook bone broth x4</label>
+    <description>Preparing bone broth for the Wolfein.</description>
+    <jobString>Cook bone broth.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <workAmount>900</workAmount>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <ingredients>
+      <li>
+        <filter>
+          <customSummary>protein</customSummary>
+          <categories>
+            <li>MeatRaw</li>
+            <li>AnimalProductRaw</li>
+          </categories>
+        </filter>
+        <count>1.2</count>
+      </li>
+      <li>
+        <filter>
+          <customSummary>vegetables</customSummary>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>0.8</count>
+      </li>
+    </ingredients>
+    <products>
+      <Wolfein_BoneBroth>4</Wolfein_BoneBroth>
+    </products>
+    <recipeUsers>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+    <skillRequirements>
+      <Cooking>3</Cooking>
+    </skillRequirements>
+    <researchPrerequisite>Wolfein_PackagedFood</researchPrerequisite>
+  </RecipeDef>
+
+  <!-- 烹饪培根煎蛋 -->
+  <RecipeDef ParentName="CookMealBase">
+    <defName>Wolfein_CookBaconAndEggs</defName>
+    <label>cook bacon and eggs</label>
+    <description>Prepare bacon and eggs for the Wolfein.</description>
+    <jobString>Cook bacon and eggs.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <workAmount>200</workAmount>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <ingredients>
+      <li>
+        <filter>
+          <customSummary>protein</customSummary>
+          <categories>
+            <li>MeatRaw</li>
+          </categories>
+        </filter>
+        <count>0.3</count>
+      </li>
+      <li>
+        <filter>
+          <customSummary>eggs</customSummary>
+          <categories>
+            <li>AnimalProductRaw</li>
+          </categories>
+        </filter>
+        <count>0.2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <disallowedCategories>
+        <li>PlantFoodRaw</li>
+      </disallowedCategories>
+    </fixedIngredientFilter>
+    <products>
+      <Wolfein_BaconAndEggs>1</Wolfein_BaconAndEggs>
+    </products>
+    <recipeUsers>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+    <skillRequirements>
+      <Cooking>3</Cooking>
+    </skillRequirements>
+    <researchPrerequisite>Wolfein_PackagedFood</researchPrerequisite>
+  </RecipeDef>
+  <RecipeDef ParentName="CookMealBase">
+    <defName>Wolfein_CookBaconAndEggsBulk</defName>
+    <label>cook bacon and eggs x4</label>
+    <description>Preparing bacon and eggs for the Wolfein.</description>
+    <jobString>Cook bacon and eggs.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <workAmount>700</workAmount>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <ingredients>
+      <li>
+        <filter>
+          <customSummary>protein</customSummary>
+          <categories>
+            <li>MeatRaw</li>
+          </categories>
+        </filter>
+        <count>1.2</count>
+      </li>
+      <li>
+        <filter>
+          <customSummary>eggs</customSummary>
+          <categories>
+            <li>AnimalProductRaw</li>
+          </categories>
+        </filter>
+        <count>0.8</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <disallowedCategories>
+        <li>PlantFoodRaw</li>
+      </disallowedCategories>
+    </fixedIngredientFilter>
+    <products>
+      <Wolfein_BaconAndEggs>4</Wolfein_BaconAndEggs>
+    </products>
+    <recipeUsers>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+    <skillRequirements>
+      <Cooking>3</Cooking>
+    </skillRequirements>
+    <researchPrerequisite>Wolfein_PackagedFood</researchPrerequisite>
+  </RecipeDef>
+
+  <!-- 烹饪肉味营养汁 -->
+  <RecipeDef ParentName="CookMealBase">
+    <defName>Wolfein_CookMeatNutrientJuiceBulk</defName>
+    <label>cook meat nutrient juice x4</label>
+    <description>Preparing meat nutrient juice for the Wolfein.</description>
+    <jobString>Cook meat nutrient juice.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <workAmount>2000</workAmount>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <ingredients>
+      <li>
+        <filter>
+          <customSummary>protein</customSummary>
+          <categories>
+            <li>MeatRaw</li>
+            <li>AnimalProductRaw</li>
+          </categories>
+        </filter>
+        <count>0.2</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>2.0</count>
+      </li>
+    </ingredients>
+    <products>
+      <Wolfein_MeatNutrientJuice>4</Wolfein_MeatNutrientJuice>
+    </products>
+    <recipeUsers>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+    <skillRequirements>
+      <Cooking>6</Cooking>
+    </skillRequirements>
+    <researchPrerequisite>Wolfein_PackagedFood</researchPrerequisite>
+  </RecipeDef>
+
+  <!-- 烹饪肉粒块零食 -->
+  <RecipeDef ParentName="CookMealBase">
+    <defName>Wolfein_CookMeatBites</defName>
+    <label>cook meat bite x4</label>
+    <description>Preparing meat bite for the Wolfein.</description>
+    <jobString>Cook meat bite.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <workAmount>800</workAmount>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <ingredients>
+      <li>
+        <filter>
+          <customSummary>protein</customSummary>
+          <categories>
+            <li>MeatRaw</li>
+          </categories>
+        </filter>
+        <count>1.0</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <disallowedCategories>
+        <li>PlantFoodRaw</li>
+        <li>AnimalProductRaw</li>
+      </disallowedCategories>
+    </fixedIngredientFilter>
+    <products>
+      <Wolfein_MeatBites>4</Wolfein_MeatBites>
+    </products>
+    <recipeUsers>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+    <skillRequirements>
+      <Cooking>3</Cooking>
+    </skillRequirements>
+    <researchPrerequisite>Wolfein_PackagedFood</researchPrerequisite>
+  </RecipeDef>
+
+  <!-- 烹饪蛋黄派 -->
+  <RecipeDef ParentName="CookMealBase">
+    <defName>Wolfein_CookCustardCake</defName>
+    <label>cook custard cake x4</label>
+    <description>Preparing custard cake for the Wolfein.</description>
+    <jobString>Cook custard cake.</jobString>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <workAmount>2000</workAmount>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>1.8</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <disallowedCategories>
+        <li>MeatRaw</li>
+        <li>AnimalProductRaw</li>
+      </disallowedCategories>
+    </fixedIngredientFilter>
+    <products>
+      <Wolfein_CustardCake>4</Wolfein_CustardCake>
+    </products>
+    <recipeUsers>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+    <skillRequirements>
+      <Cooking>8</Cooking>
+    </skillRequirements>
+    <researchPrerequisite>Wolfein_PackagedFood</researchPrerequisite>
+  </RecipeDef>
+
+  <!-- 制作情绪稳定饮料 -->
+  <RecipeDef>
+    <defName>Wolfein_MakeMoodStabilizerDrink</defName>
+    <label>make mood stability drink</label>
+    <description>Preparing mood stability drink for the Wolfein.</description>
+    <jobString>Producing mood stability drink.</jobString>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+    <workAmount>220</workAmount>
+    <effectWorking>Cook</effectWorking>
+    <recipeUsers>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>PsychoidLeaves</li>
+          </thingDefs>
+        </filter>
+        <count>6</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PsychoidLeaves</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <Wolfein_MoodStabilizerDrink>1</Wolfein_MoodStabilizerDrink>
+    </products>
+    <skillRequirements>
+      <Cooking>6</Cooking>
+    </skillRequirements>
+    <workSkill>Medicine</workSkill>
+    <researchPrerequisite>Wolfein_PackagedFood</researchPrerequisite>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>Wolfein_MakeMoodStabilizerDrinkBulk</defName>
+    <label>make mood stability drink x4</label>
+    <description>Preparing mood stability drink for the Wolfein.</description>
+    <jobString>Producing mood stability drink.</jobString>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+    <workAmount>780</workAmount>
+    <effectWorking>Cook</effectWorking>
+    <recipeUsers>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>PsychoidLeaves</li>
+          </thingDefs>
+        </filter>
+        <count>24</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PsychoidLeaves</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <Wolfein_MoodStabilizerDrink>4</Wolfein_MoodStabilizerDrink>
+    </products>
+    <skillRequirements>
+      <Cooking>6</Cooking>
+    </skillRequirements>
+    <workSkill>Medicine</workSkill>
+    <researchPrerequisite>Wolfein_PackagedFood</researchPrerequisite>
+  </RecipeDef>
+
+</Defs>

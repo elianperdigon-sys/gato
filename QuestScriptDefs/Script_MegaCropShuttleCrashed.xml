@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <QuestScriptDef>
+    <defName>Wolfein_MegaCropShuttleCrashed</defName>
+    <defaultChallengeRating>1</defaultChallengeRating>
+    <minRefireDays>60</minRefireDays>
+    <autoAccept>true</autoAccept>
+    <rootSelectionWeight>1.5</rootSelectionWeight>
+    <rootMinPoints>500</rootMinPoints>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->Crashed Transport</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription(sitePart==Wolfein_ShuttleCrashed)->Your colonists spot a Wolfein MegaCorp transport plummeting through the sky, trailing smoke and struggling to stay airborne. Reaching the crash site may allow you to salvage leftover MegaCorp equipment and recover parts from the transport.\n\nBe aware that resistance forces may randomly track the crash site and launch an attack, so proceed with caution during exploration.</li>
+        <li>questDescription(sitePart==Wolfein_ShuttleCrashed_UnderAttack)->Your colonists spot a Wolfein MegaCorp transport plummeting through the sky, trailing smoke and struggling to stay airborne. Reaching the crash site may allow you to salvage leftover MegaCorp equipment and recover parts from the transport.\n\nBe aware that resistance forces may randomly track the crash site and launch an attack, so proceed with caution during exploration.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+
+        <!--设置地点距离-->
+        <li Class="QuestNode_Set">
+          <name>siteDistRange</name>
+          <value>6~16</value>
+        </li>
+
+        <li Class="QuestNode_GetMap" />
+
+        <li Class="QuestNode_Set">
+          <name>askerFaction</name>
+          <value>Wolfein_Faction_MegaCorp</value>
+        </li>
+
+        <!-- 任务唯一性 -->
+        <li Class="QuestNode_QuestUnique">
+          <tag>Wolfein_MegaCropShuttleCrashed</tag>
+          <faction>$askerFaction</faction>
+        </li>
+
+        <li Class="QuestNode_GetSiteTile">
+          <storeAs>siteTile</storeAs>
+          <preferCloserTiles>true</preferCloserTiles>
+        </li>
+
+        <li Class="QuestNode_RandomNode">
+          <nodes>
+            <li Class="QuestNode_GetSitePartDefsByTagsAndFaction">
+              <storeAs>sitePartDefs</storeAs>
+              <storeFactionAs>siteFaction</storeFactionAs>
+              <sitePartsTags>
+                <li>
+                  <tag>Wolfein_ShuttleCrashed</tag>
+                </li>
+              </sitePartsTags>
+            </li>
+            <li Class="QuestNode_GetSitePartDefsByTagsAndFaction">
+              <storeAs>sitePartDefs</storeAs>
+              <storeFactionAs>siteFaction</storeFactionAs>
+              <sitePartsTags>
+                <li>
+                  <tag>Wolfein_ShuttleCrashed_UnderAttack</tag>
+                </li>
+              </sitePartsTags>
+            </li>
+          </nodes>
+        </li>
+
+        <li Class="QuestNode_GetDefaultSitePartsParams">
+          <tile>$siteTile</tile>
+          <faction>$siteFaction</faction>
+          <sitePartDefs>$sitePartDefs</sitePartDefs>
+          <storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs>
+        </li>
+
+        <li Class="QuestNode_SubScript">
+          <def>Util_GenerateSite</def>
+          <parms>
+            <hiddenSitePartsPossible>true</hiddenSitePartsPossible>
+          </parms>
+        </li>
+
+        <li Class="QuestNode_SpawnWorldObjects">
+          <worldObjects>$site</worldObjects>
+          <defsToExcludeFromHyperlinks>Human</defsToExcludeFromHyperlinks>
+        </li>
+
+        <li Class="QuestNode_WorldObjectTimeout">
+          <worldObject>$site</worldObject>
+          <isQuestTimeout>true</isQuestTimeout>
+          <delayTicks>$(randInt(2,5)*60000)</delayTicks>
+          <inSignalDisable>site.MapGenerated</inSignalDisable>
+          <node Class="QuestNode_End">
+            <outcome>Fail</outcome>
+            <sendStandardLetter>true</sendStandardLetter>
+          </node>
+        </li>
+
+        <li Class="QuestNode_NoWorldObject">
+          <worldObject>$site</worldObject>
+          <node Class="QuestNode_End" />
+        </li>
+
+      </nodes>
+    </root>
+  </QuestScriptDef>
+
+</Defs>

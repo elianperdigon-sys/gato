@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <QuestScriptDef>
+    <defName>Wolfein_MegaCropShuttleCrashedRescue</defName>
+    <minRefireDays>45</minRefireDays>
+    <expireDaysRange>0.2~0.5</expireDaysRange>
+    <rootSelectionWeight>1.5</rootSelectionWeight>
+    <rootMinPoints>500</rootMinPoints>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->Emergency Landing Request</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->The colony has received an urgent transmission. A Wolfein MegaCorp transport pilot is struggling to keep a heavy transport aircraft airborne while circling above the colony. The aircraft was previously attacked by resistance forces and has sustained severe damage, making long-distance flight impossible.\n\nThey are requesting permission to perform an emergency landing at the edge of the colony. The transmission is filled with harsh wind noise, structural alarms, and weapons-lock warnings, making it clear that the aircraft has not fully escaped the combat zone.\n\nIf the landing succeeds, the pilot and accompanying personnel will remain at the site temporarily until conditions allow them to withdraw. During this time, resistance forces are likely to track the target down and launch another attack.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+
+        <li Class="QuestNode_GetMap" />
+
+        <li Class="QuestNode_Set">
+          <name>askerFaction</name>
+          <value>Wolfein_Faction_MegaCorp</value>
+        </li>
+
+        <li Class="AncotLibrary.QuestNode_IsFactionRelationKind">
+          <factionRelationKind>Hostile</factionRelationKind>
+          <invert>true</invert>
+          <factionDefs>
+            <li>Wolfein_Faction_MegaCorp</li>
+          </factionDefs>
+        </li>
+        <li Class="AncotLibrary.QuestNode_IsFactionRelationKind">
+          <factionRelationKind>Hostile</factionRelationKind>
+          <factionDefs>
+            <li>Wolfein_Faction_Rebel</li>
+          </factionDefs>
+        </li>
+
+        <!-- 袭击点数 -->
+        <li Class="QuestNode_EvaluateSimpleCurve">
+          <value>$points</value>
+          <storeAs>currentPoints</storeAs>
+          <curve>
+            <points>
+              <li>   35,  1000</li>
+              <li>  400,  1000</li>
+              <li> 1000,  1000</li>
+              <li> 2000,  1200</li>
+              <li> 3000,  1500</li>
+              <li> 4000,  2000</li>
+              <li> 5000,  2400</li>
+              <li>10000, 5000</li>
+            </points>
+          </curve>
+        </li>
+        <!-- 任务奖励价值 -->
+        <li Class="QuestNode_Set">
+          <value>$($points*0.2)</value>
+          <name>rewardValue</name>
+        </li>
+
+        <!-- 任务唯一性 -->
+        <li Class="QuestNode_QuestUnique">
+          <tag>Wolfein_MegaCropShuttleCrashedRescue</tag>
+          <faction>$askerFaction</faction>
+        </li>
+
+        <li Class="QuestNode_LoopCount">
+          <loopCount>$(randInt(2,4))</loopCount>
+          <node Class="QuestNode_GeneratePawn">
+            <kindDef>Wolfein_MegaCorpGuard</kindDef>
+            <faction>$askerFaction</faction>
+            <addToLists>
+              <li>Pawns</li>
+              <li>contents</li>
+            </addToLists>
+            <allowAddictions>false</allowAddictions>
+            <biocodeWeaponChance>0</biocodeWeaponChance>
+            <biocodeApparelChance>0</biocodeApparelChance>
+            <allowPregnant>false</allowPregnant>
+          </node>
+        </li>
+        <li Class="QuestNode_LoopCount">
+          <loopCount>$(randInt(2,3))</loopCount>
+          <node Class="QuestNode_GeneratePawn">
+            <kindDef>Wolfein_MegaCorpGuard</kindDef>
+            <faction>$askerFaction</faction>
+            <addToLists>
+              <li>PawnsDead</li>
+              <li>contents</li>
+            </addToLists>
+            <allowAddictions>false</allowAddictions>
+            <biocodeWeaponChance>0</biocodeWeaponChance>
+            <biocodeApparelChance>0</biocodeApparelChance>
+            <allowPregnant>false</allowPregnant>
+          </node>
+        </li>
+
+
+        <li Class="QuestNode_Delay">
+          <delayTicks>$(randInt(60,180))</delayTicks>
+          <node Class="QuestNode_Sequence">
+            <nodes>
+              <li Class="Wolfein.QuestNode_ShuttleCrashing">
+                <faction>$askerFaction</faction>
+                <shuttleCrashing>Wolfein_ShuttleCrashing</shuttleCrashing>
+                <shuttleCrashed>Wolfein_ShuttleCrashed</shuttleCrashed>
+                <contents>$contents</contents>
+                <storePositionAs>spot</storePositionAs>
+              </li>
+              <li Class="Wolfein.QuestNode_DamageToDead">
+                <pawns>$PawnsDead</pawns>
+              </li>
+
+              <li Class="Wolfein.QuestNode_LordJob_DefendPoint">
+                <faction>$askerFaction</faction>
+                <pawns>$Pawns</pawns>
+                <point>$spot</point>
+                <wanderRadius>10</wanderRadius>
+                <defendRadius>15</defendRadius>
+              </li>
+            </nodes>
+          </node>
+        </li>
+
+        <li Class="QuestNode_Set">
+          <name>DurationDays</name>
+          <value>0.6</value>
+        </li>
+        <li Class="QuestNode_Delay">
+          <delayTicks>$($DurationDays * 60000)</delayTicks>
+          <node Class="QuestNode_AnyPawnAlive">
+            <pawns>$Pawns</pawns>
+            <node Class="QuestNode_Sequence">
+              <nodes>
+                <li Class="QuestNode_Letter">
+                  <label>Landing Completed</label>
+                  <text>With the colonists’ assistance, the MegaCorp transport successfully completed its emergency landing. The pilot and accompanying personnel secured the site and withdrew on their own once the situation stabilized. Resistance forces failed to intercept the target, and the immediate crisis has come to an end.</text>
+                  <lookTargets>$Pawns</lookTargets>
+                  <filterDeadPawnsFromLookTargets>true</filterDeadPawnsFromLookTargets>
+                </li>
+                <li Class="QuestNode_Leave">
+                  <pawns>$Pawns</pawns>
+                  <sendStandardLetter>false</sendStandardLetter>
+                  <inSignalRemovePawn>Pawns.RanWild</inSignalRemovePawn>
+                </li>
+                <li Class="QuestNode_SendSignals">
+                  <outSignals>QuestComplete</outSignals>
+                </li>
+              </nodes>
+            </node>
+          </node>
+        </li>
+
+        <li Class="QuestNode_Delay">
+          <delayTicks>$($DurationDays * 60000 + 50)</delayTicks>
+          <node Class="QuestNode_End">
+            <outcome>Fail</outcome>
+          </node>
+        </li>
+        <!-- <li Class="QuestNode_Delay">
+          <delayTicks>$($DurationDays * 60000)</delayTicks>
+          <node Class="QuestNode_Sequence">
+            <nodes>
+              <li Class="QuestNode_AnyPawnAlive">
+                <pawns>$Pawns</pawns>
+                <node Class="QuestNode_Letter">
+                  <label>Landing Completed</label>
+                  <text>With the colonists’ assistance, the MegaCorp transport successfully completed its emergency landing. The pilot and accompanying personnel secured the site and withdrew on their own once the situation stabilized. Resistance forces failed to intercept the target, and the immediate crisis has come to an end.</text>
+                  <lookTargets>$Pawns</lookTargets>
+                  <filterDeadPawnsFromLookTargets>true</filterDeadPawnsFromLookTargets>
+                </node>
+              </li>
+              <li Class="QuestNode_Leave">
+                <pawns>$Pawns</pawns>
+                <sendStandardLetter>false</sendStandardLetter>
+                <inSignalRemovePawn>Pawns.RanWild</inSignalRemovePawn>
+              </li>
+              <li Class="QuestNode_SendSignals">
+                <outSignals>QuestComplete</outSignals>
+              </li>
+            </nodes>
+          </node>
+        </li> -->
+
+        <li Class="QuestNode_Delay">
+          <delayTicks>$(randInt(2000,3000))</delayTicks>
+          <node Class="QuestNode_Sequence">
+            <nodes>
+              <li Class="Wolfein.QuestNode_GeneratePawnGroup">
+                <addToList>enemy</addToList>
+                <groupKind>Combat</groupKind>
+                <points>$currentPoints</points>
+                <faction>Wolfein_Faction_Rebel</faction>
+              </li>
+              <li Class="QuestNode_PawnsArrive">
+                <pawns>$enemy</pawns>
+                <arrivalMode>EdgeWalkIn</arrivalMode>
+                <!-- <walkInSpot>$walkInSpot</walkInSpot> -->
+                <customLetterLabel>Resistance Attack</customLetterLabel>
+                <customLetterText>Resistance forces have tracked the crash site and are now launching an assault on the area. Their primary targets appear to be the stranded MegaCorp personnel and the transport wreckage, but anyone approaching the site risks being drawn into the fighting.</customLetterText>
+                <customLetterDef>ThreatBig</customLetterDef>
+              </li>
+              <li Class="Wolfein.QuestNode_LordJob_AssaultThings">
+                <pawns>$enemy</pawns>
+                <target>$Pawns</target>
+                <faction>Wolfein_Faction_Rebel</faction>
+              </li>
+            </nodes>
+          </node>
+        </li>
+
+
+        <li Class="QuestNode_GiveRewards">
+          <inSignal>QuestComplete</inSignal>
+          <variants>3</variants>
+        </li>
+        <li Class="QuestNode_End">
+          <inSignal>QuestComplete</inSignal>
+          <outcome>Success</outcome>
+        </li>
+
+        <li Class="QuestNode_Signal">
+          <inSignal>askerFaction.BecameHostileToPlayer</inSignal>
+          <node Class="QuestNode_Sequence">
+            <nodes>
+              <li Class="QuestNode_Letter">
+                <letterDef>NegativeEvent</letterDef>
+                <label TKey="LetterLabelQuestExpired">Quest Failed</label>
+                <text TKey="LetterTextQuestExpired">The mission has been aborted after your relationship with the MegaCorp faction turned hostile.</text>
+              </li>
+              <li Class="QuestNode_End">
+                <outcome>Fail</outcome>
+              </li>
+            </nodes>
+          </node>
+        </li>
+
+      </nodes>
+    </root>
+  </QuestScriptDef>
+
+</Defs>

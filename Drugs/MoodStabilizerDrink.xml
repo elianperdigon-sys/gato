@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+    <!-- 情绪稳定饮料 -->
+    <ThingDef ParentName="DrugBase">
+        <defName>Wolfein_MoodStabilizerDrink</defName>
+        <label>Mood Stabilizer Drink</label>
+        <description>To effectively reduce passive and unproductive behavior in the research department caused by excessive overtime, MegaCorp introduced this beverage. It can temporarily enhance the drinker’s emotional state and prevent mental breakdowns, thereby avoiding damage to corporate assets.</description>
+        <descriptionHyperlinks>
+            <HediffDef>Wolfein_MoodStabilized</HediffDef>
+        </descriptionHyperlinks>
+        <graphicData>
+            <texPath>Wolfein/Items/MoodStabilizerDrink</texPath>
+            <graphicClass>Graphic_StackCount</graphicClass>
+        </graphicData>
+        <statBases>
+            <MarketValue>20</MarketValue>
+            <Mass>0.2</Mass>
+            <WorkToMake>200</WorkToMake>
+        </statBases>
+        <techLevel>Industrial</techLevel>
+        <ingestible>
+            <drugCategory>Social</drugCategory>
+            <foodType>Fluid</foodType>
+            <joyKind>Chemical</joyKind>
+            <joy>0.1</joy>
+            <baseIngestTicks>120</baseIngestTicks>
+            <ingestCommandString>Drink {0}</ingestCommandString>
+            <ingestReportString>Drinking {0}.</ingestReportString>
+            <useEatingSpeedStat>false</useEatingSpeedStat>
+            <chairSearchRadius>0</chairSearchRadius>
+            <tasteThought>Wolfein_DrankStabilityDrink</tasteThought>
+            <outcomeDoers>
+                <li Class="IngestionOutcomeDoer_GiveHediff">
+                    <hediffDef>Wolfein_MoodStabilized</hediffDef>
+                    <severity>1.0</severity>
+                </li>
+            </outcomeDoers>
+        </ingestible>
+        <comps>
+            <li Class="CompProperties_Drug">
+                <chemical>GoJuice</chemical>
+                <addictiveness>0</addictiveness>
+                <needLevelOffset>0.2</needLevelOffset>
+                <isCombatEnhancingDrug>false</isCombatEnhancingDrug>
+            </li>
+        </comps>
+    </ThingDef>
+
+</Defs>

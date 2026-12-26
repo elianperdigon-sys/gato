@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- <ThingDef ParentName="ShuttleCrashingSkyfallerBase">
+    <defName>Wolfein_ShuttleCrashing</defName>
+    <label>.</label>
+    <description>.</description>
+    <graphicData>
+      <texPath>Wolfein/Vehicle/CrashedTransportPlane_Inflight</texPath>
+    </graphicData>
+    <skyfaller>
+      <explosionRadius>5</explosionRadius>
+      <explosionDamage>Flame</explosionDamage>
+      <spawnThing>Wolfein_ShuttleCrashed</spawnThing>
+    </skyfaller>
+  </ThingDef> -->
+
+</Defs>

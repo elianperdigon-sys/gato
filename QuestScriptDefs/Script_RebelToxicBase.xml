@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <QuestScriptDef>
+    <defName>Wolfein_RebelToxicBase</defName>
+    <defaultChallengeRating>1</defaultChallengeRating>
+    <minRefireDays>60</minRefireDays>
+    <autoAccept>true</autoAccept>
+    <rootSelectionWeight>1.5</rootSelectionWeight>
+    <rootMinPoints>1000</rootMinPoints>
+    <rootEarliestDay>80</rootEarliestDay>
+    <questAvailableLetterDef>ThreatBig</questAvailableLetterDef>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->Toxic Gas Blockade</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->A Wolfein resistance officer has decided to employ their renowned expertise in toxic gas warfare to launch an attack on the colony. A toxic gas generator has been constructed near the colony, continuously releasing lethal poisonous dust into the surrounding area.\n\nWhile the device remains operational, the colony will be shrouded in toxic haze. The generator must be destroyed as soon as possible, before the gas causes irreversible damage.\n\nIntelligence reports indicate that resistance forces have been deployed around the generator to guard the installation.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+
+        <!--设置地点距离-->
+        <li Class="QuestNode_Set">
+          <name>siteDistRange</name>
+          <value>1~3</value>
+        </li>
+
+        <li Class="QuestNode_GetMap" />
+
+        <li Class="AncotLibrary.QuestNode_IsFactionRelationKind">
+          <factionRelationKind>Hostile</factionRelationKind>
+          <factionDefs>
+            <li>Wolfein_Faction_Rebel</li>
+          </factionDefs>
+        </li>
+
+        <li Class="QuestNode_EvaluateSimpleCurve">
+          <value>$points</value>
+          <storeAs>points</storeAs>
+          <curve>
+            <points>
+              <li>   35,  30</li>
+              <li>  400,  300</li>
+              <li> 1000,  800</li>
+              <li> 2000,  1600</li>
+              <li> 3000,  2500</li>
+              <li> 4000,  3200</li>
+              <li> 5000,  4000</li>
+              <li>10000, 8000</li>
+            </points>
+          </curve>
+        </li>
+
+        <li Class="QuestNode_GetSiteTile">
+          <storeAs>siteTile</storeAs>
+          <preferCloserTiles>true</preferCloserTiles>
+        </li>
+
+        <li Class="QuestNode_GetSitePartDefsByTagsAndFaction">
+          <storeAs>sitePartDefs</storeAs>
+          <storeFactionAs>siteFaction</storeFactionAs>
+          <sitePartsTags>
+            <li>
+              <tag>Wolfein_RebelToxicBase</tag>
+            </li>
+          </sitePartsTags>
+        </li>
+
+        <li Class="QuestNode_Set">
+          <name>siteFaction</name>
+          <value>Wolfein_Faction_Rebel</value>
+        </li>
+
+        <!-- 任务唯一性 -->
+        <li Class="QuestNode_QuestUnique">
+          <tag>Wolfein_RebelToxicBase</tag>
+          <faction>$siteFaction</faction>
+        </li>
+
+        <li Class="QuestNode_GetDefaultSitePartsParams">
+          <tile>$siteTile</tile>
+          <faction>$siteFaction</faction>
+          <sitePartDefs>$sitePartDefs</sitePartDefs>
+          <storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs>
+        </li>
+
+        <li Class="QuestNode_SubScript">
+          <def>Util_GenerateSite</def>
+          <parms>
+            <hiddenSitePartsPossible>true</hiddenSitePartsPossible>
+          </parms>
+        </li>
+
+        <li Class="QuestNode_SpawnWorldObjects">
+          <worldObjects>$site</worldObjects>
+          <defsToExcludeFromHyperlinks>Human</defsToExcludeFromHyperlinks>
+        </li>
+
+        <li Class="QuestNode_NoWorldObject">
+          <worldObject>$site</worldObject>
+          <node Class="QuestNode_End" />
+        </li>
+
+      </nodes>
+    </root>
+  </QuestScriptDef>
+
+</Defs>

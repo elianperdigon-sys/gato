@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <QuestScriptDef>
+    <defName>Wolfein_BattleSite</defName>
+    <defaultChallengeRating>1</defaultChallengeRating>
+    <minRefireDays>60</minRefireDays>
+    <autoAccept>true</autoAccept>
+    <rootSelectionWeight>1.5</rootSelectionWeight>
+    <rootMinPoints>500</rootMinPoints>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->Wolfein Ambush</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription(sitePart==Wolfein_BattleSite_RebelSurround)->The colonists have intercepted an encrypted transmission from the Wolfein resistance. Although the message is heavily encrypted and fragmented, the few deciphered phrases suggest that they have successfully surrounded a small detachment of MegaCorp soldiers, and a firefight appears to be underway.\n\nWhether you intend to come to the aid of the MegaCorp troops, or simply wait for the resistance to prevail and then scavenge the remaining spoils, this is an opportunity that will not last long.</li>
+        <li>questDescription(sitePart==Wolfein_BattleSite_Mechanoid)->The colonists have intercepted a plaintext transmission from the Wolfein resistance. The sender’s wording is hurried and disordered, making it clear that they are being ambushed by a large force of MegaCorp mechanoids. A call for aid has been broadcast to any nearby anti-MegaCorp forces, and the situation appears to be reaching a critical point.\n\nWhether you hold a grudge against this resistance group, or simply plan to arrive after the MegaCorp forces prevail to scavenge the remaining equipment and wreckage, this is an opportunity that will not last long.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+
+        <!--设置地点距离-->
+        <li Class="QuestNode_Set">
+          <name>siteDistRange</name>
+          <value>6~16</value>
+        </li>
+
+        <li Class="QuestNode_GetMap" />
+
+        <li Class="QuestNode_Set">
+          <name>askerFaction</name>
+          <value>Wolfein_Faction_MegaCorp</value>
+        </li>
+
+        <li Class="QuestNode_EvaluateSimpleCurve">
+          <value>$points</value>
+          <storeAs>points</storeAs>
+          <curve>
+            <points>
+              <li>   35,  3000</li>
+              <li>  400,  3000</li>
+              <li> 1000,  3000</li>
+              <li> 2000,  4000</li>
+              <li> 3000,  5000</li>
+              <li> 4000,  6000</li>
+              <li> 5000,  7000</li>
+              <li>10000, 10000</li>
+            </points>
+          </curve>
+        </li>
+
+        <!-- 任务唯一性 -->
+        <li Class="QuestNode_QuestUnique">
+          <tag>Wolfein_BattleSite_Mechanoid</tag>
+          <faction>$askerFaction</faction>
+        </li>
+
+        <li Class="QuestNode_GetSiteTile">
+          <storeAs>siteTile</storeAs>
+          <preferCloserTiles>true</preferCloserTiles>
+        </li>
+
+        <li Class="QuestNode_RandomNode">
+          <nodes>
+            <li Class="QuestNode_GetSitePartDefsByTagsAndFaction">
+              <storeAs>sitePartDefs</storeAs>
+              <storeFactionAs>siteFaction</storeFactionAs>
+              <sitePartsTags>
+                <li>
+                  <tag>Wolfein_BattleSite_Mechanoid</tag>
+                </li>
+              </sitePartsTags>
+            </li>
+            <li Class="QuestNode_GetSitePartDefsByTagsAndFaction">
+              <storeAs>sitePartDefs</storeAs>
+              <storeFactionAs>siteFaction</storeFactionAs>
+              <sitePartsTags>
+                <li>
+                  <tag>Wolfein_BattleSite_RebelSurround</tag>
+                </li>
+              </sitePartsTags>
+            </li>
+          </nodes>
+        </li>
+
+        <li Class="QuestNode_GetDefaultSitePartsParams">
+          <tile>$siteTile</tile>
+          <faction>$siteFaction</faction>
+          <sitePartDefs>$sitePartDefs</sitePartDefs>
+          <storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs>
+        </li>
+
+        <li Class="QuestNode_SubScript">
+          <def>Util_GenerateSite</def>
+          <parms>
+            <hiddenSitePartsPossible>true</hiddenSitePartsPossible>
+          </parms>
+        </li>
+
+        <li Class="QuestNode_SpawnWorldObjects">
+          <worldObjects>$site</worldObjects>
+          <defsToExcludeFromHyperlinks>Human</defsToExcludeFromHyperlinks>
+        </li>
+
+        <li Class="QuestNode_WorldObjectTimeout">
+          <worldObject>$site</worldObject>
+          <isQuestTimeout>true</isQuestTimeout>
+          <delayTicks>$(randInt(2,5)*60000)</delayTicks>
+          <inSignalDisable>site.MapGenerated</inSignalDisable>
+          <node Class="QuestNode_End">
+            <outcome>Fail</outcome>
+            <sendStandardLetter>true</sendStandardLetter>
+          </node>
+        </li>
+
+        <li Class="QuestNode_NoWorldObject">
+          <worldObject>$site</worldObject>
+          <node Class="QuestNode_End" />
+        </li>
+
+      </nodes>
+    </root>
+  </QuestScriptDef>
+
+</Defs>

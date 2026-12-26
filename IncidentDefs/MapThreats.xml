@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <IncidentDef>
+    <defName>Wolfein_RebelRaid</defName>
+    <label>Wolfein Rebel Raid</label>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>Wolfein.IncidentWorker_RaidRebel</workerClass>
+    <baseChance>2</baseChance>
+    <minPopulation>4</minPopulation>
+    <minRefireDays>30</minRefireDays>
+    <earliestDay>40</earliestDay>
+    <category>ThreatBig</category>
+    <pointsScaleable>true</pointsScaleable>
+    <tale>Raid</tale>
+    <ignoreRecentSelectionWeighting>true</ignoreRecentSelectionWeighting>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>Wolfein_DroneRaid</defName>
+    <label>Drone Attack</label>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>Wolfein.IncidentWorker_DroneRaid</workerClass>
+    <baseChance>0</baseChance>
+    <category>ThreatBig</category>
+    <pointsScaleable>true</pointsScaleable>
+    <tale>Raid</tale>
+  </IncidentDef>
+
+  <!-- 满月袭击：只在满月当天可能出现，袭击者三选一（狼群 20% / 抵抗军 40% / 军企 40%，只在对应派系可用时进入候选）。
+       抵抗军和军企只有在对应派系敌对、且点数够生成一个战斗小组时才进入候选，否则只有狼群。
+       baseChance 30：满月当天候选池合计约 49，我们占 0.61（原版 RaidEnemy 7.4、Infestation 2.7 等）。
+       minRefireDays 60：一个游戏年，保证一年最多来一次。
+       实测（150 天压测）：满月日触发率约 0.062（骰子 0.7 时），骰子提到 1.0 后约 0.088，折算间隔约 90 天，配合 60 天冷却约 1.5 年一次。
+       完整的实测和推导写在 IncidentWorker_MoonAssault 的注释里。 -->
+  <IncidentDef>
+    <defName>Wolfein_MoonAssault</defName>
+    <label>Full Moon Assault</label>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>Wolfein.IncidentWorker_MoonAssault</workerClass>
+    <baseChance>30</baseChance>
+    <category>ThreatBig</category>
+    <minRefireDays>60</minRefireDays>
+    <earliestDay>20</earliestDay>
+    <pointsScaleable>true</pointsScaleable>
+    <tale>Raid</tale>
+    <ignoreRecentSelectionWeighting>true</ignoreRecentSelectionWeighting>
+  </IncidentDef>
+</Defs>

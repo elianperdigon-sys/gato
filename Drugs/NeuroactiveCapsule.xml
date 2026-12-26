@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<ThingDef ParentName="DrugPillBase">
+		<defName>Wolfein_NeuroactiveCapsule</defName>
+		<label>Wolfein Neuroactive Capsule</label>
+		<description>A neuroactive capsule provided by the corporation to its employees. It enhances psychic sensitivity and improves learning and work efficiency for a full day. Prolonged use can lead to dependence on this heightened state, making it difficult to maintain normal productivity without it. For personnel expected to consistently meet work standards, regular use is considered necessary to maintain job performance.</description>
+		<techLevel>Industrial</techLevel>
+		<graphicData>
+			<texPath>Wolfein/Items/Drugs/NeuroactiveCapsule</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<statBases>
+			<MarketValue>35</MarketValue>
+			<Mass>0.3</Mass>
+			<WorkToMake>800</WorkToMake>
+		</statBases>
+		<socialPropernessMatters>false</socialPropernessMatters>
+		<rotatable>false</rotatable>
+		<stackLimit>10</stackLimit>
+		<ingestible>
+			<drugCategory>Medical</drugCategory>
+			<outcomeDoers>
+				<li Class="IngestionOutcomeDoer_GiveHediff">
+					<hediffDef>Wolfein_NeuroactiveHigh</hediffDef>
+					<severity>1</severity>
+				</li>
+				<li Class="IngestionOutcomeDoer_GiveHediff">
+					<hediffDef>Wolfein_NeuroactiveTolerance</hediffDef>
+					<severity>0.025</severity>
+					<divideByBodySize>true</divideByBodySize>
+				</li>
+			</outcomeDoers>
+		</ingestible>
+		<recipeMaker>
+			<researchPrerequisite>Wolfein_Medicine</researchPrerequisite>
+			<recipeUsers>
+				<li>DrugLab</li>
+			</recipeUsers>
+			<bulkRecipeCount>4</bulkRecipeCount>
+		</recipeMaker>
+		<costList>
+			<Neutroamine>3</Neutroamine>
+			<MedicineIndustrial>1</MedicineIndustrial>
+		</costList>
+		<descriptionHyperlinks>
+			<HediffDef>Wolfein_NeuroactiveHigh</HediffDef>
+			<HediffDef>Wolfein_NeuroactiveTolerance</HediffDef>
+		</descriptionHyperlinks>
+		<comps>
+			<li Class="CompProperties_Drug">
+				<chemical>Wolfein_Neuroactive</chemical>
+				<needLevelOffset>1</needLevelOffset>
+				<addictiveness>0.06</addictiveness>
+				<minToleranceToAddict>0.1</minToleranceToAddict>
+				<existingAddictionSeverityOffset>0.15</existingAddictionSeverityOffset>
+				<isCombatEnhancingDrug>false</isCombatEnhancingDrug>
+				<overdoseSeverityOffset>
+					<min>0.2</min>
+					<max>0.4</max>
+				</overdoseSeverityOffset>
+				<largeOverdoseChance>0.01</largeOverdoseChance>
+			</li>
+		</comps>
+	</ThingDef>
+	<ChemicalDef>
+		<defName>Wolfein_Neuroactive</defName>
+		<label>Wolfein Neuroactive</label>
+		<addictionHediff>Wolfein_NeuroactiveAddiction</addictionHediff>
+		<toleranceHediff>Wolfein_NeuroactiveTolerance</toleranceHediff>
+		<generateAddictionGenes>false</generateAddictionGenes>
+	</ChemicalDef>
+</Defs>

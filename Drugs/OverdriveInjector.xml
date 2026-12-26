@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============ 化学物质：不产生成瘾 ============ -->
+  <ChemicalDef>
+    <defName>OverdriveInjector</defName>
+    <label>Overdrive Injector</label>
+    <canBeAddicted>false</canBeAddicted>
+    <canBinge>false</canBinge>
+    <generateAddictionGenes>false</generateAddictionGenes>
+  </ChemicalDef>
+
+  <!-- ============ 注射剂本体 ============ -->
+  <ThingDef ParentName="MakeableDrugBase">
+    <defName>Wolfein_OverdriveInjector</defName>
+    <label>Overdrive Injector</label>
+    <description>A combat enhancement injector developed for Red Hood troops. Temporarily boosts neural response, mobility, and combat performance while suppressing pain. After the effects wear off, the user enters a two-day period of weakness, with a very small chance of fatal cardiac complications.\n\nThis class of drugs has a more pronounced effect on pure-blooded Wolfein, typically producing more noticeable effects.</description>
+    <descriptionHyperlinks>
+      <HediffDef>Wolfein_OverdriveInjectorHigh</HediffDef>
+      <HediffDef>Wolfein_OverdriveInjectorSideEffect</HediffDef>
+      <HediffDef>HeartAttack</HediffDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Wolfein/Items/Drugs/OverdriveInjector</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <stackLimit>10</stackLimit>
+    <statBases>
+      <WorkToMake>1000</WorkToMake>
+      <MarketValue>240</MarketValue>
+      <Mass>0.3</Mass>
+    </statBases>
+    <techLevel>Industrial</techLevel>
+    <costList>
+      <Wolfein_MedicineIndustrial>1</Wolfein_MedicineIndustrial>
+      <Neutroamine>2</Neutroamine>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <ingestible>
+      <joyKind>Chemical</joyKind>
+      <joy>0.15</joy>
+      <drugCategory>Hard</drugCategory>
+      <foodType>Processed, Fluid</foodType>
+      <baseIngestTicks>80</baseIngestTicks>
+      <ingestSound>Ingest_Inject</ingestSound>
+      <ingestCommandString>Inject {0}</ingestCommandString>
+      <ingestReportString>Injecting {0}.</ingestReportString>
+      <useEatingSpeedStat>false</useEatingSpeedStat>
+      <showIngestFloatOption>false</showIngestFloatOption>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_UseThing"></li>
+      </outcomeDoers>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <chemical>OverdriveInjector</chemical>
+        <addictiveness>0</addictiveness>
+        <needLevelOffset>0.9</needLevelOffset>
+        <isCombatEnhancingDrug>true</isCombatEnhancingDrug>
+      </li>
+      <li Class="CompProperties_Usable">
+        <useLabel>Inject {0_label}</useLabel>
+        <useJob>Ingest</useJob>
+        <showUseGizmo>true</showUseGizmo>
+      </li>
+      <li Class="Wolfein.CompProperties_UseEffectAddHediffPureBloodAware">
+        <hediffDef>Wolfein_OverdriveInjectorHigh</hediffDef>
+        <hediffDef_PureBlood>Wolfein_OverdriveInjectorHigh_PureBlood</hediffDef_PureBlood>
+        <allowRepeatedUse>false</allowRepeatedUse>
+      </li>
+      <li Class="Wolfein.CompProperties_UseEffectBlacklistHediff">
+        <blacklistedHediffs>
+          <li>Wolfein_OverdriveInjectorHigh</li>
+          <li>Wolfein_OverdriveInjectorSideEffect</li>
+          <li>Wolfein_OverdriveInjectorHigh_PureBlood</li>
+          <li>Wolfein_OverdriveInjectorSideEffect_PureBlood</li>
+        </blacklistedHediffs>
+        <reasonKey>Wolfein.InjectorBlacklistOverdrive</reasonKey>
+      </li>
+    </comps>
+    <recipeMaker>
+      <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+      <workSkill>Intellectual</workSkill>
+      <effectWorking>Cook</effectWorking>
+      <soundWorking>Recipe_Drug</soundWorking>
+      <researchPrerequisite>Wolfein_EclipseTrigger</researchPrerequisite>
+      <recipeUsers>
+        <li>DrugLab</li>
+      </recipeUsers>
+      <displayPriority>1600</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+</Defs>
