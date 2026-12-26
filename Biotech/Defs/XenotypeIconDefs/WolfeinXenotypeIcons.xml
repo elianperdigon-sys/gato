@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <XenotypeIconDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>Wolfein_XenotypeIcon_1</defName>
+    <texPath>Wolfein/Faction/FactionIcon_1</texPath>
+  </XenotypeIconDef>
+
+  <XenotypeIconDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>Wolfein_XenotypeIcon_2</defName>
+    <texPath>Wolfein/Faction/FactionIcon_2</texPath>
+  </XenotypeIconDef>
+
+  <XenotypeIconDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>Wolfein_XenotypeIcon_3</defName>
+    <texPath>Wolfein/Faction/FactionIcon_3</texPath>
+  </XenotypeIconDef>
+
+</Defs>

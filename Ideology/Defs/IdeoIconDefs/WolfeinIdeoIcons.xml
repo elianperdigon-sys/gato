@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <IdeoIconDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>Wolfein_IdeoIcon_1</defName>
+    <iconPath>Wolfein/Faction/FactionIcon_1</iconPath>
+  </IdeoIconDef>
+
+  <IdeoIconDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>Wolfein_IdeoIcon_2</defName>
+    <iconPath>Wolfein/Faction/FactionIcon_2</iconPath>
+  </IdeoIconDef>
+
+  <IdeoIconDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>Wolfein_IdeoIcon_3</defName>
+    <iconPath>Wolfein/Faction/FactionIcon_3</iconPath>
+  </IdeoIconDef>
+
+</Defs>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 培育反抗军a -->
+  <RecipeDef Name="Wolfein_MechRecipe_RebelA" ParentName="Wolfein_MechRecipeMilitaryBase">
+    <defName>Wolfein_MechRecipe_RebelA</defName>
+    <label>Manufacture Basic Resistance Army Mech Unit.</label>
+    <description>Manufacture a Basic Resistance Army Mech Unit.</description>
+    <ingredients Inherit="False">
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Wolfein_AlloyMaterials</li>
+          </thingDefs>
+        </filter>
+        <count>40</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Corpse_Wolfein_Mechanoid_MilitaryA</li>
+            <li>Corpse_Wolfein_Mechanoid_MilitaryB</li>
+            <li>Corpse_Wolfein_Mechanoid_MilitaryC</li>
+            <li>Corpse_Wolfein_Mechanoid_MilitaryD</li>
+          </thingDefs>
+          <specialFiltersToAllow>
+            <li>AllowCorpsesMechFriendly</li>
+            <li>AllowCorpsesMechEnemy</li>
+          </specialFiltersToAllow>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Corpse_Wolfein_Mechanoid_MilitaryA</li>
+        <li>Corpse_Wolfein_Mechanoid_MilitaryB</li>
+        <li>Corpse_Wolfein_Mechanoid_MilitaryC</li>
+        <li>Corpse_Wolfein_Mechanoid_MilitaryD</li>
+      </thingDefs>
+      <!-- <defaultIngredientFilter>
+      <specialFiltersToDisallow>
+        <li MayRequire="Ludeon.RimWorld.Biotech">AllowCorpsesMechFriendly</li>
+      </specialFiltersToDisallow>
+      <specialFiltersToAllow>
+        <li MayRequire="Ludeon.RimWorld.Biotech">AllowCorpsesMechEnemy</li>
+      </specialFiltersToAllow>
+    </defaultIngredientFilter> -->
+      <specialFiltersToAllow>
+        <li>AllowCorpsesMechFriendly</li>
+        <li>AllowCorpsesMechEnemy</li>
+      </specialFiltersToAllow>
+    </fixedIngredientFilter>
+    <products>
+      <Wolfein_Mechanoid_RebelA>1</Wolfein_Mechanoid_RebelA>
+    </products>
+    <descriptionHyperlinks>
+      <ThingDef>Wolfein_Mechanoid_RebelA</ThingDef>
+    </descriptionHyperlinks>
+  </RecipeDef>
+
+  <!-- 培育反抗军b -->
+  <RecipeDef ParentName="Wolfein_MechRecipe_RebelA">
+    <defName>Wolfein_MechRecipe_RebelB</defName>
+    <label>Manufacture Close-Combat Resistance Army Mech Unit.</label>
+    <description>Manufacture a Close-Combat Resistance Army Mech Unit.</description>
+    <products Inherit="False">
+      <Wolfein_Mechanoid_RebelB>1</Wolfein_Mechanoid_RebelB>
+    </products>
+    <descriptionHyperlinks Inherit="False">
+      <ThingDef>Wolfein_Mechanoid_RebelB</ThingDef>
+    </descriptionHyperlinks>
+  </RecipeDef>
+
+
+</Defs>

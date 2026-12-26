@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>Wolfein_Shuttle</defName>
+    <label>Wolfein transport aircraft</label>
+    <description>Originally developed by the Wolfein MegaCorp for rapid deployment of high-intensity combat units within planetary atmospheres, this heavy transport craft has now been retrofitted with shuttle-grade engines, granting it transatmospheric and spaceflight capabilities. It can efficiently carry out transport missions between orbit and planetary surfaces.</description>
+    <thingClass>Building_PassengerShuttle</thingClass>
+    <preventDroppingThingsOn>true</preventDroppingThingsOn>
+    <altitudeLayer>Building</altitudeLayer>
+    <pathCost>50</pathCost>
+    <blockWind>true</blockWind>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.5</fillPercent>
+    <size>(3,5)</size>
+    <drawHighlight>true</drawHighlight>
+    <highlightColor>(0.56, 0.62, 0.9)</highlightColor>
+    <uiIconScale>0.8</uiIconScale>
+    <graphicData>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <texPath>Wolfein/Vehicle/TransportPlane</texPath>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>(10,10)</drawSize>
+      <drawOffset>(0, 0, -0.4)</drawOffset>
+      <shadowData>
+        <volume>(1.8, 1.0, 4.1)</volume>
+        <offset>(-0.1, 0, 0)</offset>
+      </shadowData>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>850</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <WorkToBuild>48000</WorkToBuild>
+      <Mass>125</Mass>
+      <Comfort>0.65</Comfort>
+    </statBases>
+    <tickerType>Normal</tickerType>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <costList>
+      <Wolfein_AlloyMaterials>300</Wolfein_AlloyMaterials>
+      <Steel>200</Steel>
+      <Uranium>60</Uranium>
+      <ComponentIndustrial>10</ComponentIndustrial>
+      <Wolfein_ElectronicComponent>5</Wolfein_ElectronicComponent>
+      <Wolfein_MechanicalComponent>5</Wolfein_MechanicalComponent>
+      <ShuttleEngine>1</ShuttleEngine>
+    </costList>
+    <canOverlapZones>true</canOverlapZones>
+    <killedLeavings>
+      <Wolfein_AlloyMaterials>50</Wolfein_AlloyMaterials>
+      <Uranium>10</Uranium>
+      <ChunkSlagSteel>4</ChunkSlagSteel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </killedLeavings>
+    <rotatable>true</rotatable>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(2, 0, 0)</interactionCellOffset>
+    <defaultPlacingRot>East</defaultPlacingRot>
+    <selectable>true</selectable>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+    <preventSkyfallersLandingOn>true</preventSkyfallersLandingOn>
+    <drawerType>RealtimeOnly</drawerType>
+    <repairEffect>ConstructMetal</repairEffect>
+    <forceDebugSpawnable>true</forceDebugSpawnable>
+    <building>
+      <claimable>true</claimable>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+      <paintable>true</paintable>
+      <isInert>true</isInert>
+      <forcedCostLeavings>
+        <li MayRequire="Ludeon.RimWorld.Odyssey">ShuttleEngine</li>
+      </forcedCostLeavings>
+    </building>
+    <inspectorTabs>
+      <li>ITab_ContentsTransporter</li>
+    </inspectorTabs>
+    <researchPrerequisites>
+      <li>Wolfein_Shuttle</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Shuttle">
+        <shipDef>Wolfein_Ship_Shuttle</shipDef>
+      </li>
+      <li Class="CompProperties_Launchable">
+        <fuelPerTile>2</fuelPerTile>
+        <minFuelCost>80</minFuelCost>
+        <skyfallerLeaving>Wolfein_ShuttleLeaving</skyfallerLeaving>
+        <worldObjectDef>Wolfein_Shuttle</worldObjectDef>
+        <cooldownTicks>2500</cooldownTicks>        <!-- 1.5 hours -->
+        <fixedLaunchDistanceMax>75</fixedLaunchDistanceMax>
+        <cooldownEndedMessage>{0} is ready to launch again.</cooldownEndedMessage>
+      </li>
+      <li Class="CompProperties_Transporter">
+        <massCapacity>1500</massCapacity>
+        <max1PerGroup>true</max1PerGroup>
+        <canChangeAssignedThingsAfterStarting>true</canChangeAssignedThingsAfterStarting>
+        <pawnLoadedSound>Shuttle_PawnLoaded</pawnLoadedSound>
+        <pawnExitSound>Shuttle_PawnExit</pawnExitSound>
+        <showMassInInspectString>true</showMassInInspectString>
+      </li>
+      <li Class="CompProperties_Refuelable">
+        <fuelCapacity>750</fuelCapacity>
+        <targetFuelLevelConfigurable>true</targetFuelLevelConfigurable>
+        <initialConfigurableTargetFuelLevel>750</initialConfigurableTargetFuelLevel>
+        <fuelFilter>
+          <thingDefs>
+            <li>Chemfuel</li>
+          </thingDefs>
+        </fuelFilter>
+        <fuelLabel>Chemfuel</fuelLabel>
+        <fuelGizmoLabel>Chemfuel</fuelGizmoLabel>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <autoRefuelPercent>1</autoRefuelPercent>
+        <showFuelGizmo>true</showFuelGizmo>
+        <drawOutOfFuelOverlay>false</drawOutOfFuelOverlay>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <canEjectFuel>true</canEjectFuel>
+      </li>
+      <li Class="CompProperties_AmbientSound">
+        <sound>ShuttleIdle_Ambience</sound>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>PlaceWorker_NotUnderRoof</li>
+    </placeWorkers>
+    <designationCategory>Wolfein_Facilities</designationCategory>
+    <uiOrder>500</uiOrder>
+  </ThingDef>
+
+  <TransportShipDef>
+    <defName>Wolfein_Ship_Shuttle</defName>
+    <label>Wolfein transport aircraft</label>
+    <shipThing>Wolfein_Shuttle</shipThing>
+    <arrivingSkyfaller>Wolfein_ShuttleIncoming</arrivingSkyfaller>
+    <leavingSkyfaller>Wolfein_ShuttleLeaving</leavingSkyfaller>
+    <worldObject>Wolfein_Shuttle</worldObject>
+    <playerShuttle>true</playerShuttle>
+  </TransportShipDef>
+
+  <WorldObjectDef ParentName="ShuttleWorldObjectBase">
+    <defName>Wolfein_Shuttle</defName>
+    <label>Wolfein transport aircraft</label>
+    <description>A Wolfein transport aircraft in flight.</description>
+    <expandingIconTexture>World/WorldObjects/Expanding/PassengerShuttle</expandingIconTexture>
+    <expandingIconDrawSize>1</expandingIconDrawSize>
+  </WorldObjectDef>
+
+</Defs>

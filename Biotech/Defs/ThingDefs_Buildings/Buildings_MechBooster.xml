@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 沃芬机械超频仪 -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>Wolfein_MechBooster</defName>
+    <label>Wolfein Mech Overclocker</label>
+    <description>A Wolfein-enhanced device for remote power delivery and computational load balancing. Compared to the standard model, it provides a wider area of influence and significantly greater boosts to the movement speed and work efficiency of allied mechanoids.</description>
+    <tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType>
+    <fillPercent>0.4</fillPercent>
+    <graphicData>
+      <texPath>Wolfein/Building/Misc/WolfeinMech Booster</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(4,4)</drawSize>
+      <drawOffset>(0,0,0.67)</drawOffset>
+      <shadowData>
+        <volume>(1.9,2,1.9)</volume>
+        <offset>(0,0,-0.67)</offset>
+      </shadowData>
+      <addTopAltitudeBias>true</addTopAltitudeBias>
+    </graphicData>
+    <uiIconPath>Wolfein/Building/Misc/WolfeinMech Booster_UI</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <designationCategory>Wolfein_Facilities</designationCategory>
+    <uiOrder>320</uiOrder>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <rotatable>false</rotatable>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToBuild>8000</WorkToBuild>
+      <Mass>25</Mass>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <size>(2,2)</size>
+    <costList>
+      <Wolfein_AlloyMaterials>200</Wolfein_AlloyMaterials>
+      <Wolfein_ElectronicComponent>1</Wolfein_ElectronicComponent>
+      <Wolfein_MechanicalComponent>1</Wolfein_MechanicalComponent>
+    </costList>
+    <researchPrerequisites>
+      <li>Wolfein_StandardFacility</li>
+      <li>HighMechtech</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>200</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_CauseHediff_AoE">
+        <range>30</range>
+        <onlyTargetMechs>true</onlyTargetMechs>
+        <hediff>Wolfein_MechBoost</hediff>
+        <activeSound>MechBooster_Working</activeSound>
+      </li>
+      <li Class="CompProperties_Flickable"/>
+    </comps>
+    <placeWorkers>
+      <li>PlaceWorker_ShowCauseHediffAoE</li>
+    </placeWorkers>
+    <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+  </ThingDef>
+
+  <!-- 沃芬机械超频Hediff（暂时先放这里） -->
+  <HediffDef>
+    <defName>Wolfein_MechBoost</defName>
+    <label>Wolfein mechanoid boost</label>
+    <description>Enhanced by remote power delivery and computational load balancing, increasing movement speed and work efficiency.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.52, 1, 0.95)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>30</disappearsAfterTicks>
+        <showRemainingTime>false</showRemainingTime>
+      </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath"/>
+      <li Class="HediffCompProperties_Link">
+        <requireLinkOnOtherPawn>false</requireLinkOnOtherPawn>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <MoveSpeed>1.50</MoveSpeed>
+          <WorkSpeedGlobal>2.00</WorkSpeedGlobal>
+        </statFactors>
+      </li>
+    </stages>
+    <isBad>false</isBad>
+  </HediffDef>
+
+</Defs>
